@@ -38,6 +38,7 @@ def filter_public(spec: dict[str, Any]) -> dict[str, Any]:
     result = {**spec, "paths": paths}
     result["tags"] = [t for t in spec.get("tags", []) if t.get("name") == PUBLIC_TAG]
     result["components"] = prune_components(spec.get("components", {}), paths)
+    strip_tag_prefixes(result["paths"])
     drop_freeform_titles(result["paths"])
     drop_freeform_titles(result["components"])
     # Distinct component names can share a title, which collides in the generator.
@@ -45,6 +46,25 @@ def filter_public(spec: dict[str, Any]) -> dict[str, Any]:
         if "title" in schema:
             schema["title"] = name
     return result
+
+
+def strip_tag_prefixes(paths: dict[str, Any]) -> None:
+    """Turn `executions-create_execution` into `create_execution`; the tag is already the module package."""
+    seen: set[tuple[str, str]] = set()
+    for item in paths.values():
+        for key, operation in item.items():
+            if key not in HTTP_METHODS:
+                continue
+            tag = next((t for t in operation.get("tags", []) if t != PUBLIC_TAG), None)
+            operation_id = operation.get("operationId", "")
+            if tag and operation_id.startswith(f"{tag}-"):
+                operation_id = operation_id.removeprefix(f"{tag}-")
+                operation["operationId"] = operation_id
+            if (tag or "", operation_id) in seen:
+                raise ValueError(
+                    f"Duplicate operationId '{operation_id}' in tag '{tag}'"
+                )
+            seen.add((tag or "", operation_id))
 
 
 def drop_freeform_titles(node: Any) -> None:

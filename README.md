@@ -25,13 +25,13 @@ Log in with email and password to get an access token (short-lived JWT) and a re
 
 ```python
 from iamp import AuthenticatedClient, Client
-from iamp.api.login import login_login
+from iamp.api.login import login
 from iamp.models import BodyLoginLogin
 
 BASE_URL = "https://api.ibexa.ai"
 
 with Client(base_url=BASE_URL) as anonymous:
-    tokens = login_login.sync(
+    tokens = login.sync(
         client=anonymous,
         body=BodyLoginLogin(username="me@example.com", password="secret"),
     )
@@ -43,15 +43,15 @@ client = AuthenticatedClient(base_url=BASE_URL, token=tokens.access_token)
 ```
 
 `AuthenticatedClient` sends `Authorization: Bearer <token>`. When the access token expires, call
-`iamp.api.login.login_refresh_token` with `tokens.refresh_token` to get a new one.
+`iamp.api.login.refresh_token` with `tokens.refresh_token` to get a new one.
 
 ### Creating an agent execution
 
 ```python
-from iamp.api.executions import executions_create_execution
+from iamp.api.executions import create_execution
 from iamp.models import CreateExecutionPayloadSchema, CreateExecutionPayloadSchemaArgs
 
-execution = executions_create_execution.sync(
+execution = create_execution.sync(
     client=client,
     body=CreateExecutionPayloadSchema(
         agent_id=42,
@@ -71,7 +71,7 @@ print(execution.id)
 `started`, then the agent's frames (`token`, `tool_call_start`, `tool_call_end`, `tool_call_error`,
 `mcp_auth_required`, `message`) and finally `done`, carrying the terminal `status` and the `result`.
 
-The generated `executions_attach_execution_stream` function buffers the whole response, so to
+The generated `iamp.api.executions.attach_execution_stream` function buffers the whole response, so to
 consume events as they arrive, stream through the client's underlying HTTP client:
 
 ```python

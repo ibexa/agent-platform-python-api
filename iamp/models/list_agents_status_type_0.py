@@ -1,7 +1,7 @@
 from enum import StrEnum
 
 
-class AgentsListAgentsStatusType0(StrEnum):
+class ListAgentsStatusType0(StrEnum):
     DISABLED = "disabled"
     ENABLED = "enabled"
 

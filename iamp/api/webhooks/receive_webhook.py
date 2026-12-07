@@ -6,17 +6,15 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.receive_webhook_body_type_0 import ReceiveWebhookBodyType0
 from ...models.webhook_response_schema import WebhookResponseSchema
-from ...models.webhooks_receive_webhook_body_type_0 import (
-    WebhooksReceiveWebhookBodyType0,
-)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     token: str,
     *,
-    body: None | Unset | WebhooksReceiveWebhookBodyType0 = UNSET,
+    body: None | ReceiveWebhookBodyType0 | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -27,7 +25,7 @@ def _get_kwargs(
         ),
     }
 
-    if isinstance(body, WebhooksReceiveWebhookBodyType0):
+    if isinstance(body, ReceiveWebhookBodyType0):
         _kwargs["json"] = body.to_dict()
     else:
         _kwargs["json"] = body
@@ -91,7 +89,7 @@ def sync_detailed(
     token: str,
     *,
     client: AuthenticatedClient | Client,
-    body: None | Unset | WebhooksReceiveWebhookBodyType0 = UNSET,
+    body: None | ReceiveWebhookBodyType0 | Unset = UNSET,
 ) -> Response[Any | WebhookResponseSchema]:
     """Receive webhook
 
@@ -99,8 +97,8 @@ def sync_detailed(
 
     Args:
         token (str):
-        body (None | Unset | WebhooksReceiveWebhookBodyType0): JSON payload forwarded to the agent
-            as execution arguments.
+        body (None | ReceiveWebhookBodyType0 | Unset): JSON payload forwarded to the agent as
+            execution arguments.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,7 +124,7 @@ def sync(
     token: str,
     *,
     client: AuthenticatedClient | Client,
-    body: None | Unset | WebhooksReceiveWebhookBodyType0 = UNSET,
+    body: None | ReceiveWebhookBodyType0 | Unset = UNSET,
 ) -> Any | WebhookResponseSchema | None:
     """Receive webhook
 
@@ -134,8 +132,8 @@ def sync(
 
     Args:
         token (str):
-        body (None | Unset | WebhooksReceiveWebhookBodyType0): JSON payload forwarded to the agent
-            as execution arguments.
+        body (None | ReceiveWebhookBodyType0 | Unset): JSON payload forwarded to the agent as
+            execution arguments.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,7 +154,7 @@ async def asyncio_detailed(
     token: str,
     *,
     client: AuthenticatedClient | Client,
-    body: None | Unset | WebhooksReceiveWebhookBodyType0 = UNSET,
+    body: None | ReceiveWebhookBodyType0 | Unset = UNSET,
 ) -> Response[Any | WebhookResponseSchema]:
     """Receive webhook
 
@@ -164,8 +162,8 @@ async def asyncio_detailed(
 
     Args:
         token (str):
-        body (None | Unset | WebhooksReceiveWebhookBodyType0): JSON payload forwarded to the agent
-            as execution arguments.
+        body (None | ReceiveWebhookBodyType0 | Unset): JSON payload forwarded to the agent as
+            execution arguments.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -189,7 +187,7 @@ async def asyncio(
     token: str,
     *,
     client: AuthenticatedClient | Client,
-    body: None | Unset | WebhooksReceiveWebhookBodyType0 = UNSET,
+    body: None | ReceiveWebhookBodyType0 | Unset = UNSET,
 ) -> Any | WebhookResponseSchema | None:
     """Receive webhook
 
@@ -197,8 +195,8 @@ async def asyncio(
 
     Args:
         token (str):
-        body (None | Unset | WebhooksReceiveWebhookBodyType0): JSON payload forwarded to the agent
-            as execution arguments.
+        body (None | ReceiveWebhookBodyType0 | Unset): JSON payload forwarded to the agent as
+            execution arguments.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

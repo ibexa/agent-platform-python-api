@@ -6,7 +6,7 @@ import httpx2
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.agent_list_response_schema import AgentListResponseSchema
-from ...models.agents_list_agents_status_type_0 import AgentsListAgentsStatusType0
+from ...models.list_agents_status_type_0 import ListAgentsStatusType0
 from ...types import UNSET, Response, Unset
 
 
@@ -15,7 +15,7 @@ def _get_kwargs(
     skip: int | Unset = 0,
     limit: int | Unset = 25,
     search: None | str | Unset = UNSET,
-    status: AgentsListAgentsStatusType0 | None | Unset = UNSET,
+    status: ListAgentsStatusType0 | None | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -34,7 +34,7 @@ def _get_kwargs(
     json_status: None | str | Unset
     if isinstance(status, Unset):
         json_status = UNSET
-    elif isinstance(status, AgentsListAgentsStatusType0):
+    elif isinstance(status, ListAgentsStatusType0):
         json_status = status.value
     else:
         json_status = status
@@ -90,7 +90,7 @@ def sync_detailed(
     skip: int | Unset = 0,
     limit: int | Unset = 25,
     search: None | str | Unset = UNSET,
-    status: AgentsListAgentsStatusType0 | None | Unset = UNSET,
+    status: ListAgentsStatusType0 | None | Unset = UNSET,
 ) -> Response[AgentListResponseSchema | Any]:
     """List Agents
 
@@ -106,7 +106,7 @@ def sync_detailed(
         limit (int | Unset): Maximum number of items to return Default: 25.
         search (None | str | Unset): Search agents by name (case-insensitive substring match).
             Must be 3–128 characters.
-        status (AgentsListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
+        status (ListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
             `disabled`).
 
     Raises:
@@ -137,7 +137,7 @@ def sync(
     skip: int | Unset = 0,
     limit: int | Unset = 25,
     search: None | str | Unset = UNSET,
-    status: AgentsListAgentsStatusType0 | None | Unset = UNSET,
+    status: ListAgentsStatusType0 | None | Unset = UNSET,
 ) -> AgentListResponseSchema | Any | None:
     """List Agents
 
@@ -153,7 +153,7 @@ def sync(
         limit (int | Unset): Maximum number of items to return Default: 25.
         search (None | str | Unset): Search agents by name (case-insensitive substring match).
             Must be 3–128 characters.
-        status (AgentsListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
+        status (ListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
             `disabled`).
 
     Raises:
@@ -179,7 +179,7 @@ async def asyncio_detailed(
     skip: int | Unset = 0,
     limit: int | Unset = 25,
     search: None | str | Unset = UNSET,
-    status: AgentsListAgentsStatusType0 | None | Unset = UNSET,
+    status: ListAgentsStatusType0 | None | Unset = UNSET,
 ) -> Response[AgentListResponseSchema | Any]:
     """List Agents
 
@@ -195,7 +195,7 @@ async def asyncio_detailed(
         limit (int | Unset): Maximum number of items to return Default: 25.
         search (None | str | Unset): Search agents by name (case-insensitive substring match).
             Must be 3–128 characters.
-        status (AgentsListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
+        status (ListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
             `disabled`).
 
     Raises:
@@ -224,7 +224,7 @@ async def asyncio(
     skip: int | Unset = 0,
     limit: int | Unset = 25,
     search: None | str | Unset = UNSET,
-    status: AgentsListAgentsStatusType0 | None | Unset = UNSET,
+    status: ListAgentsStatusType0 | None | Unset = UNSET,
 ) -> AgentListResponseSchema | Any | None:
     """List Agents
 
@@ -240,7 +240,7 @@ async def asyncio(
         limit (int | Unset): Maximum number of items to return Default: 25.
         search (None | str | Unset): Search agents by name (case-insensitive substring match).
             Must be 3–128 characters.
-        status (AgentsListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
+        status (ListAgentsStatusType0 | None | Unset): Filter agents by status (`enabled` or
             `disabled`).
 
     Raises:

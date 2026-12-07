@@ -13,7 +13,7 @@
         ],
         "summary": "Login",
         "description": "OAuth2 compatible token login.\n\nAuthenticate with email and password to receive an access token and refresh token.\n\n- **username**: User's email address (named 'username' for OAuth2 compatibility)\n- **password**: User's password\n\nReturns a JSON object with three fields:\n- **access_token**: Short-lived JWT for authenticating API requests\n- **refresh_token**: Long-lived opaque token for obtaining new access tokens\n  without re-authenticating (via the `/login/refresh-token` endpoint)\n- **token_type**: Always `\"bearer\"`\n\nNote: This response shape differs from a standard OAuth2 token response by including\nthe `refresh_token` field alongside the `access_token`.",
-        "operationId": "login-login",
+        "operationId": "login",
         "requestBody": {
           "content": {
             "application/x-www-form-urlencoded": {
@@ -66,7 +66,7 @@
         ],
         "summary": "Refresh Token",
         "description": "Refresh access token using a valid refresh token.\n\nExchange a valid refresh token for a new access token and refresh token pair.\nNo authentication header required.\n\n**Token Rotation**: Each refresh token can only be used once. After use, the old\nrefresh token is invalidated and a new one is returned. This provides security\nagainst token theft.\n\n**Reuse Detection**: If a previously used refresh token is submitted, all refresh\ntokens for the user are revoked as a security measure.",
-        "operationId": "login-refresh_token",
+        "operationId": "refresh_token",
         "requestBody": {
           "content": {
             "application/json": {
@@ -119,7 +119,7 @@
         ],
         "summary": "Logout",
         "description": "Logout by revoking the provided refresh token.\n\nRequires a valid access token. This endpoint invalidates the given refresh token\nso it can no longer be used to obtain new access tokens. The operation is\nidempotent — calling it with an already-revoked or non-existent token will still\nreturn 204.\n\nClients should also discard the access token locally after calling this endpoint.",
-        "operationId": "login-logout",
+        "operationId": "logout",
         "requestBody": {
           "content": {
             "application/json": {
@@ -170,7 +170,7 @@
         ],
         "summary": "Logout All",
         "description": "Logout from all sessions by revoking all refresh tokens for the current user.\n\nRequires a valid access token. After calling this endpoint, all existing refresh\ntokens for the user are invalidated. Clients should also discard any locally\nstored access tokens.",
-        "operationId": "login-logout_all",
+        "operationId": "logout_all",
         "responses": {
           "204": {
             "description": "Successful Response"
@@ -211,7 +211,7 @@
         ],
         "summary": "Read User Me",
         "description": "Get current user.",
-        "operationId": "users-read_user_me",
+        "operationId": "read_user_me",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -247,7 +247,7 @@
         ],
         "summary": "Update User Me",
         "description": "Update current user. Sending `preferred_locale` as `null` clears it;\nomitting it leaves the stored value untouched. `developer_mode` has no\n\"clear\" state, so omitting it leaves the stored value untouched too;\nsending it as `null` is rejected as invalid.",
-        "operationId": "users-update_user_me",
+        "operationId": "update_user_me",
         "requestBody": {
           "content": {
             "application/json": {
@@ -305,7 +305,7 @@
         ],
         "summary": "Update Password Me",
         "description": "Update own password.",
-        "operationId": "users-update_password_me",
+        "operationId": "update_password_me",
         "requestBody": {
           "content": {
             "application/json": {
@@ -363,7 +363,7 @@
         ],
         "summary": "Upload Avatar Me",
         "description": "Upload or replace the current user's avatar (square, >=256px, <=2MB).",
-        "operationId": "users-upload_avatar_me",
+        "operationId": "upload_avatar_me",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -439,7 +439,7 @@
         ],
         "summary": "Delete Avatar Me",
         "description": "Remove the current user's avatar (idempotent).",
-        "operationId": "users-delete_avatar_me",
+        "operationId": "delete_avatar_me",
         "responses": {
           "204": {
             "description": "Successful Response"
@@ -470,7 +470,7 @@
         ],
         "summary": "Receive a remote trigger source delivery",
         "description": "Public endpoint a 3rd-party system calls with all of a remote trigger source's events, for a type whose vendor delivers to one URL per connection. `token` is the source's inbound token (its `inbound_url`), not a trigger's. The request is verified with the source's secrets and handled for every active trigger of the source whose definition is the delivered event. No authentication header is required.",
-        "operationId": "webhooks-receive_remote_source_webhook",
+        "operationId": "receive_remote_source_webhook",
         "parameters": [
           {
             "name": "token",
@@ -530,7 +530,7 @@
         ],
         "summary": "Receive webhook",
         "description": "Public endpoint for receiving inbound webhook requests. No authentication required.",
-        "operationId": "webhooks-receive_webhook",
+        "operationId": "receive_webhook",
         "parameters": [
           {
             "name": "token",
@@ -671,7 +671,7 @@
         ],
         "summary": "List Agents",
         "description": "List agents.\n\nUsers can only access agents within their organisation.\nReturns a paginated list of agents.\nOptionally filter by name using the ``search`` query parameter and by\nstatus (enabled/disabled) using the ``status`` query parameter.",
-        "operationId": "agents-list_agents",
+        "operationId": "list_agents",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -788,7 +788,7 @@
         ],
         "summary": "Create Agent",
         "description": "Create new agent.\n\nUsers can only create agents within their organisation.",
-        "operationId": "agents-create_agent",
+        "operationId": "create_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -856,7 +856,7 @@
         ],
         "summary": "List Context Window Strategies",
         "description": "List the available context-window-limit handling strategies.\n\nEach entry's `identifier` is the exact value accepted by\n`context_window_strategy` on agent create/update payloads.",
-        "operationId": "agents-list_context_window_strategies",
+        "operationId": "list_context_window_strategies",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -894,7 +894,7 @@
         ],
         "summary": "Get Agent",
         "description": "Get agent by ID.\n\nUsers can only access agents within their organisation.\nReturns complete agent details.",
-        "operationId": "agents-get_agent",
+        "operationId": "get_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -951,7 +951,7 @@
         ],
         "summary": "Update Agent",
         "description": "Update agent.\n\nUsers can only update agents they created within their organisation.",
-        "operationId": "agents-update_agent",
+        "operationId": "update_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1038,7 +1038,7 @@
         ],
         "summary": "Delete Agent",
         "description": "Delete agent by ID.\n\nUsers can only delete agents they created within their organisation.\n\nNote: Delete operation is idempotent - returns 204 even if agent\nis already deleted or not found.\n\nThe agent's remote triggers unregister their webhooks first; if a 3rd\nparty cannot be reached, the response is 502 and nothing is deleted.",
-        "operationId": "agents-delete_agent",
+        "operationId": "delete_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1100,7 +1100,7 @@
         ],
         "summary": "Link Mcp Server",
         "description": "Link an MCP server to an agent with specified enabled tools.\n\nCreates or updates the link between an agent and an MCP server.\nThe enabled_tools list specifies which tools from the MCP server\nshould be available to this agent.\n\nUsers can only link MCP servers to agents they created, and both\nthe agent and MCP server must be in the user's organisation.",
-        "operationId": "agents-link_mcp_server",
+        "operationId": "link_mcp_server",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1196,7 +1196,7 @@
         ],
         "summary": "Unlink Mcp Server",
         "description": "Unlink an MCP server from an agent.\n\nUsers can only unlink MCP servers from agents they created.\nThis operation is idempotent - unlinking a non-existent link is not an error.",
-        "operationId": "agents-unlink_mcp_server",
+        "operationId": "unlink_mcp_server",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1267,7 +1267,7 @@
         ],
         "summary": "Get Mcp Server Links",
         "description": "Get all MCP server links for an agent.\n\nReturns a list of MCP servers linked to this agent along with\nthe enabled tools for each link.\n\nUsers can only access agents within their organisation.",
-        "operationId": "agents-get_mcp_server_links",
+        "operationId": "get_mcp_server_links",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1326,7 +1326,7 @@
         ],
         "summary": "Link Sub Agent",
         "description": "Link a sub-agent to a parent agent.\n\nThe sub-agent must have can_be_subagent=True and both agents\nmust be in the same organisation.\n\nUsers can only link sub-agents to agents they created.",
-        "operationId": "agents-link_sub_agent",
+        "operationId": "link_sub_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1412,7 +1412,7 @@
         ],
         "summary": "Unlink Sub Agent",
         "description": "Unlink a sub-agent from a parent agent.\n\nUsers can only unlink sub-agents from agents they created.\nThis operation is idempotent - unlinking a non-existent link is not an error.",
-        "operationId": "agents-unlink_sub_agent",
+        "operationId": "unlink_sub_agent",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1483,7 +1483,7 @@
         ],
         "summary": "Get Sub Agent Links",
         "description": "Get all sub-agent links for an agent.\n\nReturns a list of sub-agents linked to this agent.\n\nUsers can only access agents within their organisation.",
-        "operationId": "agents-get_sub_agent_links",
+        "operationId": "get_sub_agent_links",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1542,7 +1542,7 @@
         ],
         "summary": "Get Agent Usage",
         "description": "Get aggregated execution cost, token, and credit usage for an agent.\n\nGroups results by the requested time period (day, month, or year). Returns\ntoken/cost usage (`items`) and AGENT_EXECUTION credit spend (`credits`) as\nparallel lists matched by `period` — not merged into one row, since `items`\nmay have multiple rows per period (one per currency) while credits carry no\ncurrency dimension. Each `credits` entry also splits out\n`execution_credits_spent`/`conversation_credits_spent`, which are\nindependent, possibly-overlapping sums rather than a partition of the total.\nIf no grouping is specified, all data is aggregated into a single total row.\nAn owner or admin sees the whole organisation's usage of the agent. A member\nsees only their own `items`, and their own `credits` on an agent with an\nunlimited budget but the whole organisation's `credits` on a limited one.",
-        "operationId": "agents-get_agent_usage",
+        "operationId": "get_agent_usage",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1637,7 +1637,7 @@
         ],
         "summary": "Get Agent Impact Metrics",
         "description": "Get aggregated impact-metric totals (e.g. time saved, cost saved) for an agent.\n\nSums the agent's per-run impact_metric_value across its successful executions,\ngrouped by the requested time period, metric_type and unit (values in different\nunits are never summed together). Requires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_impact_metrics",
+        "operationId": "get_agent_impact_metrics",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1761,7 +1761,7 @@
         ],
         "summary": "Get Agent Execution Duration Summary",
         "description": "Get execution duration statistics and a per-user breakdown for an agent.\n\n`overall` aggregates average/min/max duration (in seconds) across every execution\nof this agent that reached a terminal state with a recorded duration;\nPENDING/STARTED runs are excluded from both `count` and the average, since neither\nhas a meaningful duration yet. `by_user` breaks the same population down by the\nuser who created each execution — a null `user_id` groups executions with no\nattributed creator (e.g. scheduler-triggered runs). Pair `by_user` with the\ncredits-per-user breakdown from `GET /credits/usage?dimension=USER&agent_id=...`\nby matching on `user_id` to build a combined per-user usage table (owner/admin\nonly, as that endpoint is); this endpoint carries no user identity of its own.\nOptionally narrowed to `daterange`. An owner or admin sees every execution of\nthe agent; a member sees only the executions they created, so `by_user` holds\nat most their own row.",
-        "operationId": "agents-get_agent_execution_duration_summary",
+        "operationId": "get_agent_execution_duration_summary",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1848,7 +1848,7 @@
         ],
         "summary": "Get Agent Cost Forecast",
         "description": "Get a cost and credits forecast for an agent through the end of the current month.\n\nReturns actual cumulative cost (`items`) and credits (`credits`) for each day from the\nstart of the current month to yesterday, followed by projected cumulative values from\ntoday onwards. `items` may have multiple rows per date (one per currency); `credits` has\nat most one row per date, since credits carry no currency dimension.\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_cost_forecast",
+        "operationId": "get_agent_cost_forecast",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1928,7 +1928,7 @@
         ],
         "summary": "Get Agent Status Distribution",
         "description": "Get execution status distribution for an agent grouped by time period.\n\nReturns per-period counts of executions in each status (PENDING, STARTED,\nSUCCESS, FAILURE, CANCELED). Groups results by DAY (default), MONTH, YEAR,\nor TOTAL (single aggregated row with period='total').\nAccessible by any member of the agent's organisation. Superusers may query\nagents in any organisation by providing the ``organisation_id`` parameter.",
-        "operationId": "agents-get_agent_status_distribution",
+        "operationId": "get_agent_status_distribution",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2051,7 +2051,7 @@
         ],
         "summary": "Get Agent Executions Overview",
         "description": "Get the \"Executions\" tab summary for an agent.\n\nReturns the count and list of currently running executions (PENDING or\nSTARTED), the next scheduled execution time (the earliest across the\nagent's active schedule-type triggers, if any), the most recent\nsuccessful execution, the most recent failed execution, and the top 3\ntriggers by all-time execution count. Each item carries its trigger info\n(label, description, icon, config) where a trigger is known — executions\npredating trigger attribution, or whose trigger was since deleted, carry\na null trigger. Accessible by any member of the agent's organisation.",
-        "operationId": "agents-get_agent_executions_overview",
+        "operationId": "get_agent_executions_overview",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2120,7 +2120,7 @@
         ],
         "summary": "Get Agent Executions Comparison",
         "description": "Get the \"Execution status comparison\" card for an agent's Executions tab.\n\nCompares total executions, success rate and average execution time for the\nrequested `daterange` against an earlier window, derived by the server via\n`compare_to`: `PREVIOUS_MONTH` (the default) is the whole calendar month\nbefore the month the range starts in; `PRECEDING_PERIOD` is the equally\nlong window ending the day before the range starts. Also returns the\ncurrent window's average credits consumed per execution.\n\nBoth ends of `daterange` are required, and the end may not precede the\nstart. Accessible by any member of the agent's organisation.",
-        "operationId": "agents-get_agent_executions_comparison",
+        "operationId": "get_agent_executions_comparison",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2221,7 +2221,7 @@
         ],
         "summary": "Get Agent Evaluation Summary",
         "description": "Get evaluation pass/fail counts and average overall_score for an agent, grouped by time period.\n\nFor DAY/MONTH/YEAR grouping, the result is zero-filled: one entry per\ncalendar period in range, even where there is no data. 400 if that range\nwould span more than 1000 periods — narrow `daterange` or use a coarser\n`group`.\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_evaluation_summary",
+        "operationId": "get_agent_evaluation_summary",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2365,7 +2365,7 @@
         ],
         "summary": "Get Agent Evaluation Metric Breakdown",
         "description": "Get per-metric average values for an agent, grouped by time period.\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_evaluation_metric_breakdown",
+        "operationId": "get_agent_evaluation_metric_breakdown",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2517,7 +2517,7 @@
         ],
         "summary": "List Agent Evaluation Targets",
         "description": "List individual evaluation targets for an agent, newest first — the\ndrill-down behind a summary count like \"302 awaiting evaluation\" or a\nmetric's pass/fail total.\n\nReads live evaluation state directly, not the once-daily rollup used by\nthe summary/breakdown endpoints, so a target evaluated moments ago\nalready appears here. Filters compose: supplying both `target_type` and\n`outcome` narrows to their intersection. Note that only the run-level\noutcome is stored, so `outcome=failed` cannot be narrowed further to\n\"failed because of metric X\" — see the detail endpoint for a target's\nraw per-metric values.\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-list_agent_evaluation_targets",
+        "operationId": "list_agent_evaluation_targets",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2685,7 +2685,7 @@
         ],
         "summary": "Get Agent Evaluation Target",
         "description": "Get one evaluation target and every per-metric result computed for it.\n\n404s when the target doesn't exist or doesn't belong to `agent_id`\n(including a target that belongs to a different organisation's agent).\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_evaluation_target",
+        "operationId": "get_agent_evaluation_target",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2781,7 +2781,7 @@
         ],
         "summary": "Get Agent Evaluation Metric Provider Counts",
         "description": "Get total evaluation counts grouped by provider type (e.g. \"G-Eval\", \"Rule based\").\n\nReuses the per-metric breakdown totals, resolving each metric_id to the\nprovider type that computes it — a metric with no registered provider\ntype (an ad-hoc/custom-rubric metric) contributes to no group in the\nresponse.\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_evaluation_metric_provider_counts",
+        "operationId": "get_agent_evaluation_metric_provider_counts",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2904,7 +2904,7 @@
         ],
         "summary": "Get Agent Evaluation Sampling Rate",
         "description": "Compare the agent's configured evaluation sample_size against the\nactually observed sampling rate for the period.\n\n`actual_rate` is the share of the agent's executions in the period that\nended up with an evaluation target (i.e. were not skipped by sampling),\nwhich can diverge from `configured_sample_size` for agents with few\neligible runs.\n\nRequires platform administration role (admin or owner).",
-        "operationId": "agents-get_agent_evaluation_sampling_rate",
+        "operationId": "get_agent_evaluation_sampling_rate",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3009,7 +3009,7 @@
         ],
         "summary": "List Conversations",
         "description": "List conversations for the current user.\n\nReturns conversations created by the current user within their organisation.\nResults are paginated and ordered by most recent first.\nState/messages are not included in list response for performance.",
-        "operationId": "conversations-list_conversations",
+        "operationId": "list_conversations",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3141,7 +3141,7 @@
         ],
         "summary": "Create Conversation",
         "description": "Create a new (empty) conversation for an agent.\n\nUsers can only create conversations for agents within their organisation.\nNo message is sent here — send the first message (optionally with attached\nfiles) via ``POST /conversations/{id}/messages``.",
-        "operationId": "conversations-create_conversation",
+        "operationId": "create_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3219,7 +3219,7 @@
         ],
         "summary": "Get Conversation",
         "description": "Get conversation by ID.\n\nUsers can only access conversations they created.\nReturns complete conversation details including message history.",
-        "operationId": "conversations-get_conversation",
+        "operationId": "get_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3286,7 +3286,7 @@
         ],
         "summary": "Update Conversation",
         "description": "Update a conversation's editable metadata (subject, context).\n\nUsers can only update conversations they created. Fields are applied with\nPATCH semantics: an omitted field is left unchanged, a ``null`` field is\ncleared. Typically used to refresh ``context`` when the user switches page\nduring an agent conversation.",
-        "operationId": "conversations-update_conversation",
+        "operationId": "update_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3373,7 +3373,7 @@
         ],
         "summary": "Delete Conversation",
         "description": "Delete conversation by ID.\n\nUsers can only delete conversations they created.\n\nNote: Delete operation is idempotent - returns 204 even if conversation\nis already deleted or not found.",
-        "operationId": "conversations-delete_conversation",
+        "operationId": "delete_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3425,7 +3425,7 @@
         ],
         "summary": "Fork Conversation",
         "description": "Fork a conversation into a new one, ending at the given message.\n\nThe new conversation uses the same agent, subject and context, and carries\nthe history from the first message up to and including ``message_id`` —\nboth the messages listed for it and what the agent remembers on the next\nturn. The original conversation is left unchanged.\n\nFiles that history refers to — attachments, and files the agent created —\nare copied into the fork as files of its own, with new ids, so either\nconversation can be deleted without affecting the other. Files uploaded\nafter ``message_id`` are not copied.\n\nOnly conversations the caller created can be forked, and only at an\nassistant reply; any other message is refused with ``400``, as is a\nsub-agent's conversation. The fork starts with no token usage or feedback\nof its own.",
-        "operationId": "conversations-fork_conversation",
+        "operationId": "fork_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3514,7 +3514,7 @@
         ],
         "summary": "Submit Conversation Feedback",
         "description": "Submit feedback for a conversation.",
-        "operationId": "conversations-submit_conversation_feedback",
+        "operationId": "submit_conversation_feedback",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3586,7 +3586,7 @@
         ],
         "summary": "Bookmark Conversation",
         "description": "Bookmark or unbookmark a conversation.\n\nBookmarked conversations are exempt from the automatic retention purge.\nUsers can only bookmark conversations they created.",
-        "operationId": "conversations-bookmark_conversation",
+        "operationId": "bookmark_conversation",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3658,7 +3658,7 @@
         ],
         "summary": "List Files",
         "description": "List all files attached to a conversation.",
-        "operationId": "files-list_files",
+        "operationId": "list_files",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3729,7 +3729,7 @@
         ],
         "summary": "Upload File",
         "description": "Upload a file and attach it to a conversation.",
-        "operationId": "files-upload_file",
+        "operationId": "upload_file",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3818,7 +3818,7 @@
         ],
         "summary": "Download File",
         "description": "Download the raw content of a file attached to a conversation.",
-        "operationId": "files-download_file",
+        "operationId": "download_file",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3893,7 +3893,7 @@
         ],
         "summary": "Delete File",
         "description": "Delete an uploaded file from a conversation.",
-        "operationId": "files-delete_file",
+        "operationId": "delete_file",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -3965,7 +3965,7 @@
         ],
         "summary": "Download File By Token",
         "description": "Download a file using a short-lived signed download token (no Bearer auth required).\n\nTokens are generated by the ``get_file_download_url`` agent tool and are\nvalid for a configurable duration (default 1 hour).",
-        "operationId": "files-download_file_by_token",
+        "operationId": "download_file_by_token",
         "parameters": [
           {
             "name": "conversation_id",
@@ -4048,7 +4048,7 @@
         ],
         "summary": "List Messages",
         "description": "List messages for a conversation with cursor-based pagination.\n\nMessages are returned in reverse chronological order (newest first).\nUse the `next_cursor` from the response to fetch the next page.\n\n- Omit cursor to start from the newest message\n- Use next_cursor to paginate through older messages",
-        "operationId": "messages-list_messages",
+        "operationId": "list_messages",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4147,7 +4147,7 @@
         ],
         "summary": "Send Message",
         "description": "Send a message to a conversation and run the agent.\n\nWorks for the first message and every subsequent one. ``file_ids`` reference\nfiles previously uploaded to this conversation (via\n``POST /conversations/{id}/files/``) and are attached to this message.\n\nThe agent answers in prose unless ``response_format`` asks otherwise: a chat\nturn is read by whoever sent it, so an agent that declares an output schema\nis not held to it here. Send ``response_format: \"JSON\"`` for a turn whose\nreply is going to be parsed.\n\nRequires the organisation to have credits left: a non-positive balance is\nrefused with 402 and the message is not persisted.",
-        "operationId": "messages-send_message",
+        "operationId": "send_message",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4272,7 +4272,7 @@
         ],
         "summary": "Send Message Stream",
         "description": "Send a message to a conversation and stream the agent's response as SSE.\n\nThe agent answers in prose unless ``response_format`` asks otherwise, as on\nthe non-streaming send — an agent that declares an output schema is not held\nto it for a chat turn.\n\nEmits ``start``, then any of ``token`` / ``tool_call_start`` /\n``tool_call_end`` / ``tool_call_error`` / ``mcp_auth_required`` /\n``message`` events during the run, then ``done`` once the message has\nbeen persisted. ``done`` carries ``message_id`` — the real, DB-assigned id\nof the assistant's reply, for use with ``POST .../fork`` — unlike the\n``message_id`` on each ``message`` frame, which is LangChain's own id,\nassigned before that row exists. ``mcp_auth_required`` always accompanies\n(never replaces) a ``tool_call_error`` for the same call — it signals\nspecifically that the failing tool's MCP server needs a per-user\nconnection that doesn't exist yet, and carries ``mcp_connect_url`` — the\nfrontend URL the user opens to establish it. Errors raised after the\nstream is opened are delivered in-band as ``event: error`` — the HTTP\nresponse itself stays 200. An organisation out of credits is refused that\nway too, with code ``insufficient_credits``, before the agent runs. A turn\nthat runs past its time limit ends with code ``timeout``. When the server\nhas no stream capacity left, the stream ends with code ``streaming_busy``\nand no ``id``, so the cursor is kept: reconnect with a ``GET`` to resume.\n\nThe first ``message`` frame is **the caller's own message**, echoed back with\n``role: \"user\"`` before the agent produces anything. It is there because a run\nis read by more than its sender — a second viewer, or the sender itself after a\nreconnect — and without it a run carries an answer with no visible prompt. A\nclient that renders every ``message`` frame will therefore see the message it\njust sent: fold it into whatever was rendered optimistically rather than\nappending it twice. Its ``message_id`` is empty, unlike every other\n``message`` frame: LangChain assigns one only when the turn is persisted, which\nhas not happened yet, and an invented id would match nothing later. Match it on\nits content, which the sender knows because it just sent it.\n\nEvery frame carries an ``id`` naming this run and the frame's position in it,\n*except* the terminal ``done``/``error``, which carry an empty ``id`` to reset\nthe client's cursor — nothing follows them in this run, so a reconnect should\nask for whatever is live rather than resume a run that has ended.\n\nThe run is published to Redis by a task that outlives this request, and this\nresponse is simply the first subscriber to it — so losing this connection no\nlonger aborts the run, and the client resumes with a ``GET`` on this same path,\npassing that id back as ``Last-Event-ID``. Any number of other viewers can\nwatch the same run at once.",
-        "operationId": "messages-send_message_stream",
+        "operationId": "send_message_stream",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4360,7 +4360,7 @@
         ],
         "summary": "Attach Message Stream",
         "description": "Read the conversation's in-flight agent response.\n\nThe safe counterpart to ``POST`` on this path: that one starts a run, this one\nonly watches whichever run is current. So it never consumes credits, cannot be\nrefused with ``locked``, needs only read access, and any number of clients may\ncall it at once — a second browser tab, or the same client resuming after a\ndropped connection.\n\nSend ``Last-Event-ID`` to resume. The id names both the run and the position\nwithin it, so a resume carries on with the run it was watching — through to\nits ``done``, even if that run has finished in the meantime and the\nconversation has moved on. That is what lets a client keep *appending* streamed\nframes after a dropped connection rather than replacing the turn wholesale. An\nid this API did not issue is ignored, and the live run served instead.\n\nOmit it — a second tab, a fresh page — and the response follows whichever run\nis live, from its first frame.\n\nA run's terminal frame carries an *empty* ``id``, which resets the cursor. So a\nclient that reconnects after one is served the live run rather than the finished\none it was watching: the conversation is shared, and the turn that comes next\nmay be somebody else's. That is what stops an auto-reconnecting client from\npinning itself to a dead run.\n\nAlways ``200``. When there is nothing to serve — no run live and no resumable\ncursor, or a cursor whose run has expired — the single frame\n``event: no_active_run`` is returned and the response ends, so a client needs\nno status-code handling to tell that apart from any other outcome. Fall back to\n``GET .../messages/`` there: a run's message is persisted before its ``done``\nframe, so by then the result is already readable.\n\nWhen the server has no stream capacity left, the stream ends with an\n``error`` frame with code ``streaming_busy`` and no ``id``, so the cursor is\nkept: reconnect to resume.",
-        "operationId": "messages-attach_message_stream",
+        "operationId": "attach_message_stream",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4440,7 +4440,7 @@
         ],
         "summary": "Create Execution",
         "description": "Run agent.\n\nUsers can only trigger agents within their organisation, and only while that\norganisation still has credits: a non-positive balance is refused with 402 and\nno execution is created.\n\nThe shape of the result is decided here and recorded on the execution, so it\ncannot change while the run is in flight. `response_format` in the body wins;\nwithout it the agent's \"Run now\" trigger decides; without that a manual run\nanswers in `TEXT`, since it is read by whoever started it. `JSON` is enforced\nagainst the agent's own output schema where it declares one, and otherwise\nagainst an object carrying the answer under `result`.",
-        "operationId": "executions-create_execution",
+        "operationId": "create_execution",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4516,7 +4516,7 @@
         ],
         "summary": "List Executions",
         "description": "List agent executions available to the current user within their organisation.\n\nSupports pagination via `skip` and `limit`, and filtering by `agent_id`, `status`, `id`,\n`created_by`, `trigger_definition_id`, `trigger_type`, `duration_min`/`duration_max`,\n`credits_min`/`credits_max`, `search` and `daterange`. Filters compose as AND: when several\nare supplied, the result set is the intersection.\n* If `agent_id` is provided, only executions of that agent will be returned.\n* If one or more `status` values are provided, only executions with those statuses will be returned.\n* If one or more `id` values are provided, only executions with those execution IDs will be\n  returned; IDs outside the caller's organisation (or, for members, outside their own\n  executions) are silently skipped rather than reported as missing.\n* If one or more `created_by` user IDs are provided, only executions created by those users\n  will be returned. This narrows what the caller may already see, it never widens it: a member\n  is always restricted to their own executions, so filtering by anyone else returns an empty\n  list.\n* If one or more `trigger_definition_id` values are provided, only executions started by those\n  trigger definitions will be returned. These are definition IDs — the kind of trigger, as\n  listed by `GET /triggers/definitions` — not the IDs of individual triggers bound to an agent,\n  so filtering by the scheduler's daily definition returns the runs of every daily schedule.\n  Only runs that recorded an origin can match, so an execution with no trigger behind it is\n  never returned by any value of this filter: that covers executions created before the\n  platform began recording the origin, and the runs of the organisation's own system agents,\n  which the platform starts directly rather than through a trigger.\n* If one or more `trigger_type` values are provided, only executions whose trigger\n  provenance buckets into one of those types are returned (see `TriggerType`).\n* If `duration_min`/`duration_max` are provided, only executions whose duration (seconds)\n  falls within that range are returned; executions with no recorded duration never match.\n* If `credits_min`/`credits_max` are provided, only executions whose total consumed\n  credits fall within that range are returned; executions with no recorded credit spend\n  never match.\n* If `search` is provided, only executions whose ID contains it as a substring are returned.\n* If `daterange` is provided (e.g. `2026-01-01,2026-12-31`, `2026-01-01,` or `,2026-12-31`),\n  only executions started within that range are returned; executions that have not started\n  yet never match. Results are then ordered by start time, newest first.\n* Without `daterange`, results are ordered by creation time, newest first.\n* If no filter is provided, all executions available to the user will be returned (subject to\n  pagination).",
-        "operationId": "executions-list_executions",
+        "operationId": "list_executions",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4838,7 +4838,7 @@
         ],
         "summary": "Get Execution",
         "description": "Get agent execution by ID.\n\nUsers can only access agents within their organisation.",
-        "operationId": "executions-get_execution",
+        "operationId": "get_execution",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4897,7 +4897,7 @@
         ],
         "summary": "List Execution Steps",
         "description": "List what the agent did during a run, in the order it happened.\n\nEach step is one tool call and how it turned out, followed by the reply the\nagent finished on.\n\n`title` and `status` are recorded as the run happens and are available as\nsoon as it ends. `description` is written afterwards by a background job, so\nit is null on a run that has just finished and stays null if that job could\nnot complete.\n\nReturns an empty list for a run that never got as far as holding a\nconversation, including one that failed outright — such a run reports its\noutcome through its own status.\n\nUsers can only access executions within their organisation.",
-        "operationId": "executions-list_execution_steps",
+        "operationId": "list_execution_steps",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4998,7 +4998,7 @@
         ],
         "summary": "Attach Execution Stream",
         "description": "Watch an agent execution as it runs.\n\nEmits `queued` while the execution is still waiting for a worker, then\n`started` once one has taken it and created its conversation, then the\nagent's own frames — any of `token` / `tool_call_start` / `tool_call_end` /\n`tool_call_error` / `mcp_auth_required` / `message` — and finally `done`,\ncarrying the terminal `status`, the `result` and the `response_format` it is\nin. So a client learns the outcome from the stream itself and needs no\nfollow-up request.\n\nRead-only, and deliberately weaker than triggering one: watching a run must\nnot require the right to start one. It consumes no credits, starts nothing,\nand any number of clients may call it at once — a second browser tab, or the\nsame client resuming after a dropped connection.\n\nSend `Last-Event-ID` to resume. Every frame except the terminal one carries\nan `id` naming its position, and a reconnect carries on from the frame after\nit — no duplicate, no gap — through to `done`. That is what lets a client keep\n*appending* streamed output after a dropped connection rather than starting\nthe run's output over. An id this API did not issue is ignored and the run\nreplayed from its start.\n\nThe terminal `done` (and any `error`) carries an *empty* `id`, which resets the\nclient's cursor: nothing follows it, so an auto-reconnecting client comes back\nwithout one instead of pinning itself to a run that has ended.\n\nAlways `200`. When there is nothing to serve — the run finished long enough ago\nthat its stream has expired, or no worker picked it up while this connection\nwaited — the single frame `event: no_active_run` is returned and the response\nends, so a client needs no status-code handling to tell that apart from any\nother outcome. Fall back to `GET /executions/{execution_id}` there: the row is\ncommitted before the terminal frame is published, so by then the status and\nresult are already readable.\n\nWhen the server has no stream capacity left, the stream ends with an `error`\nframe with code `streaming_busy` and no `id`, so the cursor is kept:\nreconnect to resume.",
-        "operationId": "executions-attach_execution_stream",
+        "operationId": "attach_execution_stream",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5078,7 +5078,7 @@
         ],
         "summary": "Cancel Execution",
         "description": "Cancel a running or queued agent execution.\n\nRevokes the background task and stops the execution as `CANCELED`. A run that\nhas not started yet never runs and costs nothing.\n\nA run already under way is asked to stop rather than killed, and stops at the\nnext step of the agent — so the response returns immediately while the worker\nis still winding the run down. The outcome is discarded and the execution stays\n`CANCELED`. Everything it consumed up to that point is charged: its tokens and\ntool calls, its wall-clock, and the per-run fee.\n\nOnly org admins/owners or the execution creator may cancel, and only within\ntheir own organisation. An execution that already reached `SUCCESS`,\n`FAILURE` or `CANCELED` is refused with 400.",
-        "operationId": "executions-cancel_execution",
+        "operationId": "cancel_execution",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5157,7 +5157,7 @@
         ],
         "summary": "Retry Execution",
         "description": "Retry a failed or cancelled execution.\n\nRuns the agent again with the same args as a new execution and returns the\nnew execution ID; the original execution is left as it is. Only executions\nthat ended in FAILURE or CANCELED can be retried.\n\nThe retry answers in the same `response_format` as the execution it retries,\neven if the trigger has been reconfigured since — retrying asks for the run\nthat was meant to happen, not a differently shaped one.",
-        "operationId": "executions-retry_execution",
+        "operationId": "retry_execution",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5246,7 +5246,7 @@
         ],
         "summary": "Create Trigger",
         "description": "Create a new trigger bound to an agent.\n\nA plain `def`: a remote trigger registers its webhook with the 3rd-party\nsystem, blocking I/O that FastAPI then runs in its threadpool. A 3rd party\nthat refuses gives 400, one that cannot be reached 502; no trigger is\ncreated either way.\n\nThe agent must exist within the caller's organisation. Scheduler-type\ntriggers are automatically registered with Celery Beat.\n\n`response_format` sets the shape the runs this trigger starts answer in;\nomit it to use the default for the kind of trigger — `TEXT` for a manual\n\"Run now\", `JSON` for a schedule, a webhook or a remote source.\n\n`config` is validated against the definition's `config_schema`, available\nfrom `GET /triggers/definitions`. Note that a scheduler `day_of_month` is\nNOT checked against the target month: a day the month is too short for\nmeans \"that month's last day\", so 31 is how you say \"the last day\", and\n`month=2, day_of_month=31` is accepted and runs on 28/29 February rather\nthan being rejected.",
-        "operationId": "triggers-create_trigger",
+        "operationId": "create_trigger",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5332,7 +5332,7 @@
         ],
         "summary": "List Triggers",
         "description": "List triggers in the caller's organisation, optionally filtered.\n\nSupports pagination via `skip` and `limit`, and filtering by\n`definition_id`, `agent_id`, and `is_active`. Filters compose: when\nmultiple are supplied, the result set is the intersection.",
-        "operationId": "triggers-list_triggers",
+        "operationId": "list_triggers",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5465,7 +5465,7 @@
         ],
         "summary": "List Trigger Definitions",
         "description": "List all available trigger definitions aggregated from every source.",
-        "operationId": "triggers-list_trigger_definitions",
+        "operationId": "list_trigger_definitions",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5503,7 +5503,7 @@
         ],
         "summary": "List Trigger Categories",
         "description": "List all available trigger categories aggregated from every source.",
-        "operationId": "triggers-list_trigger_categories",
+        "operationId": "list_trigger_categories",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5541,7 +5541,7 @@
         ],
         "summary": "Get Trigger",
         "description": "Retrieve a trigger by ID within the caller's organisation.",
-        "operationId": "triggers-get_trigger",
+        "operationId": "get_trigger",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5619,7 +5619,7 @@
         ],
         "summary": "Update Trigger",
         "description": "Partially update a trigger's mutable fields (`config`, `agent_args`,\n`response_format`).\n\n`config` is merged over the stored config at the top level: keys present\nin the body are updated, omitted keys keep their stored value. `agent_args`\nis likewise preserved when omitted — sending it (even as `null`) replaces\nthe value, omitting it keeps the existing one. `response_format` follows the\nsame rule: omitting it keeps the stored format, sending `null` clears it so\nruns fall back to the default for this kind of trigger.\n\nThe merged result is validated as a whole against the definition's\n`config_schema`, so a partial edit can still be rejected over a field it\ndidn't touch. Scheduler `day_of_month` values follow the same rule as on\ncreate: a day the target month is too short for runs on that month's last\nday rather than being rejected.",
-        "operationId": "triggers-update_trigger",
+        "operationId": "update_trigger",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5717,7 +5717,7 @@
         ],
         "summary": "Delete Trigger",
         "description": "Delete a trigger by ID within the caller's organisation.\n\nA remote trigger's webhook is unregistered first (a plain `def` for the\nsame reason as `create_trigger`); if the 3rd party cannot be reached, the\nresponse is 502 and the trigger stays.",
-        "operationId": "triggers-delete_trigger",
+        "operationId": "delete_trigger",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5800,7 +5800,7 @@
         ],
         "summary": "Verify Remote Trigger Webhook",
         "description": "Check the webhook a remote trigger registered in the 3rd-party system. Reports only; nothing is changed. Returns 404 for a trigger that is not a remote one.",
-        "operationId": "triggers-verify_remote_trigger_webhook",
+        "operationId": "verify_remote_trigger_webhook",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5860,7 +5860,7 @@
         ],
         "summary": "Create Node",
         "description": "Create a knowledge-base node (folder or document) in the caller's org.\n\nA `document` may carry inline `markdown` or reference an uploaded file\nvia `source_file_id`; a `folder` is a structural container. `parent_id`\nmust reference a live folder in the caller's organisation (root when null).\n`summary` is an optional free-text summary and `metadata` an optional\ncaller-composed JSON object; both may be set on either type.",
-        "operationId": "knowledge-base-create_node",
+        "operationId": "create_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -5926,7 +5926,7 @@
         ],
         "summary": "List Nodes",
         "description": "List a node's direct children, or the organisation's roots.\n\nOmit `parent_id` for the top-level (root) nodes; pass `parent_id` to list a\nnode's direct children (404 if that node does not exist in the caller's\norganisation). Nodes are ordered by type (folders before documents), then by\nname A-Z, unless `sort_by=citations` ranks them by citation count instead.\nUse `GET /nodes/tree` for the full nested hierarchy. Nodes carry no document\nbody.\n\n`citation_count` is how often agents have read a document; for a folder it is\nthe sum over its whole subtree.",
-        "operationId": "knowledge-base-list_nodes",
+        "operationId": "list_nodes",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6027,7 +6027,7 @@
         ],
         "summary": "Suggest Document Title",
         "description": "Generate a title suggestion for a not-yet-created document from its Markdown body.\n\n400 if `markdown` is blank. If the suggested title exactly matches\n(case-insensitively) an existing node's name anywhere in the caller's\norganisation, a disambiguating \" (n)\" is appended. 503 if no usable\nlanguage model provider is configured for the organisation.",
-        "operationId": "knowledge-base-suggest_document_title",
+        "operationId": "suggest_document_title",
         "requestBody": {
           "content": {
             "application/json": {
@@ -6105,7 +6105,7 @@
         ],
         "summary": "Create Document From File",
         "description": "Create a document node from an uploaded file in the caller's org.\n\nThe raw file is stored and converted to Markdown by a background task; the\ndocument is returned immediately with an empty body and parse status\n`pending`. Poll `GET /nodes/{node_id}/document` for the converted content and\nfinal status. `parent_id` must reference a live folder (root when omitted);\n`name` defaults to the uploaded filename; `summary` is an optional free-text\nsummary of the document. 413 if the file is too large, 415 if its type cannot\nbe converted.\n\nA node's `metadata` is not settable here: this request is `multipart/form-data`,\nwhose fields are flat text, so a JSON object could only travel as an encoded\nstring. Set it with `PATCH /nodes/{node_id}` once the document exists.",
-        "operationId": "knowledge-base-create_document_from_file",
+        "operationId": "create_document_from_file",
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -6186,7 +6186,7 @@
         ],
         "summary": "Update Node",
         "description": "Update a knowledge-base node's own attributes in the caller's organisation.\n\nOnly the node's name, summary and metadata are mutable here; tree position is\nchanged via move and the document body via the document-content endpoint.\nFields are applied with PATCH semantics: an omitted field is left unchanged,\nand a `null` summary or `metadata` clears it. A provided `metadata` replaces\nthe stored object wholesale rather than merging into it. 404 if the node does\nnot exist in the caller's organisation.",
-        "operationId": "knowledge-base-update_node",
+        "operationId": "update_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6273,7 +6273,7 @@
         ],
         "summary": "Delete Node",
         "description": "Soft delete a node by its ID and its whole subtree.",
-        "operationId": "knowledge-base-delete_node",
+        "operationId": "delete_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6333,7 +6333,7 @@
         ],
         "summary": "Get Node",
         "description": "Get a node's full view by its ID.\n\n404 if the node does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-get_node",
+        "operationId": "get_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6402,7 +6402,7 @@
         ],
         "summary": "Move Node",
         "description": "Reparent a node within the caller's organisation (null parent ⇒ root).\n\nThe destination parent must be a live folder in the caller's organisation;\na node cannot be moved into its own subtree. 404 if the node does not\nexist; 400 for an invalid destination (not a folder, missing, or a cycle).\nThe node's subtree paths are rewritten server-side.",
-        "operationId": "knowledge-base-move_node",
+        "operationId": "move_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6491,7 +6491,7 @@
         ],
         "summary": "Update Document Content",
         "description": "Replace a document node's body in the caller's organisation.\n\nOnly valid for `document` nodes (400 otherwise, and 404 if the node does\nnot exist). `source_file_id`, when given, must reference an existing file\nin the caller's organisation (400 otherwise). Returns the updated document.",
-        "operationId": "knowledge-base-update_document_content",
+        "operationId": "update_document_content",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6578,7 +6578,7 @@
         ],
         "summary": "Get Document",
         "description": "Get a document node's full view by its ID.\n\n400 if the node exists but is not a document;\n404 if the node does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-get_document",
+        "operationId": "get_document",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6657,7 +6657,7 @@
         ],
         "summary": "List Node Tree",
         "description": "List the node hierarchy for the caller's organisation as a nested forest.\n\nWith `root_id`, returns that node's subtree (404 if it does not exist in\nthe caller's organisation); otherwise the whole organisation tree. Siblings\nare ordered by type (folders before documents), then by name A-Z, unless\n`sort_by=citations` reorders every level by citation count instead. This is a\nstructure view: nodes carry neither a document body nor their `metadata` —\nread those per node from the document and get-node endpoints.\n\nWith `search` (at least 3 characters, 400 below that), the tree keeps only\nnodes whose name contains it (case-insensitive substring), the ancestors\nleading to them, and — for a folder that matched — its whole subtree.\n`children: []` always means a node with no children, filter or not. The\nfilters compose: with both, only matches inside `root_id`'s subtree are\nreturned.\n\n`citation_count` is how often agents have read a document; for a folder it\nis the sum over its whole subtree, and it is unaffected by `search` — a\nfolder reports everything it contains, not just what the filter kept.",
-        "operationId": "knowledge-base-list_node_tree",
+        "operationId": "list_node_tree",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6792,7 +6792,7 @@
         ],
         "summary": "List Most Cited Documents",
         "description": "List the organisation's most-cited documents, highest first.\n\nRanks documents only — folders never appear, since a folder's count is a\nrollup over its subtree rather than something it earned itself. Ties break\nby name (case-insensitive), then id, so repeated calls return the same\norder. `limit` defaults to 10.",
-        "operationId": "knowledge-base-list_most_cited_documents",
+        "operationId": "list_most_cited_documents",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6866,7 +6866,7 @@
         ],
         "summary": "Get Overview",
         "description": "Get the Knowledge Base \"overview\" tab.\n\nReports six organisation-wide signals — total documents, content\ncitations, total drafts, drafts older than 60 days, failed documents\n(parse or embedding failure), and documents with a duplicate\n(case-insensitive) name. Each metric carries its current total, the\nchange against the count before the current calendar month, and (except\n`stale_drafts`, a snapshot with no time axis) a `group`-bucketed time\nseries of new occurrences across `date_range`. Accessible by any member\nof the organisation.",
-        "operationId": "knowledge-base-get_overview",
+        "operationId": "get_overview",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -6962,7 +6962,7 @@
         ],
         "summary": "List Agents Using Knowledge Node",
         "description": "List agents that use the given knowledge-base node as a branch scope.\n\nReturns a paginated list of agents sorted alphabetically (A-Z). Each item\nincludes the agent's id, identifier, name, description and enabled status.\n\n404 if the node does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-list_agents_using_knowledge_node",
+        "operationId": "list_agents_using_knowledge_node",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7064,7 +7064,7 @@
         ],
         "summary": "List Document Versions",
         "description": "List a document's version history and which version is currently live.\n\nRows are metadata only (no body); fetch a single version's body via\n`GET /nodes/{node_id}/versions/{version_id}`. `published_version_id` is null\nwhile the document has only a draft. 400 if the node is not a document;\n404 if it does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-list_document_versions",
+        "operationId": "list_document_versions",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7143,7 +7143,7 @@
         ],
         "summary": "Get Document Version",
         "description": "Get a single document version's full view (metadata + body).\n\n400 if the node is not a document; 404 if the node or the version does not\nexist in the caller's organisation.",
-        "operationId": "knowledge-base-get_document_version",
+        "operationId": "get_document_version",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7229,7 +7229,7 @@
         ],
         "summary": "Discard Document Draft",
         "description": "Discard an unpublished draft version without publishing it.\n\nDeletes the draft and any chunks staged under it. 400 if the version is not\nan editable draft (published/archived versions cannot be discarded); 404 if\nthe node or version does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-discard_document_draft",
+        "operationId": "discard_document_draft",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7310,7 +7310,7 @@
         ],
         "summary": "Publish Document Version",
         "description": "Publish a document's draft version, making it the live version.\n\nEdit-locks the draft and enqueues a background job that embeds the content\nand then atomically flips the document's live pointer — so retrieval never\nsees a half-built version. Returns immediately with the version in its\n`publishing` state; poll `GET /nodes/{node_id}/versions` for `embedding_status`\nto progress. 400 if the version is not an editable draft; 404 if the node or\nversion does not exist in the caller's organisation.",
-        "operationId": "knowledge-base-publish_document_version",
+        "operationId": "publish_document_version",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7398,7 +7398,7 @@
         ],
         "summary": "Rollback Document Version",
         "description": "Roll a document back to a previously-archived version.\n\nEnqueues the same embed-then-flip job as publish for the target version (a\nfast re-point when its embeddings still exist, re-embedding if a model switch\nleft them stale). Returns the target version immediately. 400 if the target\nis not an archived version; 404 if the node or version does not exist in the\ncaller's organisation.",
-        "operationId": "knowledge-base-rollback_document_version",
+        "operationId": "rollback_document_version",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7486,7 +7486,7 @@
         ],
         "summary": "Restore Document Version As Draft",
         "description": "Start a new editable draft from a previously-archived version.\n\nUnlike rollback (which re-publishes the archived snapshot unchanged), this\nmints a fresh draft (the next version number) whose content is copied from the\narchived version, leaving the archived row intact in history — so an old\nversion can be revised and then published through the normal draft flow.\nReturns the new draft immediately; nothing is live until it is published.\n400 if the target is not an archived version; 404 if the node or version does\nnot exist in the caller's organisation.",
-        "operationId": "knowledge-base-restore_document_version_as_draft",
+        "operationId": "restore_document_version_as_draft",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7574,7 +7574,7 @@
         ],
         "summary": "Upload Knowledge Document Attachment",
         "description": "Attach an image or file to a document.\n\nUpload as `multipart/form-data` with a single `file` field. The attachment\nbelongs to the document, not to a version, so uploading stages no draft and\nchanges nothing that is live. Reference it from the Markdown afterwards as\n`attachment:<id>` and save the document; a reference to an attachment the\ndocument does not have is rejected with 400.\n\nAccepted types: images (JPEG, PNG, GIF, WebP) plus PDF, Word, Excel and text\nfiles. An image is decoded to check it is valid and is stored under the type\nread from its bytes. 400 if the node is a folder or the image is corrupt;\n404 if the document does not exist in the caller's organisation; 413 if the\nfile exceeds the upload limit (10 MB, or 5 MB for an image); 415 for any\nother type.",
-        "operationId": "knowledge-base-upload_knowledge_document_attachment",
+        "operationId": "upload_knowledge_document_attachment",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7664,7 +7664,7 @@
         ],
         "summary": "List Knowledge Document Attachments",
         "description": "List a document's attachments, oldest first, with signed URLs.\n\n400 if the node is a folder; 404 if the document does not exist in the\ncaller's organisation.",
-        "operationId": "knowledge-base-list_knowledge_document_attachments",
+        "operationId": "list_knowledge_document_attachments",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7733,7 +7733,7 @@
         ],
         "summary": "Delete Knowledge Document Attachment",
         "description": "Delete an attachment that no version of the document references.\n\nEvery version counts, archived ones included, because a rollback or restore\ncan bring any of them back. Published and archived versions never change,\nso an attachment one of them references stays as long as the document\nexists. 409 if a version references it; 404 if the document or attachment\ndoes not exist in the caller's organisation.",
-        "operationId": "knowledge-base-delete_knowledge_document_attachment",
+        "operationId": "delete_knowledge_document_attachment",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -7816,7 +7816,7 @@
         ],
         "summary": "Get Knowledge Document Attachment Content",
         "description": "Serve an attachment's bytes, authorised by the signed token in its `url`.\n\nNo bearer token is needed, so the URL works as an `<img>` source. Images\nare served inline; every other type is served as a download, so a browser\nnever renders an uploaded HTML or text file as a page. Attachments never\nchange, so the response carries an ETag and a matching `If-None-Match`\ngets 304. 401 if the token is invalid or expired (fetch the document again\nfor a fresh URL); 404 if the token names a different attachment, or the\nattachment or its document no longer exists.",
-        "operationId": "knowledge-base-get_knowledge_document_attachment_content",
+        "operationId": "get_knowledge_document_attachment_content",
         "parameters": [
           {
             "name": "node_id",
@@ -7892,7 +7892,7 @@
         ],
         "summary": "List Reports",
         "description": "List reports in the caller's organisation, optionally filtered.\n\nSupports pagination via `skip` and `limit`, and filtering by `search`,\n`agent_id`, `status`, and `daterange`. Filters compose: when multiple are\nsupplied, the result set is the intersection.",
-        "operationId": "reports-list_reports",
+        "operationId": "list_reports",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8033,7 +8033,7 @@
         ],
         "summary": "Get Report",
         "description": "Retrieve a report by ID within the caller's organisation.",
-        "operationId": "reports-get_report",
+        "operationId": "get_report",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8100,7 +8100,7 @@
         ],
         "summary": "Delete Report",
         "description": "Delete a report by ID within the caller's organisation.",
-        "operationId": "reports-delete_report",
+        "operationId": "delete_report",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8162,7 +8162,7 @@
         ],
         "summary": "Submit Report For Review",
         "description": "Submit a report for review (DRAFT -> IN_REVIEW). A no-op if already IN_REVIEW.",
-        "operationId": "reports-submit_report_for_review",
+        "operationId": "submit_report_for_review",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8241,7 +8241,7 @@
         ],
         "summary": "Publish Report",
         "description": "Publish a report (IN_REVIEW -> PUBLISHED). A no-op if already PUBLISHED.",
-        "operationId": "reports-publish_report",
+        "operationId": "publish_report",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8320,7 +8320,7 @@
         ],
         "summary": "Unpublish Report",
         "description": "Unpublish a report (PUBLISHED -> IN_REVIEW). A no-op if already IN_REVIEW.",
-        "operationId": "reports-unpublish_report",
+        "operationId": "unpublish_report",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8399,7 +8399,7 @@
         ],
         "summary": "Return Report To Draft",
         "description": "Return a report to draft (IN_REVIEW -> DRAFT, or PUBLISHED -> DRAFT).\n\nA no-op if already DRAFT.",
-        "operationId": "reports-return_report_to_draft",
+        "operationId": "return_report_to_draft",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8478,7 +8478,7 @@
         ],
         "summary": "Update Action Item",
         "description": "Patch one action item's status, assignee, and/or due date.\n\n`line_id` is the 0-based position of the action item within the\n`action_items` block's `actions` list. Merge semantics: only fields\npresent in the body are changed; send `null` to explicitly clear\n`assignee` or `due_date`, and omit a field to leave it as-is.",
-        "operationId": "reports-update_action_item",
+        "operationId": "update_action_item",
         "security": [
           {
             "OAuth2PasswordBearer": []
