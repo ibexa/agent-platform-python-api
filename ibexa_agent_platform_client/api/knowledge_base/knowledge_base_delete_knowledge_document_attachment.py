@@ -1,0 +1,139 @@
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
+
+import httpx2
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...types import Response
+
+
+def _get_kwargs(
+    node_id: int,
+    attachment_id: UUID,
+) -> dict[str, Any]:
+
+    _kwargs: dict[str, Any] = {
+        "method": "delete",
+        "url": "/api/v1/knowledge-base/nodes/{node_id}/attachments/{attachment_id}".format(
+            node_id=quote(str(node_id), safe=""),
+            attachment_id=quote(str(attachment_id), safe=""),
+        ),
+    }
+
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | None:
+    if response.status_code == 204:
+        return None
+
+    if response.status_code == 400:
+        return None
+
+    if response.status_code == 401:
+        return None
+
+    if response.status_code == 404:
+        return None
+
+    if response.status_code == 409:
+        return None
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    node_id: int,
+    attachment_id: UUID,
+    *,
+    client: AuthenticatedClient,
+) -> Response[Any]:
+    """Delete Knowledge Document Attachment
+
+     Delete an attachment that no version of the document references.
+
+    Every version counts, archived ones included, because a rollback or restore
+    can bring any of them back. Published and archived versions never change,
+    so an attachment one of them references stays as long as the document
+    exists. 409 if a version references it; 404 if the document or attachment
+    does not exist in the caller's organisation.
+
+    Args:
+        node_id (int):
+        attachment_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+    """
+
+    kwargs = _get_kwargs(
+        node_id=node_id,
+        attachment_id=attachment_id,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio_detailed(
+    node_id: int,
+    attachment_id: UUID,
+    *,
+    client: AuthenticatedClient,
+) -> Response[Any]:
+    """Delete Knowledge Document Attachment
+
+     Delete an attachment that no version of the document references.
+
+    Every version counts, archived ones included, because a rollback or restore
+    can bring any of them back. Published and archived versions never change,
+    so an attachment one of them references stays as long as the document
+    exists. 409 if a version references it; 404 if the document or attachment
+    does not exist in the caller's organisation.
+
+    Args:
+        node_id (int):
+        attachment_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any]
+    """
+
+    kwargs = _get_kwargs(
+        node_id=node_id,
+        attachment_id=attachment_id,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)

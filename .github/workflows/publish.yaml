@@ -1,0 +1,30 @@
+name: Publish to ghcr.io
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.13
+      - run: uv build
+      - uses: oras-project/setup-oras@v1
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Push distributions as OCI artifact
+        run: |
+          VERSION="$(uv run python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          cd dist
+          oras push "$IMAGE:$VERSION" "$IMAGE:latest" \
+            --artifact-type application/vnd.python.distribution \
+            ./*.whl:application/zip ./*.tar.gz:application/gzip

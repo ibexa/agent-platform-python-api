@@ -1,0 +1,38 @@
+name: Update client
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec_url:
+        description: OpenAPI specification URL
+        required: false
+        default: https://api.ibexa.ai/api/v1/openapi.json
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.13
+      - run: uv sync --group dev
+      - name: Regenerate client (public endpoints only)
+        run: uv run scripts/generate.sh "${{ inputs.spec_url }}"
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/update-client
+          delete-branch: true
+          commit-message: "chore: update client from OpenAPI specification"
+          title: "chore: update client from OpenAPI specification"
+          body: |
+            Regenerated with `openapi-python-client` from `${{ inputs.spec_url }}`,
+            keeping only operations tagged `public`.
