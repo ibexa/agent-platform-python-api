@@ -1,4 +1,4 @@
-# Ibexa Agent Platform Python API client
+# Ibexa Agentic Marketing Platform Python API client
 
 Python client for the Ibexa Agentic Marketing Platform REST API, generated with
 [openapi-python-client](https://github.com/openapi-generators/openapi-python-client)
