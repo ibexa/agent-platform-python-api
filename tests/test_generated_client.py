@@ -273,3 +273,15 @@ def test_model_round_trip(name):
     model = cls.from_dict(data)
     assert cls.from_dict(model.to_dict()) == model
     assert model.to_dict() is not UNSET
+
+
+def test_optional_json_body_can_be_omitted():
+    module = importlib.import_module("iamp.api.webhooks.receive_webhook")
+    bodies: list[bytes] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        bodies.append(request.content)
+        return httpx2.Response(200, json={"status": "ok"})
+
+    module.sync_detailed(token="abc", client=make_client(handler))
+    assert bodies == [b""]

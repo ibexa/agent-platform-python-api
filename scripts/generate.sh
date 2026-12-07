@@ -27,3 +27,4 @@ openapi-python-client generate \
     --meta none \
     --output-path iamp \
     --overwrite
+python scripts/patch_generated.py iamp/api
