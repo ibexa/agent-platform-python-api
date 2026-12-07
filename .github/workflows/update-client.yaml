@@ -21,7 +21,7 @@ jobs:
       - run: uv python install 3.13
       - run: uv sync --group dev
       - name: Regenerate client (public endpoints only)
-        run: uv run scripts/generate.sh "${{ inputs.spec_url }}"
+        run: uv run bash scripts/generate.sh "${{ inputs.spec_url }}"
       - name: Lint
         run: |
           uv run ruff check .

@@ -1,5 +1,5 @@
 project_name_override: ibexa-agent-platform-client
-package_name_override: ibexa_agent_platform_client
+package_name_override: iamp
 use_path_prefixes_for_title_model_names: false
 post_hooks:
   - "ruff check --fix-only --unsafe-fixes ."

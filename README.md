@@ -12,11 +12,11 @@ Run the **Update client** GitHub workflow (manual trigger), or locally:
 
 ```bash
 uv sync --group dev
-uv run scripts/generate.sh
+uv run bash scripts/generate.sh
 ```
 
 This downloads the spec, filters it to `public` operations (`scripts/prepare_openapi.py`,
-output in `spec/openapi.public.json`) and regenerates `ibexa_agent_platform_client/`.
+output in `spec/openapi.public.json`) and regenerates `iamp/`.
 
 ## Quality
 

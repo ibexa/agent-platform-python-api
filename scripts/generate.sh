@@ -11,5 +11,5 @@ openapi-python-client generate \
     --path spec/openapi.public.json \
     --config openapi-python-client-config.yml \
     --meta none \
-    --output-path ibexa_agent_platform_client \
+    --output-path iamp \
     --overwrite
