@@ -63,3 +63,6 @@ ignore = [
 "iamp/{__init__,client,errors,types}.py" = ["ARG001", "UP", "B", "C4", "E", "W"]
 # Mock transport handlers must accept the request.
 "tests/**" = ["ARG001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
