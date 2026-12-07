@@ -71,42 +71,47 @@ print(execution.id)
 `started`, then the agent's frames (`token`, `tool_call_start`, `tool_call_end`, `tool_call_error`,
 `mcp_auth_required`, `message`) and finally `done`, carrying the terminal `status` and the `result`.
 
-The generated `iamp.api.executions.attach_execution_stream` function buffers the whole response, so to
-consume events as they arrive, stream through the client's underlying HTTP client:
+The generated `iamp.api.executions.attach_execution_stream` function buffers the whole response, so
+use the built-in `iamp.sse` helpers instead. They decode the stream incrementally and, on a dropped
+connection, reconnect transparently with the last received `Last-Event-ID` (no duplicated or lost
+events). Iteration ends after the terminal event (`done`, `error` or `no_active_run`).
 
 ```python
-import json
-from collections.abc import Iterator
+from iamp.sse import EventType, stream_execution
 
-
-def sse_events(client: AuthenticatedClient, path: str) -> Iterator[tuple[str, str]]:
-    headers = {"Accept": "text/event-stream"}
-    with client.get_httpx_client().stream("GET", path, headers=headers) as response:
-        response.raise_for_status()
-        event, data = "message", []
-        for line in response.iter_lines():
-            if line == "":
-                if data:
-                    yield event, "\n".join(data)
-                event, data = "message", []
-            elif line.startswith("event:"):
-                event = line.removeprefix("event:").strip()
-            elif line.startswith("data:"):
-                data.append(line.removeprefix("data:").removeprefix(" "))
-
-
-with client:
-    for event, data in sse_events(client, f"/api/v1/executions/{execution.id}/stream"):
-        if event == "token":
-            print(data, end="", flush=True)
-        elif event == "done":
-            outcome = json.loads(data)
-            print("\nStatus:", outcome["status"])
-            break
+with stream_execution(client, execution.id) as stream:
+    for event in stream:
+        if event.event == EventType.TOKEN:
+            print(event.data, end="", flush=True)
+        elif event.event == EventType.DONE:
+            print("\nStatus:", event.json()["status"])
 ```
 
-To resume after a dropped connection, send the id of the last received event in the
-`Last-Event-ID` header.
+Each `ServerSentEvent` has `event`, `data`, `id`, `retry` and a `json()` helper. If you only need the
+outcome, `stream_execution(client, execution.id).result()` returns the terminal event.
+
+Async variant:
+
+```python
+from iamp.sse import astream_execution
+
+async with astream_execution(client, execution.id) as stream:
+    async for event in stream:
+        ...
+```
+
+Conversation messages stream the same way: `stream_message(client, conversation_id, body)` sends a
+message (`POST`) and streams the reply, resuming with `GET` so the message is never re-sent, and
+`stream_conversation(client, conversation_id)` watches the in-flight response. Async versions are
+`astream_message` and `astream_conversation`.
+
+Options (all optional keyword arguments): `max_reconnects` (default 5), `reconnect_delay` in seconds
+(default 1.0; overridden by the server's `retry` field), `read_timeout` (default: none) and
+`last_event_id` to resume a stream you were watching earlier. `StreamInterruptedError` is raised when
+the stream cannot be resumed; non-200 responses raise `iamp.errors.UnexpectedStatus`. A
+`streaming_busy` error from the server is retried automatically instead of being surfaced.
+
+The `iamp/sse/` package is hand-written; `scripts/generate.sh` preserves it when regenerating.
 
 ## Regenerating
 
