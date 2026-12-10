@@ -25,6 +25,13 @@ jobs:
           VERSION="$(uv run python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           cd dist
-          oras push "$IMAGE:$VERSION" "$IMAGE:latest" \
+          FILES=()
+          for file in ./*.whl; do
+            FILES+=("$file:application/zip")
+          done
+          for file in ./*.tar.gz; do
+            FILES+=("$file:application/gzip")
+          done
+          oras push "$IMAGE:$VERSION,latest" \
             --artifact-type application/vnd.python.distribution \
-            ./*.whl:application/zip ./*.tar.gz:application/gzip
+            "${FILES[@]}"
