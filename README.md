@@ -2,7 +2,7 @@
 
 Python client for the Ibexa Agentic Marketing Platform REST API, generated with
 [openapi-python-client](https://github.com/openapi-generators/openapi-python-client)
-from <https://api.ibexa.ai/api/v1/openapi.json>. Only endpoints tagged `public` are included.
+from <https://api.ibexa.ai/api/v1/openapi.json>, which contains the public API endpoints.
 
 License: GPL-2.0-only (see `LICENSE`).
 
@@ -122,8 +122,8 @@ uv sync --group dev
 uv run bash scripts/generate.sh
 ```
 
-This downloads the spec, filters it to `public` operations (`scripts/prepare_openapi.py`,
-output in `spec/openapi.public.json`) and regenerates `iamp/`.
+This downloads the official spec, applies generator compatibility fixes
+(`scripts/prepare_openapi.py`, output in `spec/openapi.prepared.json`) and regenerates `iamp/`.
 
 ## Quality
 

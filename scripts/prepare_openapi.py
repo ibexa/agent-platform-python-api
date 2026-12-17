@@ -1,4 +1,4 @@
-"""Download the Ibexa Agent Platform OpenAPI spec and keep only `public` operations.
+"""Download and normalize the Ibexa Agent Platform OpenAPI spec.
 
 Usage: python scripts/prepare_openapi.py [--source URL_OR_PATH] [--output PATH]
 """
@@ -11,7 +11,9 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_SOURCE = "https://api.ibexa.ai/api/v1/openapi.json"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "spec" / "openapi.public.json"
+DEFAULT_OUTPUT = (
+    Path(__file__).resolve().parent.parent / "spec" / "openapi.prepared.json"
+)
 PUBLIC_TAG = "public"
 HTTP_METHODS = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
 COMPONENT_PREFIX = "#/components/"
@@ -24,19 +26,9 @@ def load(source: str) -> dict[str, Any]:
     return json.loads(Path(source).read_text())
 
 
-def filter_public(spec: dict[str, Any]) -> dict[str, Any]:
-    paths: dict[str, Any] = {}
-    for path, item in spec.get("paths", {}).items():
-        kept = {
-            key: value
-            for key, value in item.items()
-            if key not in HTTP_METHODS or PUBLIC_TAG in value.get("tags", [])
-        }
-        if any(key in HTTP_METHODS for key in kept):
-            paths[path] = kept
-
+def prepare_spec(spec: dict[str, Any]) -> dict[str, Any]:
+    paths = spec.get("paths", {})
     result = {**spec, "paths": paths}
-    result["tags"] = [t for t in spec.get("tags", []) if t.get("name") == PUBLIC_TAG]
     result["components"] = prune_components(spec.get("components", {}), paths)
     strip_tag_prefixes(result["paths"])
     drop_freeform_titles(result["paths"])
@@ -130,16 +122,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
 
-    filtered = filter_public(load(args.source))
-    if not filtered["paths"]:
-        sys.stderr.write(
-            f"No operations tagged '{PUBLIC_TAG}' found in {args.source}\n"
-        )
+    prepared = prepare_spec(load(args.source))
+    if not any(
+        method in item for item in prepared["paths"].values() for method in HTTP_METHODS
+    ):
+        sys.stderr.write(f"No operations found in {args.source}\n")
         return 1
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(filtered, indent=2, ensure_ascii=False) + "\n")
-    sys.stdout.write(f"Wrote {len(filtered['paths'])} public paths to {args.output}\n")
+    args.output.write_text(json.dumps(prepared, indent=2, ensure_ascii=False) + "\n")
+    sys.stdout.write(f"Wrote {len(prepared['paths'])} paths to {args.output}\n")
     return 0
 
 

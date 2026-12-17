@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate the client from the live spec, keeping only `public` endpoints.
+# Regenerate the client from the official OpenAPI spec.
 # Hand-written code (iamp/sse) is preserved.
 # Usage: scripts/generate.sh [spec-url-or-path]
 set -euo pipefail
@@ -22,7 +22,7 @@ for name in "${HANDWRITTEN[@]}"; do
 done
 rm -rf iamp
 openapi-python-client generate \
-    --path spec/openapi.public.json \
+    --path spec/openapi.prepared.json \
     --config openapi-python-client-config.yml \
     --meta none \
     --output-path iamp \

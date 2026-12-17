@@ -20,7 +20,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv python install 3.13
       - run: uv sync --group dev
-      - name: Regenerate client (public endpoints only)
+      - name: Regenerate client from OpenAPI spec
         run: uv run bash scripts/generate.sh "${{ inputs.spec_url }}"
       - name: Lint
         run: |
@@ -35,4 +35,4 @@ jobs:
           title: "chore: update client from OpenAPI specification"
           body: |
             Regenerated with `openapi-python-client` from `${{ inputs.spec_url }}`,
-            keeping only operations tagged `public`.
+            using all operations from the official OpenAPI spec.

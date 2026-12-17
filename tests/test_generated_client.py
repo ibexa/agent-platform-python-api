@@ -18,7 +18,7 @@ from iamp import AuthenticatedClient, Client, errors
 from iamp.types import UNSET
 
 SPEC = json.loads(
-    (Path(__file__).parent.parent / "spec" / "openapi.public.json").read_text()
+    (Path(__file__).parent.parent / "spec" / "openapi.prepared.json").read_text()
 )
 SCHEMAS = SPEC["components"]["schemas"]
 BASE_URL = "https://api.example.test"
@@ -66,6 +66,8 @@ def sample(schema: dict[str, Any], depth: int = 0) -> Any:
     if kind == "boolean":
         return True
     fmt = schema.get("format")
+    if fmt == "binary":
+        return b"file contents"
     if fmt == "date-time":
         return "2024-01-01T00:00:00Z"
     if fmt == "date":
@@ -143,8 +145,8 @@ OPERATIONS = operations()
 IDS = [f"{op['tags'][0]}.{op['operationId']}" for _, _, op in OPERATIONS]
 
 
-def test_all_public_operations_have_modules():
-    assert len(OPERATIONS) == 100
+def test_all_spec_operations_have_modules():
+    assert OPERATIONS
     for _, _, op in OPERATIONS:
         module = module_for(op)
         for fn in ("sync_detailed", "asyncio_detailed"):
