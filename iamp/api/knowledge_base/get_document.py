@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentResponseSchema]:
-    """Get Document
+    """Get document
 
      Get a document node's full view by its ID.
 
@@ -104,7 +104,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentResponseSchema | None:
-    """Get Document
+    """Get document
 
      Get a document node's full view by its ID.
 
@@ -133,7 +133,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentResponseSchema]:
-    """Get Document
+    """Get document
 
      Get a document node's full view by its ID.
 
@@ -165,7 +165,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentResponseSchema | None:
-    """Get Document
+    """Get document
 
      Get a document node's full view by its ID.
 

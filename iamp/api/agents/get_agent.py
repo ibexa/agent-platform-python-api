@@ -62,7 +62,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentDetailResponseSchema | Any]:
-    """Get Agent
+    """Get agent
 
      Get agent by ID.
 
@@ -96,7 +96,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> AgentDetailResponseSchema | Any | None:
-    """Get Agent
+    """Get agent
 
      Get agent by ID.
 
@@ -125,7 +125,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentDetailResponseSchema | Any]:
-    """Get Agent
+    """Get agent
 
      Get agent by ID.
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> AgentDetailResponseSchema | Any | None:
-    """Get Agent
+    """Get agent
 
      Get agent by ID.
 

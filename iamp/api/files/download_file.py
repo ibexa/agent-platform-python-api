@@ -64,7 +64,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Download File
+    """Download file
 
      Download the raw content of a file attached to a conversation.
 
@@ -98,7 +98,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Download File
+    """Download file
 
      Download the raw content of a file attached to a conversation.
 

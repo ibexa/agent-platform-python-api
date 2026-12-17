@@ -28,6 +28,8 @@ class AgentListItemResponseSchema:
         agent_type (str):
         is_enabled (bool):
         can_be_subagent (bool):
+        is_bookmarked (bool): Whether the current user bookmarked the agent. Bookmarks are personal and list the agent
+            first for that user.
         created_by (None | UUID):
         metrics (AgentMetricsSchema): Agent execution metrics.
         description (None | str | Unset):
@@ -40,6 +42,7 @@ class AgentListItemResponseSchema:
     agent_type: str
     is_enabled: bool
     can_be_subagent: bool
+    is_bookmarked: bool
     created_by: None | UUID
     metrics: AgentMetricsSchema
     description: None | str | Unset = UNSET
@@ -59,6 +62,8 @@ class AgentListItemResponseSchema:
         is_enabled = self.is_enabled
 
         can_be_subagent = self.can_be_subagent
+
+        is_bookmarked = self.is_bookmarked
 
         created_by: None | str
         if isinstance(self.created_by, UUID):
@@ -85,6 +90,7 @@ class AgentListItemResponseSchema:
                 "agent_type": agent_type,
                 "is_enabled": is_enabled,
                 "can_be_subagent": can_be_subagent,
+                "is_bookmarked": is_bookmarked,
                 "created_by": created_by,
                 "metrics": metrics,
             }
@@ -112,6 +118,8 @@ class AgentListItemResponseSchema:
         is_enabled = d.pop("is_enabled")
 
         can_be_subagent = d.pop("can_be_subagent")
+
+        is_bookmarked = d.pop("is_bookmarked")
 
         def _parse_created_by(data: object) -> None | UUID:
             if data is None:
@@ -147,6 +155,7 @@ class AgentListItemResponseSchema:
             agent_type=agent_type,
             is_enabled=is_enabled,
             can_be_subagent=can_be_subagent,
+            is_bookmarked=is_bookmarked,
             created_by=created_by,
             metrics=metrics,
             description=description,

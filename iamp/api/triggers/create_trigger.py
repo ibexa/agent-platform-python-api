@@ -79,7 +79,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateTriggerPayloadSchema,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Create Trigger
+    """Create trigger
 
      Create a new trigger bound to an agent.
 
@@ -129,7 +129,7 @@ def sync(
     client: AuthenticatedClient,
     body: CreateTriggerPayloadSchema,
 ) -> Any | TriggerResponseSchema | None:
-    """Create Trigger
+    """Create trigger
 
      Create a new trigger bound to an agent.
 
@@ -174,7 +174,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateTriggerPayloadSchema,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Create Trigger
+    """Create trigger
 
      Create a new trigger bound to an agent.
 
@@ -222,7 +222,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateTriggerPayloadSchema,
 ) -> Any | TriggerResponseSchema | None:
-    """Create Trigger
+    """Create trigger
 
      Create a new trigger bound to an agent.
 

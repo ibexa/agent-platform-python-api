@@ -62,7 +62,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ExecutionResponseSchema]:
-    """Get Execution
+    """Get execution
 
      Get agent execution by ID.
 
@@ -95,7 +95,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ExecutionResponseSchema | None:
-    """Get Execution
+    """Get execution
 
      Get agent execution by ID.
 
@@ -123,7 +123,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ExecutionResponseSchema]:
-    """Get Execution
+    """Get execution
 
      Get agent execution by ID.
 
@@ -154,7 +154,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ExecutionResponseSchema | None:
-    """Get Execution
+    """Get execution
 
      Get agent execution by ID.
 

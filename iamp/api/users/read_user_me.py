@@ -52,7 +52,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Read User Me
+    """Get current user
 
      Get current user.
 
@@ -77,7 +77,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | UserMeResponseSchema | None:
-    """Read User Me
+    """Get current user
 
      Get current user.
 
@@ -98,7 +98,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Read User Me
+    """Get current user
 
      Get current user.
 
@@ -121,7 +121,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | UserMeResponseSchema | None:
-    """Read User Me
+    """Get current user
 
      Get current user.
 

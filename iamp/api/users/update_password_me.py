@@ -73,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UserUpdatePasswordRequestSchema,
 ) -> Response[Any | AppApiRoutesSchemasMessageResponseSchema]:
-    """Update Password Me
+    """Change current user's password
 
      Update own password.
 
@@ -104,7 +104,7 @@ def sync(
     client: AuthenticatedClient,
     body: UserUpdatePasswordRequestSchema,
 ) -> Any | AppApiRoutesSchemasMessageResponseSchema | None:
-    """Update Password Me
+    """Change current user's password
 
      Update own password.
 
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UserUpdatePasswordRequestSchema,
 ) -> Response[Any | AppApiRoutesSchemasMessageResponseSchema]:
-    """Update Password Me
+    """Change current user's password
 
      Update own password.
 
@@ -159,7 +159,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UserUpdatePasswordRequestSchema,
 ) -> Any | AppApiRoutesSchemasMessageResponseSchema | None:
-    """Update Password Me
+    """Change current user's password
 
      Update own password.
 

@@ -75,7 +75,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Restore Document Version As Draft
+    """Restore document version as draft
 
      Start a new editable draft from a previously-archived version.
 
@@ -117,7 +117,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Restore Document Version As Draft
+    """Restore document version as draft
 
      Start a new editable draft from a previously-archived version.
 
@@ -154,7 +154,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Restore Document Version As Draft
+    """Restore document version as draft
 
      Start a new editable draft from a previously-archived version.
 
@@ -194,7 +194,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Restore Document Version As Draft
+    """Restore document version as draft
 
      Start a new editable draft from a previously-archived version.
 

@@ -61,17 +61,35 @@ def sync_detailed(
     client: AuthenticatedClient,
     last_event_id: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Attach Execution Stream
+    """Attach execution stream
 
      Watch an agent execution as it runs.
 
     Emits `queued` while the execution is still waiting for a worker, then
     `started` once one has taken it and created its conversation, then the
     agent's own frames — any of `token` / `tool_call_start` / `tool_call_end` /
-    `tool_call_error` / `mcp_auth_required` / `message` — and finally `done`,
+    `tool_call_error` / `mcp_auth_required` / `skill_load_start` /
+    `skill_load_end` / `skill_load_error` / `message` — and finally `done`,
     carrying the terminal `status`, the `result` and the `response_format` it is
     in. So a client learns the outcome from the stream itself and needs no
-    follow-up request.
+    follow-up request. `tool_call_start` carries `mcp_server`: `{id, name,
+    icon_url}` of the MCP server the call goes to, the same shape as on
+    `trace_step_started`, or null for a tool no MCP server serves, such as a
+    sub-agent.
+
+    Alongside them come the run's trace, step by step: `trace_step_started` when
+    a step starts, with what it was started with, and `trace_step_finished`
+    when it ends, with its final `type`, `status`, `input` and result (a model
+    step's `input`, the tool calls it asked for, is known only then). Both carry the
+    step's `id` and the same fields as a step of `GET
+    /executions/{execution_id}/trace`, so a client can switch from the live view
+    to the stored one without matching on anything else. A step still running
+    when the attempt ends gets `trace_step_finished` as `interrupted` before
+    `done`. A retried run starts its stream over with each attempt.
+
+    The stream is best effort. If it lost any frame on the way (Redis
+    unreachable for a while), `done` carries `frames_lost: true`: read the
+    trace and the conversation instead of trusting what was streamed.
 
     Read-only, and deliberately weaker than triggering one: watching a run must
     not require the right to start one. It consumes no credits, starts nothing,
@@ -131,17 +149,35 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     last_event_id: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Attach Execution Stream
+    """Attach execution stream
 
      Watch an agent execution as it runs.
 
     Emits `queued` while the execution is still waiting for a worker, then
     `started` once one has taken it and created its conversation, then the
     agent's own frames — any of `token` / `tool_call_start` / `tool_call_end` /
-    `tool_call_error` / `mcp_auth_required` / `message` — and finally `done`,
+    `tool_call_error` / `mcp_auth_required` / `skill_load_start` /
+    `skill_load_end` / `skill_load_error` / `message` — and finally `done`,
     carrying the terminal `status`, the `result` and the `response_format` it is
     in. So a client learns the outcome from the stream itself and needs no
-    follow-up request.
+    follow-up request. `tool_call_start` carries `mcp_server`: `{id, name,
+    icon_url}` of the MCP server the call goes to, the same shape as on
+    `trace_step_started`, or null for a tool no MCP server serves, such as a
+    sub-agent.
+
+    Alongside them come the run's trace, step by step: `trace_step_started` when
+    a step starts, with what it was started with, and `trace_step_finished`
+    when it ends, with its final `type`, `status`, `input` and result (a model
+    step's `input`, the tool calls it asked for, is known only then). Both carry the
+    step's `id` and the same fields as a step of `GET
+    /executions/{execution_id}/trace`, so a client can switch from the live view
+    to the stored one without matching on anything else. A step still running
+    when the attempt ends gets `trace_step_finished` as `interrupted` before
+    `done`. A retried run starts its stream over with each attempt.
+
+    The stream is best effort. If it lost any frame on the way (Redis
+    unreachable for a while), `done` carries `frames_lost: true`: read the
+    trace and the conversation instead of trusting what was streamed.
 
     Read-only, and deliberately weaker than triggering one: watching a run must
     not require the right to start one. It consumes no credits, starts nothing,

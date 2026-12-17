@@ -3,6 +3,7 @@ from enum import StrEnum
 
 class TriggerType(StrEnum):
     MANUAL = "MANUAL"
+    PLATFORM = "PLATFORM"
     REMOTE = "REMOTE"
     SCHEDULER = "SCHEDULER"
     UNKNOWN = "UNKNOWN"

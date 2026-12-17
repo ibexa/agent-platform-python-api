@@ -80,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Update Node
+    """Update knowledge base node
 
      Update a knowledge-base node's own attributes in the caller's organisation.
 
@@ -132,7 +132,7 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Update Node
+    """Update knowledge base node
 
      Update a knowledge-base node's own attributes in the caller's organisation.
 
@@ -179,7 +179,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Update Node
+    """Update knowledge base node
 
      Update a knowledge-base node's own attributes in the caller's organisation.
 
@@ -229,7 +229,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Update Node
+    """Update knowledge base node
 
      Update a knowledge-base node's own attributes in the caller's organisation.
 

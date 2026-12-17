@@ -71,23 +71,30 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Create Node
+    """Create knowledge base node
 
-     Create a knowledge-base node (folder or document) in the caller's org.
+     Create a knowledge-base node (folder, document or skill) in the caller's org.
 
     A `document` may carry inline `markdown` or reference an uploaded file
-    via `source_file_id`; a `folder` is a structural container. `parent_id`
-    must reference a live folder in the caller's organisation (root when null).
-    `summary` is an optional free-text summary and `metadata` an optional
-    caller-composed JSON object; both may be set on either type.
+    via `source_file_id`; a `folder` is a structural container. A `skill` is a
+    named procedure agents can be given: its first draft takes `description`,
+    `tags` and `instructions` (the instructions template when omitted), and it
+    reaches agents only once published through
+    `POST /nodes/{node_id}/skill/versions/{version_id}/publish`. A skill's
+    `name` must be unique among the organisation's skills (400 otherwise).
+    Documents and skills are created as drafts. `parent_id` must reference a
+    live folder in the caller's organisation (root when null). `summary` is an
+    optional free-text summary and `metadata` an optional caller-composed JSON
+    object; both may be set on any type.
 
     Args:
         body (CreateNodePayloadSchema): Request schema for creating a knowledge-base node.
 
-            `markdown` / `source_file_id` apply to `document` nodes; for a `folder` they
-            must be omitted (validation fails if provided). `summary` and `metadata` apply
-            to both node types. Tenancy comes from the authenticated caller, not the
-            payload.
+            `markdown` / `source_file_id` apply to `document` nodes and
+            `description` / `tags` / `instructions` to `skill` nodes; for any other node
+            type they must be omitted (validation fails if provided). `summary` and
+            `metadata` apply to every node type. Tenancy comes from the authenticated
+            caller, not the payload.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,23 +120,30 @@ def sync(
     client: AuthenticatedClient,
     body: CreateNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Create Node
+    """Create knowledge base node
 
-     Create a knowledge-base node (folder or document) in the caller's org.
+     Create a knowledge-base node (folder, document or skill) in the caller's org.
 
     A `document` may carry inline `markdown` or reference an uploaded file
-    via `source_file_id`; a `folder` is a structural container. `parent_id`
-    must reference a live folder in the caller's organisation (root when null).
-    `summary` is an optional free-text summary and `metadata` an optional
-    caller-composed JSON object; both may be set on either type.
+    via `source_file_id`; a `folder` is a structural container. A `skill` is a
+    named procedure agents can be given: its first draft takes `description`,
+    `tags` and `instructions` (the instructions template when omitted), and it
+    reaches agents only once published through
+    `POST /nodes/{node_id}/skill/versions/{version_id}/publish`. A skill's
+    `name` must be unique among the organisation's skills (400 otherwise).
+    Documents and skills are created as drafts. `parent_id` must reference a
+    live folder in the caller's organisation (root when null). `summary` is an
+    optional free-text summary and `metadata` an optional caller-composed JSON
+    object; both may be set on any type.
 
     Args:
         body (CreateNodePayloadSchema): Request schema for creating a knowledge-base node.
 
-            `markdown` / `source_file_id` apply to `document` nodes; for a `folder` they
-            must be omitted (validation fails if provided). `summary` and `metadata` apply
-            to both node types. Tenancy comes from the authenticated caller, not the
-            payload.
+            `markdown` / `source_file_id` apply to `document` nodes and
+            `description` / `tags` / `instructions` to `skill` nodes; for any other node
+            type they must be omitted (validation fails if provided). `summary` and
+            `metadata` apply to every node type. Tenancy comes from the authenticated
+            caller, not the payload.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,23 +164,30 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Create Node
+    """Create knowledge base node
 
-     Create a knowledge-base node (folder or document) in the caller's org.
+     Create a knowledge-base node (folder, document or skill) in the caller's org.
 
     A `document` may carry inline `markdown` or reference an uploaded file
-    via `source_file_id`; a `folder` is a structural container. `parent_id`
-    must reference a live folder in the caller's organisation (root when null).
-    `summary` is an optional free-text summary and `metadata` an optional
-    caller-composed JSON object; both may be set on either type.
+    via `source_file_id`; a `folder` is a structural container. A `skill` is a
+    named procedure agents can be given: its first draft takes `description`,
+    `tags` and `instructions` (the instructions template when omitted), and it
+    reaches agents only once published through
+    `POST /nodes/{node_id}/skill/versions/{version_id}/publish`. A skill's
+    `name` must be unique among the organisation's skills (400 otherwise).
+    Documents and skills are created as drafts. `parent_id` must reference a
+    live folder in the caller's organisation (root when null). `summary` is an
+    optional free-text summary and `metadata` an optional caller-composed JSON
+    object; both may be set on any type.
 
     Args:
         body (CreateNodePayloadSchema): Request schema for creating a knowledge-base node.
 
-            `markdown` / `source_file_id` apply to `document` nodes; for a `folder` they
-            must be omitted (validation fails if provided). `summary` and `metadata` apply
-            to both node types. Tenancy comes from the authenticated caller, not the
-            payload.
+            `markdown` / `source_file_id` apply to `document` nodes and
+            `description` / `tags` / `instructions` to `skill` nodes; for any other node
+            type they must be omitted (validation fails if provided). `summary` and
+            `metadata` apply to every node type. Tenancy comes from the authenticated
+            caller, not the payload.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -190,23 +211,30 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Create Node
+    """Create knowledge base node
 
-     Create a knowledge-base node (folder or document) in the caller's org.
+     Create a knowledge-base node (folder, document or skill) in the caller's org.
 
     A `document` may carry inline `markdown` or reference an uploaded file
-    via `source_file_id`; a `folder` is a structural container. `parent_id`
-    must reference a live folder in the caller's organisation (root when null).
-    `summary` is an optional free-text summary and `metadata` an optional
-    caller-composed JSON object; both may be set on either type.
+    via `source_file_id`; a `folder` is a structural container. A `skill` is a
+    named procedure agents can be given: its first draft takes `description`,
+    `tags` and `instructions` (the instructions template when omitted), and it
+    reaches agents only once published through
+    `POST /nodes/{node_id}/skill/versions/{version_id}/publish`. A skill's
+    `name` must be unique among the organisation's skills (400 otherwise).
+    Documents and skills are created as drafts. `parent_id` must reference a
+    live folder in the caller's organisation (root when null). `summary` is an
+    optional free-text summary and `metadata` an optional caller-composed JSON
+    object; both may be set on any type.
 
     Args:
         body (CreateNodePayloadSchema): Request schema for creating a knowledge-base node.
 
-            `markdown` / `source_file_id` apply to `document` nodes; for a `folder` they
-            must be omitted (validation fails if provided). `summary` and `metadata` apply
-            to both node types. Tenancy comes from the authenticated caller, not the
-            payload.
+            `markdown` / `source_file_id` apply to `document` nodes and
+            `description` / `tags` / `instructions` to `skill` nodes; for any other node
+            type they must be omitted (validation fails if provided). `summary` and
+            `metadata` apply to every node type. Tenancy comes from the authenticated
+            caller, not the payload.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

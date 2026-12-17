@@ -85,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateTriggerPayloadSchema,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Update Trigger
+    """Update trigger
 
      Partially update a trigger's mutable fields (`config`, `agent_args`,
     `response_format`).
@@ -148,7 +148,7 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateTriggerPayloadSchema,
 ) -> Any | TriggerResponseSchema | None:
-    """Update Trigger
+    """Update trigger
 
      Partially update a trigger's mutable fields (`config`, `agent_args`,
     `response_format`).
@@ -206,7 +206,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateTriggerPayloadSchema,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Update Trigger
+    """Update trigger
 
      Partially update a trigger's mutable fields (`config`, `agent_args`,
     `response_format`).
@@ -267,7 +267,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateTriggerPayloadSchema,
 ) -> Any | TriggerResponseSchema | None:
-    """Update Trigger
+    """Update trigger
 
      Partially update a trigger's mutable fields (`config`, `agent_args`,
     `response_format`).

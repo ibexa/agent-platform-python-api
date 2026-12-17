@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | list[FileResponseSchema]]:
-    """List Files
+    """List files
 
      List all files attached to a conversation.
 
@@ -102,7 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | list[FileResponseSchema] | None:
-    """List Files
+    """List files
 
      List all files attached to a conversation.
 
@@ -128,7 +128,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | list[FileResponseSchema]]:
-    """List Files
+    """List files
 
      List all files attached to a conversation.
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | list[FileResponseSchema] | None:
-    """List Files
+    """List files
 
      List all files attached to a conversation.
 

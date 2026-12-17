@@ -75,7 +75,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Create Conversation
+    """Create conversation
 
      Create a new (empty) conversation for an agent.
 
@@ -117,7 +117,7 @@ def sync(
     client: AuthenticatedClient,
     body: CreateConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Create Conversation
+    """Create conversation
 
      Create a new (empty) conversation for an agent.
 
@@ -154,7 +154,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Create Conversation
+    """Create conversation
 
      Create a new (empty) conversation for an agent.
 
@@ -194,7 +194,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Create Conversation
+    """Create conversation
 
      Create a new (empty) conversation for an agent.
 

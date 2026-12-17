@@ -74,7 +74,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     token: str,
 ) -> Response[Any]:
-    """Get Knowledge Document Attachment Content
+    """Get knowledge node attachment content
 
      Serve an attachment's bytes, authorised by the signed token in its `url`.
 
@@ -82,9 +82,9 @@ def sync_detailed(
     are served inline; every other type is served as a download, so a browser
     never renders an uploaded HTML or text file as a page. Attachments never
     change, so the response carries an ETag and a matching `If-None-Match`
-    gets 304. 401 if the token is invalid or expired (fetch the document again
-    for a fresh URL); 404 if the token names a different attachment, or the
-    attachment or its document no longer exists.
+    gets 304. 401 if the token is invalid or expired (fetch the document or
+    skill again for a fresh URL); 404 if the token names a different
+    attachment, or the attachment or its document or skill no longer exists.
 
     Args:
         node_id (int):
@@ -120,7 +120,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     token: str,
 ) -> Response[Any]:
-    """Get Knowledge Document Attachment Content
+    """Get knowledge node attachment content
 
      Serve an attachment's bytes, authorised by the signed token in its `url`.
 
@@ -128,9 +128,9 @@ async def asyncio_detailed(
     are served inline; every other type is served as a download, so a browser
     never renders an uploaded HTML or text file as a page. Attachments never
     change, so the response carries an ETag and a matching `If-None-Match`
-    gets 304. 401 if the token is invalid or expired (fetch the document again
-    for a fresh URL); 404 if the token names a different attachment, or the
-    attachment or its document no longer exists.
+    gets 304. 401 if the token is invalid or expired (fetch the document or
+    skill again for a fresh URL); 404 if the token names a different
+    attachment, or the attachment or its document or skill no longer exists.
 
     Args:
         node_id (int):

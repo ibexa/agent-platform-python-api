@@ -60,7 +60,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Report
+    """Delete report
 
      Delete a report by ID within the caller's organisation.
 
@@ -91,7 +91,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Report
+    """Delete report
 
      Delete a report by ID within the caller's organisation.
 

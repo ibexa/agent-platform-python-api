@@ -66,7 +66,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Get Conversation
+    """Get conversation
 
      Get conversation by ID.
 
@@ -100,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ConversationResponseSchema | None:
-    """Get Conversation
+    """Get conversation
 
      Get conversation by ID.
 
@@ -129,7 +129,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Get Conversation
+    """Get conversation
 
      Get conversation by ID.
 
@@ -161,7 +161,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ConversationResponseSchema | None:
-    """Get Conversation
+    """Get conversation
 
      Get conversation by ID.
 

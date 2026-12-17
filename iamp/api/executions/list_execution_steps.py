@@ -87,7 +87,7 @@ def sync_detailed(
     cursor: int | None | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Response[Any | ExecutionStepListResponseSchema]:
-    """List Execution Steps
+    """List execution steps
 
      List what the agent did during a run, in the order it happened.
 
@@ -100,8 +100,8 @@ def sync_detailed(
     not complete.
 
     Returns an empty list for a run that never got as far as holding a
-    conversation, including one that failed outright — such a run reports its
-    outcome through its own status.
+    conversation. A run that failed lists the steps that finished before the
+    failure, and reports the failure itself through its own status.
 
     Users can only access executions within their organisation.
 
@@ -139,7 +139,7 @@ def sync(
     cursor: int | None | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Any | ExecutionStepListResponseSchema | None:
-    """List Execution Steps
+    """List execution steps
 
      List what the agent did during a run, in the order it happened.
 
@@ -152,8 +152,8 @@ def sync(
     not complete.
 
     Returns an empty list for a run that never got as far as holding a
-    conversation, including one that failed outright — such a run reports its
-    outcome through its own status.
+    conversation. A run that failed lists the steps that finished before the
+    failure, and reports the failure itself through its own status.
 
     Users can only access executions within their organisation.
 
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     cursor: int | None | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Response[Any | ExecutionStepListResponseSchema]:
-    """List Execution Steps
+    """List execution steps
 
      List what the agent did during a run, in the order it happened.
 
@@ -199,8 +199,8 @@ async def asyncio_detailed(
     not complete.
 
     Returns an empty list for a run that never got as far as holding a
-    conversation, including one that failed outright — such a run reports its
-    outcome through its own status.
+    conversation. A run that failed lists the steps that finished before the
+    failure, and reports the failure itself through its own status.
 
     Users can only access executions within their organisation.
 
@@ -236,7 +236,7 @@ async def asyncio(
     cursor: int | None | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Any | ExecutionStepListResponseSchema | None:
-    """List Execution Steps
+    """List execution steps
 
      List what the agent did during a run, in the order it happened.
 
@@ -249,8 +249,8 @@ async def asyncio(
     not complete.
 
     Returns an empty list for a run that never got as far as holding a
-    conversation, including one that failed outright — such a run reports its
-    outcome through its own status.
+    conversation. A run that failed lists the steps that finished before the
+    failure, and reports the failure itself through its own status.
 
     Users can only access executions within their organisation.
 

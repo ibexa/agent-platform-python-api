@@ -73,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: BodyUsersUploadAvatarMe,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Upload Avatar Me
+    """Upload current user's avatar
 
      Upload or replace the current user's avatar (square, >=256px, <=2MB).
 
@@ -104,7 +104,7 @@ def sync(
     client: AuthenticatedClient,
     body: BodyUsersUploadAvatarMe,
 ) -> Any | UserMeResponseSchema | None:
-    """Upload Avatar Me
+    """Upload current user's avatar
 
      Upload or replace the current user's avatar (square, >=256px, <=2MB).
 
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: BodyUsersUploadAvatarMe,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Upload Avatar Me
+    """Upload current user's avatar
 
      Upload or replace the current user's avatar (square, >=256px, <=2MB).
 
@@ -159,7 +159,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: BodyUsersUploadAvatarMe,
 ) -> Any | UserMeResponseSchema | None:
-    """Upload Avatar Me
+    """Upload current user's avatar
 
      Upload or replace the current user's avatar (square, >=256px, <=2MB).
 

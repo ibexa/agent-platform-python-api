@@ -85,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: LinkMCPServerPayloadSchema,
 ) -> Response[AgentMCPServerLinkResponseSchema | Any]:
-    """Link Mcp Server
+    """Link MCP server to agent
 
      Link an MCP server to an agent with specified enabled tools.
 
@@ -129,7 +129,7 @@ def sync(
     client: AuthenticatedClient,
     body: LinkMCPServerPayloadSchema,
 ) -> AgentMCPServerLinkResponseSchema | Any | None:
-    """Link Mcp Server
+    """Link MCP server to agent
 
      Link an MCP server to an agent with specified enabled tools.
 
@@ -168,7 +168,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: LinkMCPServerPayloadSchema,
 ) -> Response[AgentMCPServerLinkResponseSchema | Any]:
-    """Link Mcp Server
+    """Link MCP server to agent
 
      Link an MCP server to an agent with specified enabled tools.
 
@@ -210,7 +210,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: LinkMCPServerPayloadSchema,
 ) -> AgentMCPServerLinkResponseSchema | Any | None:
-    """Link Mcp Server
+    """Link MCP server to agent
 
      Link an MCP server to an agent with specified enabled tools.
 

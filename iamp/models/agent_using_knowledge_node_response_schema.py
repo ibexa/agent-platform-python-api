@@ -19,6 +19,8 @@ class AgentUsingKnowledgeNodeResponseSchema:
         name (str):
         description (None | str):
         is_enabled (bool):
+        skill_attached (bool): True when the node is a skill attached to this agent; false when the agent only reaches
+            the node through its knowledge-base scope.
     """
 
     id: int
@@ -26,6 +28,7 @@ class AgentUsingKnowledgeNodeResponseSchema:
     name: str
     description: None | str
     is_enabled: bool
+    skill_attached: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +43,8 @@ class AgentUsingKnowledgeNodeResponseSchema:
 
         is_enabled = self.is_enabled
 
+        skill_attached = self.skill_attached
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -49,6 +54,7 @@ class AgentUsingKnowledgeNodeResponseSchema:
                 "name": name,
                 "description": description,
                 "is_enabled": is_enabled,
+                "skill_attached": skill_attached,
             }
         )
 
@@ -72,12 +78,15 @@ class AgentUsingKnowledgeNodeResponseSchema:
 
         is_enabled = d.pop("is_enabled")
 
+        skill_attached = d.pop("skill_attached")
+
         agent_using_knowledge_node_response_schema = cls(
             id=id,
             identifier=identifier,
             name=name,
             description=description,
             is_enabled=is_enabled,
+            skill_attached=skill_attached,
         )
 
         agent_using_knowledge_node_response_schema.additional_properties = d

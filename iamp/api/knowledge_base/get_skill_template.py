@@ -5,8 +5,8 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.trigger_category_list_response_schema import (
-    TriggerCategoryListResponseSchema,
+from ...models.knowledge_skill_template_response_schema import (
+    KnowledgeSkillTemplateResponseSchema,
 )
 from ...types import Response
 
@@ -15,7 +15,7 @@ def _get_kwargs() -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/api/v1/triggers/categories",
+        "url": "/api/v1/knowledge-base/skills/template",
     }
 
     return _kwargs
@@ -23,15 +23,19 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> Any | TriggerCategoryListResponseSchema | None:
+) -> Any | KnowledgeSkillTemplateResponseSchema | None:
     if response.status_code == 200:
-        response_200 = TriggerCategoryListResponseSchema.from_dict(response.json())
+        response_200 = KnowledgeSkillTemplateResponseSchema.from_dict(response.json())
 
         return response_200
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -41,7 +45,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> Response[Any | TriggerCategoryListResponseSchema]:
+) -> Response[Any | KnowledgeSkillTemplateResponseSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -53,17 +57,21 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[Any | TriggerCategoryListResponseSchema]:
-    """List Trigger Categories
+) -> Response[Any | KnowledgeSkillTemplateResponseSchema]:
+    """Get skill template
 
-     List all available trigger categories aggregated from every source.
+     Get the default content for a new skill's instructions.
+
+    The same outline a skill created without `instructions` is pre-filled with,
+    so an editor can show it before the skill exists. Read-only; the same for
+    every organisation.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | TriggerCategoryListResponseSchema]
+        Response[Any | KnowledgeSkillTemplateResponseSchema]
     """
 
     kwargs = _get_kwargs()
@@ -78,17 +86,21 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Any | TriggerCategoryListResponseSchema | None:
-    """List Trigger Categories
+) -> Any | KnowledgeSkillTemplateResponseSchema | None:
+    """Get skill template
 
-     List all available trigger categories aggregated from every source.
+     Get the default content for a new skill's instructions.
+
+    The same outline a skill created without `instructions` is pre-filled with,
+    so an editor can show it before the skill exists. Read-only; the same for
+    every organisation.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | TriggerCategoryListResponseSchema
+        Any | KnowledgeSkillTemplateResponseSchema
     """
 
     return sync_detailed(
@@ -99,17 +111,21 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[Any | TriggerCategoryListResponseSchema]:
-    """List Trigger Categories
+) -> Response[Any | KnowledgeSkillTemplateResponseSchema]:
+    """Get skill template
 
-     List all available trigger categories aggregated from every source.
+     Get the default content for a new skill's instructions.
+
+    The same outline a skill created without `instructions` is pre-filled with,
+    so an editor can show it before the skill exists. Read-only; the same for
+    every organisation.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | TriggerCategoryListResponseSchema]
+        Response[Any | KnowledgeSkillTemplateResponseSchema]
     """
 
     kwargs = _get_kwargs()
@@ -122,17 +138,21 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Any | TriggerCategoryListResponseSchema | None:
-    """List Trigger Categories
+) -> Any | KnowledgeSkillTemplateResponseSchema | None:
+    """Get skill template
 
-     List all available trigger categories aggregated from every source.
+     Get the default content for a new skill's instructions.
+
+    The same outline a skill created without `instructions` is pre-filled with,
+    so an editor can show it before the skill exists. Read-only; the same for
+    every organisation.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | TriggerCategoryListResponseSchema
+        Any | KnowledgeSkillTemplateResponseSchema
     """
 
     return (

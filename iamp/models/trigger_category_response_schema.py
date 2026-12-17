@@ -12,7 +12,7 @@ T = TypeVar("T", bound="TriggerCategoryResponseSchema")
 
 @_attrs_define
 class TriggerCategoryResponseSchema:
-    """Pydantic schema for a trigger category list item.
+    """Pydantic schema for a trigger category.
 
     Attributes:
         id (UUID):

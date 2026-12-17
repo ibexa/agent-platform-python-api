@@ -63,7 +63,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Unlink Mcp Server
+    """Unlink MCP server from agent
 
      Unlink an MCP server from an agent.
 
@@ -100,7 +100,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Unlink Mcp Server
+    """Unlink MCP server from agent
 
      Unlink an MCP server from an agent.
 

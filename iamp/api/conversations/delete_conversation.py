@@ -57,7 +57,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Conversation
+    """Delete conversation
 
      Delete conversation by ID.
 
@@ -93,7 +93,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Conversation
+    """Delete conversation
 
      Delete conversation by ID.
 

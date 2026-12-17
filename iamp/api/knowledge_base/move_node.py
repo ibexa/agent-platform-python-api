@@ -80,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: MoveNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Move Node
+    """Move knowledge base node
 
      Reparent a node within the caller's organisation (null parent ⇒ root).
 
@@ -120,7 +120,7 @@ def sync(
     client: AuthenticatedClient,
     body: MoveNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Move Node
+    """Move knowledge base node
 
      Reparent a node within the caller's organisation (null parent ⇒ root).
 
@@ -155,7 +155,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: MoveNodePayloadSchema,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Move Node
+    """Move knowledge base node
 
      Reparent a node within the caller's organisation (null parent ⇒ root).
 
@@ -193,7 +193,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: MoveNodePayloadSchema,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Move Node
+    """Move knowledge base node
 
      Reparent a node within the caller's organisation (null parent ⇒ root).
 

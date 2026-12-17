@@ -53,6 +53,10 @@ def _parse_response(
         response_403 = cast(Any, None)
         return response_403
 
+    if response.status_code == 424:
+        response_424 = cast(Any, None)
+        return response_424
+
     if response.status_code == 503:
         response_503 = cast(Any, None)
         return response_503
@@ -79,14 +83,16 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: SuggestDocumentTitlePayloadSchema,
 ) -> Response[Any | SuggestDocumentTitleResponseSchema]:
-    """Suggest Document Title
+    """Suggest document title
 
      Generate a title suggestion for a not-yet-created document from its Markdown body.
 
     400 if `markdown` is blank. If the suggested title exactly matches
     (case-insensitively) an existing node's name anywhere in the caller's
     organisation, a disambiguating " (n)" is appended. 503 if no usable
-    language model provider is configured for the organisation.
+    language model provider is configured for the organisation, and 424 if the
+    provider refuses the call because its own account has run out of credits
+    or quota, or because it is rate limiting requests.
 
     Args:
         body (SuggestDocumentTitlePayloadSchema): Request schema for generating a document title
@@ -116,14 +122,16 @@ def sync(
     client: AuthenticatedClient,
     body: SuggestDocumentTitlePayloadSchema,
 ) -> Any | SuggestDocumentTitleResponseSchema | None:
-    """Suggest Document Title
+    """Suggest document title
 
      Generate a title suggestion for a not-yet-created document from its Markdown body.
 
     400 if `markdown` is blank. If the suggested title exactly matches
     (case-insensitively) an existing node's name anywhere in the caller's
     organisation, a disambiguating " (n)" is appended. 503 if no usable
-    language model provider is configured for the organisation.
+    language model provider is configured for the organisation, and 424 if the
+    provider refuses the call because its own account has run out of credits
+    or quota, or because it is rate limiting requests.
 
     Args:
         body (SuggestDocumentTitlePayloadSchema): Request schema for generating a document title
@@ -148,14 +156,16 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: SuggestDocumentTitlePayloadSchema,
 ) -> Response[Any | SuggestDocumentTitleResponseSchema]:
-    """Suggest Document Title
+    """Suggest document title
 
      Generate a title suggestion for a not-yet-created document from its Markdown body.
 
     400 if `markdown` is blank. If the suggested title exactly matches
     (case-insensitively) an existing node's name anywhere in the caller's
     organisation, a disambiguating " (n)" is appended. 503 if no usable
-    language model provider is configured for the organisation.
+    language model provider is configured for the organisation, and 424 if the
+    provider refuses the call because its own account has run out of credits
+    or quota, or because it is rate limiting requests.
 
     Args:
         body (SuggestDocumentTitlePayloadSchema): Request schema for generating a document title
@@ -183,14 +193,16 @@ async def asyncio(
     client: AuthenticatedClient,
     body: SuggestDocumentTitlePayloadSchema,
 ) -> Any | SuggestDocumentTitleResponseSchema | None:
-    """Suggest Document Title
+    """Suggest document title
 
      Generate a title suggestion for a not-yet-created document from its Markdown body.
 
     400 if `markdown` is blank. If the suggested title exactly matches
     (case-insensitively) an existing node's name anywhere in the caller's
     organisation, a disambiguating " (n)" is appended. 503 if no usable
-    language model provider is configured for the organisation.
+    language model provider is configured for the organisation, and 424 if the
+    provider refuses the call because its own account has run out of credits
+    or quota, or because it is rate limiting requests.
 
     Args:
         body (SuggestDocumentTitlePayloadSchema): Request schema for generating a document title

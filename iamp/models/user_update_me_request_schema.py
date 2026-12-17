@@ -18,7 +18,6 @@ class UserUpdateMeRequestSchema:
 
     Attributes:
         full_name (None | str | Unset):
-        email (None | str | Unset):
         job_position (None | str | Unset):
         job_activities (list[str] | None | Unset):
         newsletter_consent (bool | None | Unset):
@@ -27,7 +26,6 @@ class UserUpdateMeRequestSchema:
     """
 
     full_name: None | str | Unset = UNSET
-    email: None | str | Unset = UNSET
     job_position: None | str | Unset = UNSET
     job_activities: list[str] | None | Unset = UNSET
     newsletter_consent: bool | None | Unset = UNSET
@@ -41,12 +39,6 @@ class UserUpdateMeRequestSchema:
             full_name = UNSET
         else:
             full_name = self.full_name
-
-        email: None | str | Unset
-        if isinstance(self.email, Unset):
-            email = UNSET
-        else:
-            email = self.email
 
         job_position: None | str | Unset
         if isinstance(self.job_position, Unset):
@@ -84,8 +76,6 @@ class UserUpdateMeRequestSchema:
         field_dict.update({})
         if full_name is not UNSET:
             field_dict["full_name"] = full_name
-        if email is not UNSET:
-            field_dict["email"] = email
         if job_position is not UNSET:
             field_dict["job_position"] = job_position
         if job_activities is not UNSET:
@@ -111,15 +101,6 @@ class UserUpdateMeRequestSchema:
             return cast(None | str | Unset, data)
 
         full_name = _parse_full_name(d.pop("full_name", UNSET))
-
-        def _parse_email(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        email = _parse_email(d.pop("email", UNSET))
 
         def _parse_job_position(data: object) -> None | str | Unset:
             if data is None:
@@ -179,7 +160,6 @@ class UserUpdateMeRequestSchema:
 
         user_update_me_request_schema = cls(
             full_name=full_name,
-            email=email,
             job_position=job_position,
             job_activities=job_activities,
             newsletter_consent=newsletter_consent,

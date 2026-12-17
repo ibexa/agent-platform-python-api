@@ -80,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Update Conversation
+    """Update conversation
 
      Update a conversation's editable metadata (subject, context).
 
@@ -124,7 +124,7 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Update Conversation
+    """Update conversation
 
      Update a conversation's editable metadata (subject, context).
 
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Update Conversation
+    """Update conversation
 
      Update a conversation's editable metadata (subject, context).
 
@@ -205,7 +205,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Update Conversation
+    """Update conversation
 
      Update a conversation's editable metadata (subject, context).
 

@@ -75,7 +75,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Get Document Version
+    """Get document version
 
      Get a single document version's full view (metadata + body).
 
@@ -112,7 +112,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Get Document Version
+    """Get document version
 
      Get a single document version's full view (metadata + body).
 
@@ -144,7 +144,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Get Document Version
+    """Get document version
 
      Get a single document version's full view (metadata + body).
 
@@ -179,7 +179,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Get Document Version
+    """Get document version
 
      Get a single document version's full view (metadata + body).
 

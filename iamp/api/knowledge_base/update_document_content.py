@@ -82,7 +82,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateDocumentContentPayloadSchema,
 ) -> Response[Any | KnowledgeDocumentResponseSchema]:
-    """Update Document Content
+    """Update document content
 
      Replace a document node's body in the caller's organisation.
 
@@ -123,7 +123,7 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateDocumentContentPayloadSchema,
 ) -> Any | KnowledgeDocumentResponseSchema | None:
-    """Update Document Content
+    """Update document content
 
      Replace a document node's body in the caller's organisation.
 
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateDocumentContentPayloadSchema,
 ) -> Response[Any | KnowledgeDocumentResponseSchema]:
-    """Update Document Content
+    """Update document content
 
      Replace a document node's body in the caller's organisation.
 
@@ -198,7 +198,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateDocumentContentPayloadSchema,
 ) -> Any | KnowledgeDocumentResponseSchema | None:
-    """Update Document Content
+    """Update document content
 
      Replace a document node's body in the caller's organisation.
 

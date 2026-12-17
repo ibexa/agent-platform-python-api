@@ -67,7 +67,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Trigger
+    """Delete trigger
 
      Delete a trigger by ID within the caller's organisation.
 
@@ -102,7 +102,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Trigger
+    """Delete trigger
 
      Delete a trigger by ID within the caller's organisation.
 

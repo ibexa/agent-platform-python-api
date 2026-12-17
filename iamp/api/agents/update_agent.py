@@ -80,11 +80,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateAgentPayloadSchema,
 ) -> Response[Any | UpdateAgentResponseSchema]:
-    """Update Agent
+    """Update agent
 
      Update agent.
 
     Users can only update agents they created within their organisation.
+    `skill_scope`, `skill_node_ids` and `skill_branch_node_ids`, when any is
+    sent, replace the agent's skills under the same rules as on create; when
+    all are omitted, the agent's skills are kept.
 
     Args:
         agent_id (int):
@@ -116,11 +119,14 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateAgentPayloadSchema,
 ) -> Any | UpdateAgentResponseSchema | None:
-    """Update Agent
+    """Update agent
 
      Update agent.
 
     Users can only update agents they created within their organisation.
+    `skill_scope`, `skill_node_ids` and `skill_branch_node_ids`, when any is
+    sent, replace the agent's skills under the same rules as on create; when
+    all are omitted, the agent's skills are kept.
 
     Args:
         agent_id (int):
@@ -147,11 +153,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateAgentPayloadSchema,
 ) -> Response[Any | UpdateAgentResponseSchema]:
-    """Update Agent
+    """Update agent
 
      Update agent.
 
     Users can only update agents they created within their organisation.
+    `skill_scope`, `skill_node_ids` and `skill_branch_node_ids`, when any is
+    sent, replace the agent's skills under the same rules as on create; when
+    all are omitted, the agent's skills are kept.
 
     Args:
         agent_id (int):
@@ -181,11 +190,14 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateAgentPayloadSchema,
 ) -> Any | UpdateAgentResponseSchema | None:
-    """Update Agent
+    """Update agent
 
      Update agent.
 
     Users can only update agents they created within their organisation.
+    `skill_scope`, `skill_node_ids` and `skill_branch_node_ids`, when any is
+    sent, replace the agent's skills under the same rules as on create; when
+    all are omitted, the agent's skills are kept.
 
     Args:
         agent_id (int):

@@ -38,6 +38,9 @@ def _parse_response(
     if response.status_code == 404:
         return None
 
+    if response.status_code == 409:
+        return None
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -60,9 +63,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Node
+    """Delete knowledge base node
 
      Soft delete a node by its ID and its whole subtree.
+
+    409 while an agent still depends on the node or anything inside it: as its
+    knowledge-base branch, or as an attached skill.
 
     Args:
         node_id (int):
@@ -91,9 +97,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Node
+    """Delete knowledge base node
 
      Soft delete a node by its ID and its whole subtree.
+
+    409 while an agent still depends on the node or anything inside it: as its
+    knowledge-base branch, or as an attached skill.
 
     Args:
         node_id (int):

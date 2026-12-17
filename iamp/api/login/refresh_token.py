@@ -67,7 +67,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RefreshTokenRequestSchema,
 ) -> Response[AccessTokenResponseSchema | Any]:
-    """Refresh Token
+    """Refresh access token
 
      Refresh access token using a valid refresh token.
 
@@ -108,7 +108,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RefreshTokenRequestSchema,
 ) -> AccessTokenResponseSchema | Any | None:
-    """Refresh Token
+    """Refresh access token
 
      Refresh access token using a valid refresh token.
 
@@ -144,7 +144,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RefreshTokenRequestSchema,
 ) -> Response[AccessTokenResponseSchema | Any]:
-    """Refresh Token
+    """Refresh access token
 
      Refresh access token using a valid refresh token.
 
@@ -183,7 +183,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RefreshTokenRequestSchema,
 ) -> AccessTokenResponseSchema | Any | None:
-    """Refresh Token
+    """Refresh access token
 
      Refresh access token using a valid refresh token.
 

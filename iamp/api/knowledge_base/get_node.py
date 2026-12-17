@@ -66,7 +66,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Get Node
+    """Get knowledge base node
 
      Get a node's full view by its ID.
 
@@ -99,7 +99,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Get Node
+    """Get knowledge base node
 
      Get a node's full view by its ID.
 
@@ -127,7 +127,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Get Node
+    """Get knowledge base node
 
      Get a node's full view by its ID.
 
@@ -158,7 +158,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Get Node
+    """Get knowledge base node
 
      Get a node's full view by its ID.
 

@@ -86,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     organisation_id: int | None | Unset = UNSET,
 ) -> Response[Any | EvaluationTargetDetailResponseSchema]:
-    """Get Agent Evaluation Target
+    """Get agent evaluation target
 
      Get one evaluation target and every per-metric result computed for it.
 
@@ -129,7 +129,7 @@ def sync(
     client: AuthenticatedClient,
     organisation_id: int | None | Unset = UNSET,
 ) -> Any | EvaluationTargetDetailResponseSchema | None:
-    """Get Agent Evaluation Target
+    """Get agent evaluation target
 
      Get one evaluation target and every per-metric result computed for it.
 
@@ -167,7 +167,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     organisation_id: int | None | Unset = UNSET,
 ) -> Response[Any | EvaluationTargetDetailResponseSchema]:
-    """Get Agent Evaluation Target
+    """Get agent evaluation target
 
      Get one evaluation target and every per-metric result computed for it.
 
@@ -208,7 +208,7 @@ async def asyncio(
     client: AuthenticatedClient,
     organisation_id: int | None | Unset = UNSET,
 ) -> Any | EvaluationTargetDetailResponseSchema | None:
-    """Get Agent Evaluation Target
+    """Get agent evaluation target
 
      Get one evaluation target and every per-metric result computed for it.
 

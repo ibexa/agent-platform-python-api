@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Publish Report
+    """Publish report
 
      Publish a report (IN_REVIEW -> PUBLISHED). A no-op if already PUBLISHED.
 
@@ -101,7 +101,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Publish Report
+    """Publish report
 
      Publish a report (IN_REVIEW -> PUBLISHED). A no-op if already PUBLISHED.
 
@@ -127,7 +127,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Publish Report
+    """Publish report
 
      Publish a report (IN_REVIEW -> PUBLISHED). A no-op if already PUBLISHED.
 
@@ -156,7 +156,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Publish Report
+    """Publish report
 
      Publish a report (IN_REVIEW -> PUBLISHED). A no-op if already PUBLISHED.
 

@@ -86,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UpdateActionItemPayloadSchema,
 ) -> Response[Any | ReportResponseSchema]:
-    """Update Action Item
+    """Update report action item
 
      Patch one action item's status, assignee, and/or due date.
 
@@ -132,7 +132,7 @@ def sync(
     client: AuthenticatedClient,
     body: UpdateActionItemPayloadSchema,
 ) -> Any | ReportResponseSchema | None:
-    """Update Action Item
+    """Update report action item
 
      Patch one action item's status, assignee, and/or due date.
 
@@ -173,7 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UpdateActionItemPayloadSchema,
 ) -> Response[Any | ReportResponseSchema]:
-    """Update Action Item
+    """Update report action item
 
      Patch one action item's status, assignee, and/or due date.
 
@@ -217,7 +217,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UpdateActionItemPayloadSchema,
 ) -> Any | ReportResponseSchema | None:
-    """Update Action Item
+    """Update report action item
 
      Patch one action item's status, assignee, and/or due date.
 

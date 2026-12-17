@@ -66,7 +66,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Discard Document Draft
+    """Discard document draft
 
      Discard an unpublished draft version without publishing it.
 
@@ -104,7 +104,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Discard Document Draft
+    """Discard document draft
 
      Discard an unpublished draft version without publishing it.
 

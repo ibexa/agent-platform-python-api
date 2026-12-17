@@ -4,6 +4,7 @@ from .access_token_response_schema import AccessTokenResponseSchema
 from .action_item import ActionItem
 from .action_item_status import ActionItemStatus
 from .action_items_block import ActionItemsBlock
+from .agent_bookmark_payload_schema import AgentBookmarkPayloadSchema
 from .agent_cost_forecast_response_schema import AgentCostForecastResponseSchema
 from .agent_detail_response_schema import AgentDetailResponseSchema
 from .agent_detail_response_schema_input_schema_type_0 import (
@@ -30,6 +31,7 @@ from .agent_mcp_server_links_response_schema import AgentMCPServerLinksResponseS
 from .agent_memory_access import AgentMemoryAccess
 from .agent_memory_scope import AgentMemoryScope
 from .agent_metrics_schema import AgentMetricsSchema
+from .agent_skill_response_schema import AgentSkillResponseSchema
 from .agent_usage_aggregate_response_schema import AgentUsageAggregateResponseSchema
 from .agent_usage_period_schema import AgentUsagePeriodSchema
 from .agent_using_knowledge_node_response_schema import (
@@ -49,6 +51,7 @@ from .body_files_upload_file import BodyFilesUploadFile
 from .body_knowledge_base_create_document_from_file import (
     BodyKnowledgeBaseCreateDocumentFromFile,
 )
+from .body_knowledge_base_import_skill import BodyKnowledgeBaseImportSkill
 from .body_knowledge_base_upload_knowledge_document_attachment import (
     BodyKnowledgeBaseUploadKnowledgeDocumentAttachment,
 )
@@ -108,6 +111,14 @@ from .credit_execution_usage_period_schema import CreditExecutionUsagePeriodSche
 from .credit_forecast_day_schema import CreditForecastDaySchema
 from .data_table_block import DataTableBlock
 from .document_parse_status import DocumentParseStatus
+from .duplicate_agent_payload_schema import DuplicateAgentPayloadSchema
+from .duplicate_agent_response_schema import DuplicateAgentResponseSchema
+from .duplicate_agent_response_schema_input_schema_type_0 import (
+    DuplicateAgentResponseSchemaInputSchemaType0,
+)
+from .duplicate_agent_response_schema_output_schema_type_0 import (
+    DuplicateAgentResponseSchemaOutputSchemaType0,
+)
 from .embedding_status import EmbeddingStatus
 from .eval_config_schema import EvalConfigSchema
 from .eval_metric_config_schema import EvalMetricConfigSchema
@@ -131,7 +142,10 @@ from .evaluation_target_list_item_response_schema import (
 )
 from .evaluation_target_list_response_schema import EvaluationTargetListResponseSchema
 from .evaluation_target_type import EvaluationTargetType
+from .execution_credits_breakdown_schema import ExecutionCreditsBreakdownSchema
 from .execution_duration_stats_schema import ExecutionDurationStatsSchema
+from .execution_error_code import ExecutionErrorCode
+from .execution_error_schema import ExecutionErrorSchema
 from .execution_language_model_schema import ExecutionLanguageModelSchema
 from .execution_list_item_response_schema import ExecutionListItemResponseSchema
 from .execution_list_item_response_schema_args import (
@@ -152,6 +166,12 @@ from .execution_step_response_schema_tool_args_type_0 import (
     ExecutionStepResponseSchemaToolArgsType0,
 )
 from .execution_step_status import ExecutionStepStatus
+from .execution_trace_agent_schema import ExecutionTraceAgentSchema
+from .execution_trace_error_schema import ExecutionTraceErrorSchema
+from .execution_trace_mcp_server_schema import ExecutionTraceMCPServerSchema
+from .execution_trace_response_schema import ExecutionTraceResponseSchema
+from .execution_trace_step_response_schema import ExecutionTraceStepResponseSchema
+from .execution_trace_tokens_schema import ExecutionTraceTokensSchema
 from .execution_trigger_schema import ExecutionTriggerSchema
 from .execution_trigger_schema_config_type_0 import ExecutionTriggerSchemaConfigType0
 from .execution_trigger_summary_schema import ExecutionTriggerSummarySchema
@@ -163,6 +183,7 @@ from .file_response_schema import FileResponseSchema
 from .forecast_method import ForecastMethod
 from .fork_conversation_payload_schema import ForkConversationPayloadSchema
 from .header_block import HeaderBlock
+from .identity_source import IdentitySource
 from .image_block import ImageBlock
 from .image_block_size import ImageBlockSize
 from .impact_metric_schema import ImpactMetricSchema
@@ -203,6 +224,21 @@ from .knowledge_node_tree_response_schema_name_translations_type_0 import (
     KnowledgeNodeTreeResponseSchemaNameTranslationsType0,
 )
 from .knowledge_node_user_schema import KnowledgeNodeUserSchema
+from .knowledge_skill_list_item_response_schema import (
+    KnowledgeSkillListItemResponseSchema,
+)
+from .knowledge_skill_list_response_schema import KnowledgeSkillListResponseSchema
+from .knowledge_skill_response_schema import KnowledgeSkillResponseSchema
+from .knowledge_skill_template_response_schema import (
+    KnowledgeSkillTemplateResponseSchema,
+)
+from .knowledge_skill_version_list_item_response_schema import (
+    KnowledgeSkillVersionListItemResponseSchema,
+)
+from .knowledge_skill_version_list_response_schema import (
+    KnowledgeSkillVersionListResponseSchema,
+)
+from .knowledge_skill_version_response_schema import KnowledgeSkillVersionResponseSchema
 from .last_execution_schema import LastExecutionSchema
 from .line_chart_block import LineChartBlock
 from .line_chart_data_point import LineChartDataPoint
@@ -210,6 +246,7 @@ from .link_mcp_server_payload_schema import LinkMCPServerPayloadSchema
 from .list_agents_status_type_0 import ListAgentsStatusType0
 from .markdown_block import MarkdownBlock
 from .message_list_response_schema import MessageListResponseSchema
+from .message_mcp_server_schema import MessageMCPServerSchema
 from .metric_block import MetricBlock
 from .move_node_payload_schema import MoveNodePayloadSchema
 from .next_scheduled_execution_schema import NextScheduledExecutionSchema
@@ -240,15 +277,18 @@ from .running_execution_item_schema import RunningExecutionItemSchema
 from .running_executions_schema import RunningExecutionsSchema
 from .send_message_payload_schema import SendMessagePayloadSchema
 from .send_message_response_schema import SendMessageResponseSchema
+from .skill_scope import SkillScope
 from .sort_direction import SortDirection
 from .spend_comparison_basis import SpendComparisonBasis
+from .stripe_webhook_response_schema import StripeWebhookResponseSchema
 from .sub_agent_link_response_schema import SubAgentLinkResponseSchema
 from .sub_agent_links_response_schema import SubAgentLinksResponseSchema
 from .suggest_document_title_payload_schema import SuggestDocumentTitlePayloadSchema
 from .suggest_document_title_response_schema import SuggestDocumentTitleResponseSchema
 from .tool_call_status import ToolCallStatus
 from .top_trigger_schema import TopTriggerSchema
-from .trigger_category_list_response_schema import TriggerCategoryListResponseSchema
+from .trace_step_status import TraceStepStatus
+from .trace_step_type import TraceStepType
 from .trigger_category_response_schema import TriggerCategoryResponseSchema
 from .trigger_definition_list_response_schema import TriggerDefinitionListResponseSchema
 from .trigger_definition_response_schema import TriggerDefinitionResponseSchema
@@ -260,6 +300,10 @@ from .trigger_info_schema_config import TriggerInfoSchemaConfig
 from .trigger_list_response_schema import TriggerListResponseSchema
 from .trigger_response_schema import TriggerResponseSchema
 from .trigger_response_schema_config import TriggerResponseSchemaConfig
+from .trigger_source_list_item_response_schema import (
+    TriggerSourceListItemResponseSchema,
+)
+from .trigger_source_list_response_schema import TriggerSourceListResponseSchema
 from .trigger_type import TriggerType
 from .trigger_type_execution_count_schema import TriggerTypeExecutionCountSchema
 from .update_action_item_payload_schema import UpdateActionItemPayloadSchema
@@ -286,6 +330,7 @@ from .update_node_payload_schema import UpdateNodePayloadSchema
 from .update_node_payload_schema_metadata_type_0 import (
     UpdateNodePayloadSchemaMetadataType0,
 )
+from .update_skill_draft_payload_schema import UpdateSkillDraftPayloadSchema
 from .update_trigger_payload_schema import UpdateTriggerPayloadSchema
 from .update_trigger_payload_schema_agent_args_type_0 import (
     UpdateTriggerPayloadSchemaAgentArgsType0,
@@ -304,6 +349,7 @@ __all__ = (
     "ActionItem",
     "ActionItemsBlock",
     "ActionItemStatus",
+    "AgentBookmarkPayloadSchema",
     "AgentCostForecastResponseSchema",
     "AgentDetailResponseSchema",
     "AgentDetailResponseSchemaInputSchemaType0",
@@ -320,6 +366,7 @@ __all__ = (
     "AgentMemoryAccess",
     "AgentMemoryScope",
     "AgentMetricsSchema",
+    "AgentSkillResponseSchema",
     "AgentsUsingKnowledgeNodeListResponseSchema",
     "AgentUsageAggregateResponseSchema",
     "AgentUsagePeriodSchema",
@@ -329,6 +376,7 @@ __all__ = (
     "BarChartBlock",
     "BodyFilesUploadFile",
     "BodyKnowledgeBaseCreateDocumentFromFile",
+    "BodyKnowledgeBaseImportSkill",
     "BodyKnowledgeBaseUploadKnowledgeDocumentAttachment",
     "BodyLoginLogin",
     "BodyUsersUploadAvatarMe",
@@ -366,6 +414,10 @@ __all__ = (
     "CreditForecastDaySchema",
     "DataTableBlock",
     "DocumentParseStatus",
+    "DuplicateAgentPayloadSchema",
+    "DuplicateAgentResponseSchema",
+    "DuplicateAgentResponseSchemaInputSchemaType0",
+    "DuplicateAgentResponseSchemaOutputSchemaType0",
     "EmbeddingStatus",
     "EvalConfigSchema",
     "EvalMetricConfigSchema",
@@ -381,7 +433,10 @@ __all__ = (
     "EvaluationTargetListItemResponseSchema",
     "EvaluationTargetListResponseSchema",
     "EvaluationTargetType",
+    "ExecutionCreditsBreakdownSchema",
     "ExecutionDurationStatsSchema",
+    "ExecutionErrorCode",
+    "ExecutionErrorSchema",
     "ExecutionLanguageModelSchema",
     "ExecutionListItemResponseSchema",
     "ExecutionListItemResponseSchemaArgs",
@@ -398,6 +453,12 @@ __all__ = (
     "ExecutionStepResponseSchemaToolArgsType0",
     "ExecutionStepStatus",
     "ExecutionsWindowStatsSchema",
+    "ExecutionTraceAgentSchema",
+    "ExecutionTraceErrorSchema",
+    "ExecutionTraceMCPServerSchema",
+    "ExecutionTraceResponseSchema",
+    "ExecutionTraceStepResponseSchema",
+    "ExecutionTraceTokensSchema",
     "ExecutionTriggerSchema",
     "ExecutionTriggerSchemaConfigType0",
     "ExecutionTriggerSummarySchema",
@@ -407,6 +468,7 @@ __all__ = (
     "ForecastMethod",
     "ForkConversationPayloadSchema",
     "HeaderBlock",
+    "IdentitySource",
     "ImageBlock",
     "ImageBlockSize",
     "ImpactMetricSchema",
@@ -429,6 +491,13 @@ __all__ = (
     "KnowledgeNodeTreeResponseSchema",
     "KnowledgeNodeTreeResponseSchemaNameTranslationsType0",
     "KnowledgeNodeUserSchema",
+    "KnowledgeSkillListItemResponseSchema",
+    "KnowledgeSkillListResponseSchema",
+    "KnowledgeSkillResponseSchema",
+    "KnowledgeSkillTemplateResponseSchema",
+    "KnowledgeSkillVersionListItemResponseSchema",
+    "KnowledgeSkillVersionListResponseSchema",
+    "KnowledgeSkillVersionResponseSchema",
     "LastExecutionSchema",
     "LineChartBlock",
     "LineChartDataPoint",
@@ -436,6 +505,7 @@ __all__ = (
     "ListAgentsStatusType0",
     "MarkdownBlock",
     "MessageListResponseSchema",
+    "MessageMCPServerSchema",
     "MetricBlock",
     "MoveNodePayloadSchema",
     "NextScheduledExecutionSchema",
@@ -462,15 +532,18 @@ __all__ = (
     "RunningExecutionsSchema",
     "SendMessagePayloadSchema",
     "SendMessageResponseSchema",
+    "SkillScope",
     "SortDirection",
     "SpendComparisonBasis",
+    "StripeWebhookResponseSchema",
     "SubAgentLinkResponseSchema",
     "SubAgentLinksResponseSchema",
     "SuggestDocumentTitlePayloadSchema",
     "SuggestDocumentTitleResponseSchema",
     "ToolCallStatus",
     "TopTriggerSchema",
-    "TriggerCategoryListResponseSchema",
+    "TraceStepStatus",
+    "TraceStepType",
     "TriggerCategoryResponseSchema",
     "TriggerDefinitionListResponseSchema",
     "TriggerDefinitionResponseSchema",
@@ -480,6 +553,8 @@ __all__ = (
     "TriggerListResponseSchema",
     "TriggerResponseSchema",
     "TriggerResponseSchemaConfig",
+    "TriggerSourceListItemResponseSchema",
+    "TriggerSourceListResponseSchema",
     "TriggerType",
     "TriggerTypeExecutionCountSchema",
     "UpdateActionItemPayloadSchema",
@@ -494,6 +569,7 @@ __all__ = (
     "UpdateDocumentContentPayloadSchema",
     "UpdateNodePayloadSchema",
     "UpdateNodePayloadSchemaMetadataType0",
+    "UpdateSkillDraftPayloadSchema",
     "UpdateTriggerPayloadSchema",
     "UpdateTriggerPayloadSchemaAgentArgsType0",
     "UpdateTriggerPayloadSchemaConfig",

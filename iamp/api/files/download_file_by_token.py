@@ -74,7 +74,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     token: str,
 ) -> Response[Any]:
-    """Download File By Token
+    """Download file by token
 
      Download a file using a short-lived signed download token (no Bearer auth required).
 
@@ -114,7 +114,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     token: str,
 ) -> Response[Any]:
-    """Download File By Token
+    """Download file by token
 
      Download a file using a short-lived signed download token (no Bearer auth required).
 

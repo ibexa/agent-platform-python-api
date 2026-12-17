@@ -73,7 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | SubAgentLinkResponseSchema]:
-    """Link Sub Agent
+    """Link sub-agent to agent
 
      Link a sub-agent to a parent agent.
 
@@ -112,7 +112,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | SubAgentLinkResponseSchema | None:
-    """Link Sub Agent
+    """Link sub-agent to agent
 
      Link a sub-agent to a parent agent.
 
@@ -146,7 +146,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | SubAgentLinkResponseSchema]:
-    """Link Sub Agent
+    """Link sub-agent to agent
 
      Link a sub-agent to a parent agent.
 
@@ -183,7 +183,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | SubAgentLinkResponseSchema | None:
-    """Link Sub Agent
+    """Link sub-agent to agent
 
      Link a sub-agent to a parent agent.
 

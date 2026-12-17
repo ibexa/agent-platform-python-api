@@ -106,7 +106,7 @@ def sync_detailed(
     agent_id: int | None | Unset = UNSET,
     status: None | ReportStatus | Unset = UNSET,
 ) -> Response[Any | ReportListResponseSchema]:
-    """List Reports
+    """List reports
 
      List reports in the caller's organisation, optionally filtered.
 
@@ -159,7 +159,7 @@ def sync(
     agent_id: int | None | Unset = UNSET,
     status: None | ReportStatus | Unset = UNSET,
 ) -> Any | ReportListResponseSchema | None:
-    """List Reports
+    """List reports
 
      List reports in the caller's organisation, optionally filtered.
 
@@ -207,7 +207,7 @@ async def asyncio_detailed(
     agent_id: int | None | Unset = UNSET,
     status: None | ReportStatus | Unset = UNSET,
 ) -> Response[Any | ReportListResponseSchema]:
-    """List Reports
+    """List reports
 
      List reports in the caller's organisation, optionally filtered.
 
@@ -258,7 +258,7 @@ async def asyncio(
     agent_id: int | None | Unset = UNSET,
     status: None | ReportStatus | Unset = UNSET,
 ) -> Any | ReportListResponseSchema | None:
-    """List Reports
+    """List reports
 
      List reports in the caller's organisation, optionally filtered.
 

@@ -13,11 +13,12 @@ T = TypeVar("T", bound="KnowledgeDocumentAttachmentResponseSchema")
 
 @_attrs_define
 class KnowledgeDocumentAttachmentResponseSchema:
-    """An image or file attached to a document.
+    """An image or file attached to a document or skill.
 
     Attributes:
-        id (UUID): Attachment id. The document's Markdown references the attachment as `attachment:<id>`, e.g.
-            `![Diagram](attachment:<id>)` for an inline image or `[Spec](attachment:<id>)` for a download link.
+        id (UUID): Attachment id. The document's Markdown or the skill's instructions reference the attachment as
+            `attachment:<id>`, e.g. `![Diagram](attachment:<id>)` for an inline image or `[Spec](attachment:<id>)` for a
+            download link.
         original_filename (str):
         content_type (str): MIME type. For images it is the type read from the uploaded bytes, not the one the client
             declared.

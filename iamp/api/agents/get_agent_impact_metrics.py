@@ -109,7 +109,7 @@ def sync_detailed(
     user_id: None | Unset | UUID = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentImpactMetricAggregateResponseSchema | Any]:
-    """Get Agent Impact Metrics
+    """Get agent impact metrics
 
      Get aggregated impact-metric totals (e.g. time saved, cost saved) for an agent.
 
@@ -158,7 +158,7 @@ def sync(
     user_id: None | Unset | UUID = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> AgentImpactMetricAggregateResponseSchema | Any | None:
-    """Get Agent Impact Metrics
+    """Get agent impact metrics
 
      Get aggregated impact-metric totals (e.g. time saved, cost saved) for an agent.
 
@@ -202,7 +202,7 @@ async def asyncio_detailed(
     user_id: None | Unset | UUID = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentImpactMetricAggregateResponseSchema | Any]:
-    """Get Agent Impact Metrics
+    """Get agent impact metrics
 
      Get aggregated impact-metric totals (e.g. time saved, cost saved) for an agent.
 
@@ -249,7 +249,7 @@ async def asyncio(
     user_id: None | Unset | UUID = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> AgentImpactMetricAggregateResponseSchema | Any | None:
-    """Get Agent Impact Metrics
+    """Get agent impact metrics
 
      Get aggregated impact-metric totals (e.g. time saved, cost saved) for an agent.
 

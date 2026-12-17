@@ -73,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     limit: int | Unset = 10,
 ) -> Response[Any | KnowledgeNodeListResponseSchema]:
-    """List Most Cited Documents
+    """List most cited documents
 
      List the organisation's most-cited documents, highest first.
 
@@ -109,7 +109,7 @@ def sync(
     client: AuthenticatedClient,
     limit: int | Unset = 10,
 ) -> Any | KnowledgeNodeListResponseSchema | None:
-    """List Most Cited Documents
+    """List most cited documents
 
      List the organisation's most-cited documents, highest first.
 
@@ -140,7 +140,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     limit: int | Unset = 10,
 ) -> Response[Any | KnowledgeNodeListResponseSchema]:
-    """List Most Cited Documents
+    """List most cited documents
 
      List the organisation's most-cited documents, highest first.
 
@@ -174,7 +174,7 @@ async def asyncio(
     client: AuthenticatedClient,
     limit: int | Unset = 10,
 ) -> Any | KnowledgeNodeListResponseSchema | None:
-    """List Most Cited Documents
+    """List most cited documents
 
      List the organisation's most-cited documents, highest first.
 

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="KnowledgeDocumentAttachmentListResponseSchema")
 
 @_attrs_define
 class KnowledgeDocumentAttachmentListResponseSchema:
-    """A document's attachments, oldest first.
+    """A document's or skill's attachments, oldest first.
 
     Attributes:
         data (list[KnowledgeDocumentAttachmentResponseSchema]):

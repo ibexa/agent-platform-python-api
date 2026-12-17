@@ -23,20 +23,28 @@ T = TypeVar("T", bound="CreateNodePayloadSchema")
 class CreateNodePayloadSchema:
     """Request schema for creating a knowledge-base node.
 
-    `markdown` / `source_file_id` apply to `document` nodes; for a `folder` they
-    must be omitted (validation fails if provided). `summary` and `metadata` apply
-    to both node types. Tenancy comes from the authenticated caller, not the
-    payload.
+    `markdown` / `source_file_id` apply to `document` nodes and
+    `description` / `tags` / `instructions` to `skill` nodes; for any other node
+    type they must be omitted (validation fails if provided). `summary` and
+    `metadata` apply to every node type. Tenancy comes from the authenticated
+    caller, not the payload.
 
         Attributes:
             node_type (NodeType): The node-type discriminator — the single extension point for new types.
 
-                Only the local types exist today (`folder`, `document`); the CTI design
-                keeps adding types additive.
-            name (str):
+                The CTI design keeps adding types additive: each type has its own detail
+                table next to `knowledge_node`.
+            name (str): The node's name. For a skill it is the identifier agents activate it by: lowercase letters, digits
+                and single hyphens, at most 64 characters, unique among the organisation's skills.
             parent_id (int | None | Unset):
             markdown (str | Unset):  Default: ''.
             source_file_id (None | Unset | UUID):
+            description (str | Unset): Skills only. What the skill does and when to use it: the only text an agent reads
+                before deciding to activate the skill. Default: ''.
+            tags (list[str] | Unset): Skills only. Labels for finding the skill; trimmed, lowercased and de-duplicated, then
+                at most 20.
+            instructions (None | str | Unset): Skills only. The Markdown instructions an agent follows once it activates the
+                skill. Omit it to start from the instructions template.
             summary (None | str | Unset): Optional free-text summary of the node. Applies to folders and documents; a blank
                 value is stored as no summary.
             metadata (CreateNodePayloadSchemaMetadataType0 | None | Unset): Free-form JSON object of the caller's own keys
@@ -50,6 +58,9 @@ class CreateNodePayloadSchema:
     parent_id: int | None | Unset = UNSET
     markdown: str | Unset = ""
     source_file_id: None | Unset | UUID = UNSET
+    description: str | Unset = ""
+    tags: list[str] | Unset = UNSET
+    instructions: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
     metadata: CreateNodePayloadSchemaMetadataType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -79,6 +90,18 @@ class CreateNodePayloadSchema:
         else:
             source_file_id = self.source_file_id
 
+        description = self.description
+
+        tags: list[str] | Unset = UNSET
+        if not isinstance(self.tags, Unset):
+            tags = self.tags
+
+        instructions: None | str | Unset
+        if isinstance(self.instructions, Unset):
+            instructions = UNSET
+        else:
+            instructions = self.instructions
+
         summary: None | str | Unset
         if isinstance(self.summary, Unset):
             summary = UNSET
@@ -107,6 +130,12 @@ class CreateNodePayloadSchema:
             field_dict["markdown"] = markdown
         if source_file_id is not UNSET:
             field_dict["source_file_id"] = source_file_id
+        if description is not UNSET:
+            field_dict["description"] = description
+        if tags is not UNSET:
+            field_dict["tags"] = tags
+        if instructions is not UNSET:
+            field_dict["instructions"] = instructions
         if summary is not UNSET:
             field_dict["summary"] = summary
         if metadata is not UNSET:
@@ -153,6 +182,19 @@ class CreateNodePayloadSchema:
 
         source_file_id = _parse_source_file_id(d.pop("source_file_id", UNSET))
 
+        description = d.pop("description", UNSET)
+
+        tags = cast(list[str], d.pop("tags", UNSET))
+
+        def _parse_instructions(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        instructions = _parse_instructions(d.pop("instructions", UNSET))
+
         def _parse_summary(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -187,6 +229,9 @@ class CreateNodePayloadSchema:
             parent_id=parent_id,
             markdown=markdown,
             source_file_id=source_file_id,
+            description=description,
+            tags=tags,
+            instructions=instructions,
             summary=summary,
             metadata=metadata,
         )

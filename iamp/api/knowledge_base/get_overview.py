@@ -90,7 +90,7 @@ def sync_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | KnowledgeBaseOverviewResponseSchema]:
-    """Get Overview
+    """Get knowledge base overview
 
      Get the Knowledge Base "overview" tab.
 
@@ -137,7 +137,7 @@ def sync(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | KnowledgeBaseOverviewResponseSchema | None:
-    """Get Overview
+    """Get knowledge base overview
 
      Get the Knowledge Base "overview" tab.
 
@@ -179,7 +179,7 @@ async def asyncio_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | KnowledgeBaseOverviewResponseSchema]:
-    """Get Overview
+    """Get knowledge base overview
 
      Get the Knowledge Base "overview" tab.
 
@@ -224,7 +224,7 @@ async def asyncio(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | KnowledgeBaseOverviewResponseSchema | None:
-    """Get Overview
+    """Get knowledge base overview
 
      Get the Knowledge Base "overview" tab.
 

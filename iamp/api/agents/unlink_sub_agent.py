@@ -63,7 +63,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Unlink Sub Agent
+    """Unlink sub-agent from agent
 
      Unlink a sub-agent from a parent agent.
 
@@ -100,7 +100,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Unlink Sub Agent
+    """Unlink sub-agent from agent
 
      Unlink a sub-agent from a parent agent.
 

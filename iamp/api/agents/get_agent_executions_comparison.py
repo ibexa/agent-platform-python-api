@@ -91,7 +91,7 @@ def sync_detailed(
     compare_to: SpendComparisonBasis | Unset = UNSET,
     daterange: str,
 ) -> Response[Any | ExecutionsComparisonResponseSchema]:
-    """Get Agent Executions Comparison
+    """Get agent executions comparison
 
      Get the "Execution status comparison" card for an agent's Executions tab.
 
@@ -146,7 +146,7 @@ def sync(
     compare_to: SpendComparisonBasis | Unset = UNSET,
     daterange: str,
 ) -> Any | ExecutionsComparisonResponseSchema | None:
-    """Get Agent Executions Comparison
+    """Get agent executions comparison
 
      Get the "Execution status comparison" card for an agent's Executions tab.
 
@@ -196,7 +196,7 @@ async def asyncio_detailed(
     compare_to: SpendComparisonBasis | Unset = UNSET,
     daterange: str,
 ) -> Response[Any | ExecutionsComparisonResponseSchema]:
-    """Get Agent Executions Comparison
+    """Get agent executions comparison
 
      Get the "Execution status comparison" card for an agent's Executions tab.
 
@@ -249,7 +249,7 @@ async def asyncio(
     compare_to: SpendComparisonBasis | Unset = UNSET,
     daterange: str,
 ) -> Any | ExecutionsComparisonResponseSchema | None:
-    """Get Agent Executions Comparison
+    """Get agent executions comparison
 
      Get the "Execution status comparison" card for an agent's Executions tab.
 

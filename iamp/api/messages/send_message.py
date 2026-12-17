@@ -68,6 +68,10 @@ def _parse_response(
         response_409 = cast(Any, None)
         return response_409
 
+    if response.status_code == 424:
+        response_424 = cast(Any, None)
+        return response_424
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -92,7 +96,7 @@ def sync_detailed(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Response[Any | SendMessageResponseSchema]:
-    """Send Message
+    """Send message
 
      Send a message to a conversation and run the agent.
 
@@ -106,7 +110,9 @@ def sync_detailed(
     reply is going to be parsed.
 
     Requires the organisation to have credits left: a non-positive balance is
-    refused with 402 and the message is not persisted.
+    refused with 402 and the message is not persisted. 424 when the agent's
+    language model provider refuses the call because its own account has run
+    out of credits or quota, or because it is rate limiting requests.
 
     Args:
         conversation_id (int):
@@ -141,7 +147,7 @@ def sync(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Any | SendMessageResponseSchema | None:
-    """Send Message
+    """Send message
 
      Send a message to a conversation and run the agent.
 
@@ -155,7 +161,9 @@ def sync(
     reply is going to be parsed.
 
     Requires the organisation to have credits left: a non-positive balance is
-    refused with 402 and the message is not persisted.
+    refused with 402 and the message is not persisted. 424 when the agent's
+    language model provider refuses the call because its own account has run
+    out of credits or quota, or because it is rate limiting requests.
 
     Args:
         conversation_id (int):
@@ -185,7 +193,7 @@ async def asyncio_detailed(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Response[Any | SendMessageResponseSchema]:
-    """Send Message
+    """Send message
 
      Send a message to a conversation and run the agent.
 
@@ -199,7 +207,9 @@ async def asyncio_detailed(
     reply is going to be parsed.
 
     Requires the organisation to have credits left: a non-positive balance is
-    refused with 402 and the message is not persisted.
+    refused with 402 and the message is not persisted. 424 when the agent's
+    language model provider refuses the call because its own account has run
+    out of credits or quota, or because it is rate limiting requests.
 
     Args:
         conversation_id (int):
@@ -232,7 +242,7 @@ async def asyncio(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Any | SendMessageResponseSchema | None:
-    """Send Message
+    """Send message
 
      Send a message to a conversation and run the agent.
 
@@ -246,7 +256,9 @@ async def asyncio(
     reply is going to be parsed.
 
     Requires the organisation to have credits left: a non-positive balance is
-    refused with 402 and the message is not persisted.
+    refused with 402 and the message is not persisted. 424 when the agent's
+    language model provider refuses the call because its own account has run
+    out of credits or quota, or because it is rate limiting requests.
 
     Args:
         conversation_id (int):

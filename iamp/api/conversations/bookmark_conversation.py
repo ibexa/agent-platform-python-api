@@ -72,7 +72,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: ConversationBookmarkPayloadSchema,
 ) -> Response[Any]:
-    """Bookmark Conversation
+    """Bookmark conversation
 
      Bookmark or unbookmark a conversation.
 
@@ -110,7 +110,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: ConversationBookmarkPayloadSchema,
 ) -> Response[Any]:
-    """Bookmark Conversation
+    """Bookmark conversation
 
      Bookmark or unbookmark a conversation.
 

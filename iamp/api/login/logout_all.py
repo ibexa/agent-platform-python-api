@@ -51,7 +51,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Logout All
+    """Logout all
 
      Logout from all sessions by revoking all refresh tokens for the current user.
 
@@ -80,7 +80,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Logout All
+    """Logout all
 
      Logout from all sessions by revoking all refresh tokens for the current user.
 

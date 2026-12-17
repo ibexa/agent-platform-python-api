@@ -85,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentExecutionDurationSummaryResponseSchema | Any]:
-    """Get Agent Execution Duration Summary
+    """Get agent execution duration summary
 
      Get execution duration statistics and a per-user breakdown for an agent.
 
@@ -135,7 +135,7 @@ def sync(
     client: AuthenticatedClient,
     daterange: None | str | Unset = UNSET,
 ) -> AgentExecutionDurationSummaryResponseSchema | Any | None:
-    """Get Agent Execution Duration Summary
+    """Get agent execution duration summary
 
      Get execution duration statistics and a per-user breakdown for an agent.
 
@@ -180,7 +180,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentExecutionDurationSummaryResponseSchema | Any]:
-    """Get Agent Execution Duration Summary
+    """Get agent execution duration summary
 
      Get execution duration statistics and a per-user breakdown for an agent.
 
@@ -228,7 +228,7 @@ async def asyncio(
     client: AuthenticatedClient,
     daterange: None | str | Unset = UNSET,
 ) -> AgentExecutionDurationSummaryResponseSchema | Any | None:
-    """Get Agent Execution Duration Summary
+    """Get agent execution duration summary
 
      Get execution duration statistics and a per-user breakdown for an agent.
 

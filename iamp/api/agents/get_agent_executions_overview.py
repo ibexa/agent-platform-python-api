@@ -68,7 +68,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentExecutionsOverviewResponseSchema | Any]:
-    """Get Agent Executions Overview
+    """Get agent executions overview
 
      Get the "Executions" tab summary for an agent.
 
@@ -108,7 +108,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> AgentExecutionsOverviewResponseSchema | Any | None:
-    """Get Agent Executions Overview
+    """Get agent executions overview
 
      Get the "Executions" tab summary for an agent.
 
@@ -143,7 +143,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentExecutionsOverviewResponseSchema | Any]:
-    """Get Agent Executions Overview
+    """Get agent executions overview
 
      Get the "Executions" tab summary for an agent.
 
@@ -181,7 +181,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> AgentExecutionsOverviewResponseSchema | Any | None:
-    """Get Agent Executions Overview
+    """Get agent executions overview
 
      Get the "Executions" tab summary for an agent.
 

@@ -11,6 +11,7 @@ from ..models.execution_status import ExecutionStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.execution_error_schema import ExecutionErrorSchema
     from ..models.execution_list_item_response_schema_args import (
         ExecutionListItemResponseSchemaArgs,
     )
@@ -42,6 +43,8 @@ class ExecutionListItemResponseSchema:
         trigger (ExecutionTriggerSummarySchema | None | Unset): How the run was started. Without the trigger's own
             settings, which a single execution carries and a list does not
         credits_ (None | str | Unset): Total credits consumed by this execution, or null if none were recorded.
+        error (ExecutionErrorSchema | None | Unset): Why the run failed. Null unless `status` is FAILURE, and null for
+            runs that failed before failures were recorded
     """
 
     id: int
@@ -58,9 +61,11 @@ class ExecutionListItemResponseSchema:
     updated_at: datetime.datetime | None
     trigger: ExecutionTriggerSummarySchema | None | Unset = UNSET
     credits_: None | str | Unset = UNSET
+    error: ExecutionErrorSchema | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.execution_error_schema import ExecutionErrorSchema  # noqa: PLC0415
         from ..models.execution_trigger_summary_schema import (
             ExecutionTriggerSummarySchema,  # noqa: PLC0415
         )
@@ -129,6 +134,14 @@ class ExecutionListItemResponseSchema:
         else:
             credits_ = self.credits_
 
+        error: dict[str, Any] | None | Unset
+        if isinstance(self.error, Unset):
+            error = UNSET
+        elif isinstance(self.error, ExecutionErrorSchema):
+            error = self.error.to_dict()
+        else:
+            error = self.error
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -151,11 +164,14 @@ class ExecutionListItemResponseSchema:
             field_dict["trigger"] = trigger
         if credits_ is not UNSET:
             field_dict["credits"] = credits_
+        if error is not UNSET:
+            field_dict["error"] = error
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.execution_error_schema import ExecutionErrorSchema  # noqa: PLC0415
         from ..models.execution_list_item_response_schema_args import (
             ExecutionListItemResponseSchemaArgs,  # noqa: PLC0415
         )
@@ -300,6 +316,23 @@ class ExecutionListItemResponseSchema:
 
         credits_ = _parse_credits_(d.pop("credits", UNSET))
 
+        def _parse_error(data: object) -> ExecutionErrorSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                error_type_0 = ExecutionErrorSchema.from_dict(data)
+
+                return error_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionErrorSchema | None | Unset, data)
+
+        error = _parse_error(d.pop("error", UNSET))
+
         execution_list_item_response_schema = cls(
             id=id,
             agent_id=agent_id,
@@ -315,6 +348,7 @@ class ExecutionListItemResponseSchema:
             updated_at=updated_at,
             trigger=trigger,
             credits_=credits_,
+            error=error,
         )
 
         execution_list_item_response_schema.additional_properties = d

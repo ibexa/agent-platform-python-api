@@ -96,7 +96,7 @@ def sync_detailed(
     sort_order: SortDirection | Unset = UNSET,
     parent_id: int | None | Unset = UNSET,
 ) -> Response[Any | KnowledgeNodeListResponseSchema]:
-    """List Nodes
+    """List knowledge base nodes
 
      List a node's direct children, or the organisation's roots.
 
@@ -150,7 +150,7 @@ def sync(
     sort_order: SortDirection | Unset = UNSET,
     parent_id: int | None | Unset = UNSET,
 ) -> Any | KnowledgeNodeListResponseSchema | None:
-    """List Nodes
+    """List knowledge base nodes
 
      List a node's direct children, or the organisation's roots.
 
@@ -199,7 +199,7 @@ async def asyncio_detailed(
     sort_order: SortDirection | Unset = UNSET,
     parent_id: int | None | Unset = UNSET,
 ) -> Response[Any | KnowledgeNodeListResponseSchema]:
-    """List Nodes
+    """List knowledge base nodes
 
      List a node's direct children, or the organisation's roots.
 
@@ -251,7 +251,7 @@ async def asyncio(
     sort_order: SortDirection | Unset = UNSET,
     parent_id: int | None | Unset = UNSET,
 ) -> Any | KnowledgeNodeListResponseSchema | None:
-    """List Nodes
+    """List knowledge base nodes
 
      List a node's direct children, or the organisation's roots.
 

@@ -64,7 +64,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentMCPServerLinksResponseSchema | Any]:
-    """Get Mcp Server Links
+    """List agent's MCP servers
 
      Get all MCP server links for an agent.
 
@@ -100,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> AgentMCPServerLinksResponseSchema | Any | None:
-    """Get Mcp Server Links
+    """List agent's MCP servers
 
      Get all MCP server links for an agent.
 
@@ -131,7 +131,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AgentMCPServerLinksResponseSchema | Any]:
-    """Get Mcp Server Links
+    """List agent's MCP servers
 
      Get all MCP server links for an agent.
 
@@ -165,7 +165,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> AgentMCPServerLinksResponseSchema | Any | None:
-    """Get Mcp Server Links
+    """List agent's MCP servers
 
      Get all MCP server links for an agent.
 

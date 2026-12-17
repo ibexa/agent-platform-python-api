@@ -79,7 +79,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseCreateDocumentFromFile,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Create Document From File
+    """Create document from file
 
      Create a document node from an uploaded file in the caller's org.
 
@@ -122,7 +122,7 @@ def sync(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseCreateDocumentFromFile,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Create Document From File
+    """Create document from file
 
      Create a document node from an uploaded file in the caller's org.
 
@@ -160,7 +160,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseCreateDocumentFromFile,
 ) -> Response[Any | KnowledgeNodeResponseSchema]:
-    """Create Document From File
+    """Create document from file
 
      Create a document node from an uploaded file in the caller's org.
 
@@ -201,7 +201,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseCreateDocumentFromFile,
 ) -> Any | KnowledgeNodeResponseSchema | None:
-    """Create Document From File
+    """Create document from file
 
      Create a document node from an uploaded file in the caller's org.
 

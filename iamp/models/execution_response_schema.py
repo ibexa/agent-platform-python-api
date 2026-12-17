@@ -12,6 +12,10 @@ from ..models.response_format import ResponseFormat
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.execution_credits_breakdown_schema import (
+        ExecutionCreditsBreakdownSchema,
+    )
+    from ..models.execution_error_schema import ExecutionErrorSchema
     from ..models.execution_language_model_schema import ExecutionLanguageModelSchema
     from ..models.execution_mcp_server_schema import ExecutionMCPServerSchema
     from ..models.execution_response_schema_args import ExecutionResponseSchemaArgs
@@ -56,24 +60,43 @@ class ExecutionResponseSchema:
         created_at (datetime.datetime | None): Execution created time
         updated_at (datetime.datetime | None): Execution updated time
         trigger (ExecutionTriggerSchema | None | Unset): How the run was started
-        usage (ExecutionUsageSchema | None | Unset): Token usage and cost, available once execution succeeds
+        usage (ExecutionUsageSchema | None | Unset): Token usage and cost, available once the execution has finished. A
+            failed run reports what it spent before the failure
         credits_ (None | str | Unset): Total credits consumed by this execution, or null if none were recorded.
+        credits_breakdown (ExecutionCreditsBreakdownSchema | None | Unset): `credits` split by what they paid for, read
+            with them, so the three always add up to `credits`. Null whenever `credits` is, and when the split does not
+            account for all of it (a charge recorded for no known metric). Served only by this endpoint, never by the
+            executions list
         language_model (ExecutionLanguageModelSchema | None | Unset): The model the agent runs on
         mcp_servers (list[ExecutionMCPServerSchema] | Unset): Verified MCP servers attached to the agent. These are what
             the agent can reach, not necessarily what this run called. Served only by this endpoint, never by the executions
             list
         mcp_servers_count (int | Unset): Number of entries in `mcp_servers` Default: 0.
         tool_calls (int | Unset): How many tool calls the run made. Excludes the platform's own system tools
-            (conversation context). 0 for a run that failed, whose conversation is discarded with it Default: 0.
+            (conversation context). A run that failed counts only the calls that finished before the failure Default: 0.
         llm_calls (int | Unset): How many times the run reached a model. Counted the same way as `tool_calls` and with
-            the same limits: a model call that requested nothing but system tools is not counted, and a failed run reports 0
-            Default: 0.
+            the same limits: a model call that requested nothing but system tools is not counted, and a failed run counts
+            only the calls that finished before the failure Default: 0.
         summary (None | str | Unset): A short outcome-focused recap of what this run did, written by a model after the
             run ends. Null while it is still being written — it is generated in the background once the run finishes, so it
             is never present the moment the run completes and appears on a later read. Also null for a run that produced no
             conversation, and for cancelled and failed runs, which are not summarised. Describes the run as it ended and is
             not revised if the conversation is continued afterwards. Served only by this endpoint, never by the executions
             list
+        error (ExecutionErrorSchema | None | Unset): Why the run failed. Null unless `status` is FAILURE, and null for
+            runs that failed before failures were recorded
+        canceled_by (ExecutionUserSchema | None | Unset): User who canceled the run. Null unless it was canceled
+        canceled_at (datetime.datetime | None | Unset): When the cancel was committed. A run already under way stops at
+            its next step, so `finished_at` can be later
+        attempts (int | None | Unset): How many attempts the run made, counting from 1, as an agent with a retry policy
+            can run again after a failure. Null for a run from before attempts were counted
+        parent_execution_id (int | None | Unset): The run whose agent started this one in the background. Null unless an
+            agent started this run from within another run, and once that run is deleted
+        parent_trace_step_id (int | None | Unset): The delegation step of the parent run that started this one, listed
+            in that run's trace. Null when the step was not recorded, and once the parent run is deleted
+        trace_id (None | str | Unset): The OTel trace id covering this attempt's run, for correlating with an external
+            observability tool (e.g. Kibana APM). Null whenever OTel is disabled, or for a run from before this field
+            existed
     """
 
     id: int
@@ -94,15 +117,27 @@ class ExecutionResponseSchema:
     trigger: ExecutionTriggerSchema | None | Unset = UNSET
     usage: ExecutionUsageSchema | None | Unset = UNSET
     credits_: None | str | Unset = UNSET
+    credits_breakdown: ExecutionCreditsBreakdownSchema | None | Unset = UNSET
     language_model: ExecutionLanguageModelSchema | None | Unset = UNSET
     mcp_servers: list[ExecutionMCPServerSchema] | Unset = UNSET
     mcp_servers_count: int | Unset = 0
     tool_calls: int | Unset = 0
     llm_calls: int | Unset = 0
     summary: None | str | Unset = UNSET
+    error: ExecutionErrorSchema | None | Unset = UNSET
+    canceled_by: ExecutionUserSchema | None | Unset = UNSET
+    canceled_at: datetime.datetime | None | Unset = UNSET
+    attempts: int | None | Unset = UNSET
+    parent_execution_id: int | None | Unset = UNSET
+    parent_trace_step_id: int | None | Unset = UNSET
+    trace_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.execution_credits_breakdown_schema import (
+            ExecutionCreditsBreakdownSchema,  # noqa: PLC0415
+        )
+        from ..models.execution_error_schema import ExecutionErrorSchema  # noqa: PLC0415
         from ..models.execution_language_model_schema import (
             ExecutionLanguageModelSchema,  # noqa: PLC0415
         )
@@ -189,6 +224,14 @@ class ExecutionResponseSchema:
         else:
             credits_ = self.credits_
 
+        credits_breakdown: dict[str, Any] | None | Unset
+        if isinstance(self.credits_breakdown, Unset):
+            credits_breakdown = UNSET
+        elif isinstance(self.credits_breakdown, ExecutionCreditsBreakdownSchema):
+            credits_breakdown = self.credits_breakdown.to_dict()
+        else:
+            credits_breakdown = self.credits_breakdown
+
         language_model: dict[str, Any] | None | Unset
         if isinstance(self.language_model, Unset):
             language_model = UNSET
@@ -215,6 +258,54 @@ class ExecutionResponseSchema:
             summary = UNSET
         else:
             summary = self.summary
+
+        error: dict[str, Any] | None | Unset
+        if isinstance(self.error, Unset):
+            error = UNSET
+        elif isinstance(self.error, ExecutionErrorSchema):
+            error = self.error.to_dict()
+        else:
+            error = self.error
+
+        canceled_by: dict[str, Any] | None | Unset
+        if isinstance(self.canceled_by, Unset):
+            canceled_by = UNSET
+        elif isinstance(self.canceled_by, ExecutionUserSchema):
+            canceled_by = self.canceled_by.to_dict()
+        else:
+            canceled_by = self.canceled_by
+
+        canceled_at: None | str | Unset
+        if isinstance(self.canceled_at, Unset):
+            canceled_at = UNSET
+        elif isinstance(self.canceled_at, datetime.datetime):
+            canceled_at = self.canceled_at.isoformat()
+        else:
+            canceled_at = self.canceled_at
+
+        attempts: int | None | Unset
+        if isinstance(self.attempts, Unset):
+            attempts = UNSET
+        else:
+            attempts = self.attempts
+
+        parent_execution_id: int | None | Unset
+        if isinstance(self.parent_execution_id, Unset):
+            parent_execution_id = UNSET
+        else:
+            parent_execution_id = self.parent_execution_id
+
+        parent_trace_step_id: int | None | Unset
+        if isinstance(self.parent_trace_step_id, Unset):
+            parent_trace_step_id = UNSET
+        else:
+            parent_trace_step_id = self.parent_trace_step_id
+
+        trace_id: None | str | Unset
+        if isinstance(self.trace_id, Unset):
+            trace_id = UNSET
+        else:
+            trace_id = self.trace_id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -243,6 +334,8 @@ class ExecutionResponseSchema:
             field_dict["usage"] = usage
         if credits_ is not UNSET:
             field_dict["credits"] = credits_
+        if credits_breakdown is not UNSET:
+            field_dict["credits_breakdown"] = credits_breakdown
         if language_model is not UNSET:
             field_dict["language_model"] = language_model
         if mcp_servers is not UNSET:
@@ -255,11 +348,29 @@ class ExecutionResponseSchema:
             field_dict["llm_calls"] = llm_calls
         if summary is not UNSET:
             field_dict["summary"] = summary
+        if error is not UNSET:
+            field_dict["error"] = error
+        if canceled_by is not UNSET:
+            field_dict["canceled_by"] = canceled_by
+        if canceled_at is not UNSET:
+            field_dict["canceled_at"] = canceled_at
+        if attempts is not UNSET:
+            field_dict["attempts"] = attempts
+        if parent_execution_id is not UNSET:
+            field_dict["parent_execution_id"] = parent_execution_id
+        if parent_trace_step_id is not UNSET:
+            field_dict["parent_trace_step_id"] = parent_trace_step_id
+        if trace_id is not UNSET:
+            field_dict["trace_id"] = trace_id
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.execution_credits_breakdown_schema import (
+            ExecutionCreditsBreakdownSchema,  # noqa: PLC0415
+        )
+        from ..models.execution_error_schema import ExecutionErrorSchema  # noqa: PLC0415
         from ..models.execution_language_model_schema import (
             ExecutionLanguageModelSchema,  # noqa: PLC0415
         )
@@ -436,6 +547,27 @@ class ExecutionResponseSchema:
 
         credits_ = _parse_credits_(d.pop("credits", UNSET))
 
+        def _parse_credits_breakdown(
+            data: object,
+        ) -> ExecutionCreditsBreakdownSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credits_breakdown_type_0 = ExecutionCreditsBreakdownSchema.from_dict(
+                    data
+                )
+
+                return credits_breakdown_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionCreditsBreakdownSchema | None | Unset, data)
+
+        credits_breakdown = _parse_credits_breakdown(d.pop("credits_breakdown", UNSET))
+
         def _parse_language_model(
             data: object,
         ) -> ExecutionLanguageModelSchema | None | Unset:
@@ -481,6 +613,97 @@ class ExecutionResponseSchema:
 
         summary = _parse_summary(d.pop("summary", UNSET))
 
+        def _parse_error(data: object) -> ExecutionErrorSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                error_type_0 = ExecutionErrorSchema.from_dict(data)
+
+                return error_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionErrorSchema | None | Unset, data)
+
+        error = _parse_error(d.pop("error", UNSET))
+
+        def _parse_canceled_by(data: object) -> ExecutionUserSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                canceled_by_type_0 = ExecutionUserSchema.from_dict(data)
+
+                return canceled_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionUserSchema | None | Unset, data)
+
+        canceled_by = _parse_canceled_by(d.pop("canceled_by", UNSET))
+
+        def _parse_canceled_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                canceled_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return canceled_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        canceled_at = _parse_canceled_at(d.pop("canceled_at", UNSET))
+
+        def _parse_attempts(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        attempts = _parse_attempts(d.pop("attempts", UNSET))
+
+        def _parse_parent_execution_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        parent_execution_id = _parse_parent_execution_id(
+            d.pop("parent_execution_id", UNSET)
+        )
+
+        def _parse_parent_trace_step_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        parent_trace_step_id = _parse_parent_trace_step_id(
+            d.pop("parent_trace_step_id", UNSET)
+        )
+
+        def _parse_trace_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        trace_id = _parse_trace_id(d.pop("trace_id", UNSET))
+
         execution_response_schema = cls(
             id=id,
             agent_id=agent_id,
@@ -500,12 +723,20 @@ class ExecutionResponseSchema:
             trigger=trigger,
             usage=usage,
             credits_=credits_,
+            credits_breakdown=credits_breakdown,
             language_model=language_model,
             mcp_servers=mcp_servers,
             mcp_servers_count=mcp_servers_count,
             tool_calls=tool_calls,
             llm_calls=llm_calls,
             summary=summary,
+            error=error,
+            canceled_by=canceled_by,
+            canceled_at=canceled_at,
+            attempts=attempts,
+            parent_execution_id=parent_execution_id,
+            parent_trace_step_id=parent_trace_step_id,
+            trace_id=trace_id,
         )
 
         execution_response_schema.additional_properties = d

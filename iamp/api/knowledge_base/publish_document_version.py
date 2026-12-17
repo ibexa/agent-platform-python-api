@@ -75,7 +75,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Publish Document Version
+    """Publish document version
 
      Publish a document's draft version, making it the live version.
 
@@ -116,7 +116,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Publish Document Version
+    """Publish document version
 
      Publish a document's draft version, making it the live version.
 
@@ -152,7 +152,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Publish Document Version
+    """Publish document version
 
      Publish a document's draft version, making it the live version.
 
@@ -191,7 +191,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Publish Document Version
+    """Publish document version
 
      Publish a document's draft version, making it the live version.
 

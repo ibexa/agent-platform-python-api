@@ -11,9 +11,11 @@ from ..models.agent_memory_access import AgentMemoryAccess
 from ..models.agent_memory_scope import AgentMemoryScope
 from ..models.context_window_strategy import ContextWindowStrategy
 from ..models.knowledge_base_scope import KnowledgeBaseScope
+from ..models.skill_scope import SkillScope
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.agent_skill_response_schema import AgentSkillResponseSchema
     from ..models.budget_schema import BudgetSchema
     from ..models.eval_config_schema import EvalConfigSchema
     from ..models.impact_metric_schema import ImpactMetricSchema
@@ -41,6 +43,8 @@ class UpdateAgentResponseSchema:
         instruction (str):
         is_enabled (bool):
         can_be_subagent (bool):
+        is_bookmarked (bool): Whether the current user bookmarked the agent. Bookmarks are personal and list the agent
+            first for that user.
         budget (BudgetSchema): Agent budget, denominated in credits.
 
             An uncapped budget is the named scope 'unlimited', never a null budget or a
@@ -72,6 +76,24 @@ class UpdateAgentResponseSchema:
             output structure for this agent.
         knowledge_base_node_ids (list[int] | Unset): Folder nodes the agent's knowledge-base access is confined to. Non-
             empty only when scope is 'branch'.
+        skill_scope (SkillScope | Unset): Which knowledge-base skills an agent may load at run time.
+
+            The default is `NONE` (no skills): skills are a deliberate opt-in. `ALL`
+            and `BRANCH` discover the organisation's published skills (all of them, or
+            those under the chosen folders), so a skill published there later becomes
+            available without editing the agent. `EXPLICIT` uses exactly the chosen
+            skills. Independent of `KnowledgeBaseScope`: reading documents and following
+            skills are separate grants. Enforcement branches on the named value, never
+            on whether some ids happen to be set.
+        skill_branch_node_ids (list[int] | Unset): Folder nodes whose published skills the agent may use. Non-empty only
+            when `skill_scope` is 'branch'.
+        skills (list[AgentSkillResponseSchema] | Unset): The knowledge-base skills the agent may load, ordered by name,
+            with the published description the agent is served. For 'explicit', the chosen skills: send their `node_id`s as
+            `skill_node_ids` to change them. For 'all' and 'branch', the skills the agent finds right now, exactly as a run
+            would offer them (at most 20); this changes as skills are published or deleted. Empty for 'none'.
+        skills_truncated (bool | Unset): True when 'all' or 'branch' finds more skills than an agent is offered, so some
+            published skills are left out of `skills` and of the agent's runs. Narrow the branch, or choose skills
+            explicitly, to control which ones it gets. Default: False.
         eval_config (EvalConfigSchema | None | Unset): Metrics this agent is evaluated against, with per-metric
             thresholds and weights.
         graph_recursion_limit (int | None | Unset): Per-agent override for the LangGraph recursion limit (max steps in
@@ -107,6 +129,7 @@ class UpdateAgentResponseSchema:
     instruction: str
     is_enabled: bool
     can_be_subagent: bool
+    is_bookmarked: bool
     budget: BudgetSchema
     retry_policy: RetryPolicySchema
     created_by: None | UUID
@@ -118,6 +141,10 @@ class UpdateAgentResponseSchema:
     input_schema: None | Unset | UpdateAgentResponseSchemaInputSchemaType0 = UNSET
     output_schema: None | Unset | UpdateAgentResponseSchemaOutputSchemaType0 = UNSET
     knowledge_base_node_ids: list[int] | Unset = UNSET
+    skill_scope: SkillScope | Unset = UNSET
+    skill_branch_node_ids: list[int] | Unset = UNSET
+    skills: list[AgentSkillResponseSchema] | Unset = UNSET
+    skills_truncated: bool | Unset = False
     eval_config: EvalConfigSchema | None | Unset = UNSET
     graph_recursion_limit: int | None | Unset = UNSET
     context_window_strategy: ContextWindowStrategy | Unset = UNSET
@@ -150,6 +177,8 @@ class UpdateAgentResponseSchema:
         is_enabled = self.is_enabled
 
         can_be_subagent = self.can_be_subagent
+
+        is_bookmarked = self.is_bookmarked
 
         budget = self.budget.to_dict()
 
@@ -207,6 +236,23 @@ class UpdateAgentResponseSchema:
         if not isinstance(self.knowledge_base_node_ids, Unset):
             knowledge_base_node_ids = self.knowledge_base_node_ids
 
+        skill_scope: str | Unset = UNSET
+        if not isinstance(self.skill_scope, Unset):
+            skill_scope = self.skill_scope.value
+
+        skill_branch_node_ids: list[int] | Unset = UNSET
+        if not isinstance(self.skill_branch_node_ids, Unset):
+            skill_branch_node_ids = self.skill_branch_node_ids
+
+        skills: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.skills, Unset):
+            skills = []
+            for skills_item_data in self.skills:
+                skills_item = skills_item_data.to_dict()
+                skills.append(skills_item)
+
+        skills_truncated = self.skills_truncated
+
         eval_config: dict[str, Any] | None | Unset
         if isinstance(self.eval_config, Unset):
             eval_config = UNSET
@@ -258,6 +304,7 @@ class UpdateAgentResponseSchema:
                 "instruction": instruction,
                 "is_enabled": is_enabled,
                 "can_be_subagent": can_be_subagent,
+                "is_bookmarked": is_bookmarked,
                 "budget": budget,
                 "retry_policy": retry_policy,
                 "created_by": created_by,
@@ -278,6 +325,14 @@ class UpdateAgentResponseSchema:
             field_dict["output_schema"] = output_schema
         if knowledge_base_node_ids is not UNSET:
             field_dict["knowledge_base_node_ids"] = knowledge_base_node_ids
+        if skill_scope is not UNSET:
+            field_dict["skill_scope"] = skill_scope
+        if skill_branch_node_ids is not UNSET:
+            field_dict["skill_branch_node_ids"] = skill_branch_node_ids
+        if skills is not UNSET:
+            field_dict["skills"] = skills
+        if skills_truncated is not UNSET:
+            field_dict["skills_truncated"] = skills_truncated
         if eval_config is not UNSET:
             field_dict["eval_config"] = eval_config
         if graph_recursion_limit is not UNSET:
@@ -297,6 +352,7 @@ class UpdateAgentResponseSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.agent_skill_response_schema import AgentSkillResponseSchema  # noqa: PLC0415
         from ..models.budget_schema import BudgetSchema  # noqa: PLC0415
         from ..models.eval_config_schema import EvalConfigSchema  # noqa: PLC0415
         from ..models.impact_metric_schema import ImpactMetricSchema  # noqa: PLC0415
@@ -322,6 +378,8 @@ class UpdateAgentResponseSchema:
         is_enabled = d.pop("is_enabled")
 
         can_be_subagent = d.pop("can_be_subagent")
+
+        is_bookmarked = d.pop("is_bookmarked")
 
         budget = BudgetSchema.from_dict(d.pop("budget"))
 
@@ -428,6 +486,26 @@ class UpdateAgentResponseSchema:
             list[int], d.pop("knowledge_base_node_ids", UNSET)
         )
 
+        _skill_scope = d.pop("skill_scope", UNSET)
+        skill_scope: SkillScope | Unset
+        if isinstance(_skill_scope, Unset):
+            skill_scope = UNSET
+        else:
+            skill_scope = SkillScope(_skill_scope)
+
+        skill_branch_node_ids = cast(list[int], d.pop("skill_branch_node_ids", UNSET))
+
+        _skills = d.pop("skills", UNSET)
+        skills: list[AgentSkillResponseSchema] | Unset = UNSET
+        if _skills is not UNSET:
+            skills = []
+            for skills_item_data in _skills:
+                skills_item = AgentSkillResponseSchema.from_dict(skills_item_data)
+
+                skills.append(skills_item)
+
+        skills_truncated = d.pop("skills_truncated", UNSET)
+
         def _parse_eval_config(data: object) -> EvalConfigSchema | None | Unset:
             if data is None:
                 return data
@@ -513,6 +591,7 @@ class UpdateAgentResponseSchema:
             instruction=instruction,
             is_enabled=is_enabled,
             can_be_subagent=can_be_subagent,
+            is_bookmarked=is_bookmarked,
             budget=budget,
             retry_policy=retry_policy,
             created_by=created_by,
@@ -524,6 +603,10 @@ class UpdateAgentResponseSchema:
             input_schema=input_schema,
             output_schema=output_schema,
             knowledge_base_node_ids=knowledge_base_node_ids,
+            skill_scope=skill_scope,
+            skill_branch_node_ids=skill_branch_node_ids,
+            skills=skills,
+            skills_truncated=skills_truncated,
             eval_config=eval_config,
             graph_recursion_limit=graph_recursion_limit,
             context_window_strategy=context_window_strategy,

@@ -72,7 +72,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: ConversationFeedbackPayloadSchema,
 ) -> Response[Any]:
-    """Submit Conversation Feedback
+    """Submit conversation feedback
 
      Submit feedback for a conversation.
 
@@ -107,7 +107,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: ConversationFeedbackPayloadSchema,
 ) -> Response[Any]:
-    """Submit Conversation Feedback
+    """Submit conversation feedback
 
      Submit feedback for a conversation.
 

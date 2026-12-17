@@ -66,7 +66,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Get Report
+    """Get report
 
      Retrieve a report by ID within the caller's organisation.
 
@@ -97,7 +97,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Get Report
+    """Get report
 
      Retrieve a report by ID within the caller's organisation.
 
@@ -123,7 +123,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Get Report
+    """Get report
 
      Retrieve a report by ID within the caller's organisation.
 
@@ -152,7 +152,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Get Report
+    """Get report
 
      Retrieve a report by ID within the caller's organisation.
 

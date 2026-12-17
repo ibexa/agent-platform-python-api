@@ -88,22 +88,24 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseUploadKnowledgeDocumentAttachment,
 ) -> Response[Any | KnowledgeDocumentAttachmentResponseSchema]:
-    """Upload Knowledge Document Attachment
+    """Upload knowledge node attachment
 
-     Attach an image or file to a document.
+     Attach an image or file to a document or skill.
 
     Upload as `multipart/form-data` with a single `file` field. The attachment
-    belongs to the document, not to a version, so uploading stages no draft and
-    changes nothing that is live. Reference it from the Markdown afterwards as
-    `attachment:<id>` and save the document; a reference to an attachment the
-    document does not have is rejected with 400.
+    belongs to the node, not to a version, so uploading stages no draft and
+    changes nothing that is live. Reference it afterwards as `attachment:<id>`
+    from the document's Markdown or the skill's instructions and save; a
+    reference to an attachment the node does not have is rejected with 400.
+    Agents using a published skill can read the attachments its instructions
+    reference.
 
     Accepted types: images (JPEG, PNG, GIF, WebP) plus PDF, Word, Excel and text
     files. An image is decoded to check it is valid and is stored under the type
     read from its bytes. 400 if the node is a folder or the image is corrupt;
-    404 if the document does not exist in the caller's organisation; 413 if the
-    file exceeds the upload limit (10 MB, or 5 MB for an image); 415 for any
-    other type.
+    404 if the document or skill does not exist in the caller's organisation;
+    413 if the file exceeds the upload limit (10 MB, or 5 MB for an image); 415
+    for any other type.
 
     Args:
         node_id (int):
@@ -135,22 +137,24 @@ def sync(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseUploadKnowledgeDocumentAttachment,
 ) -> Any | KnowledgeDocumentAttachmentResponseSchema | None:
-    """Upload Knowledge Document Attachment
+    """Upload knowledge node attachment
 
-     Attach an image or file to a document.
+     Attach an image or file to a document or skill.
 
     Upload as `multipart/form-data` with a single `file` field. The attachment
-    belongs to the document, not to a version, so uploading stages no draft and
-    changes nothing that is live. Reference it from the Markdown afterwards as
-    `attachment:<id>` and save the document; a reference to an attachment the
-    document does not have is rejected with 400.
+    belongs to the node, not to a version, so uploading stages no draft and
+    changes nothing that is live. Reference it afterwards as `attachment:<id>`
+    from the document's Markdown or the skill's instructions and save; a
+    reference to an attachment the node does not have is rejected with 400.
+    Agents using a published skill can read the attachments its instructions
+    reference.
 
     Accepted types: images (JPEG, PNG, GIF, WebP) plus PDF, Word, Excel and text
     files. An image is decoded to check it is valid and is stored under the type
     read from its bytes. 400 if the node is a folder or the image is corrupt;
-    404 if the document does not exist in the caller's organisation; 413 if the
-    file exceeds the upload limit (10 MB, or 5 MB for an image); 415 for any
-    other type.
+    404 if the document or skill does not exist in the caller's organisation;
+    413 if the file exceeds the upload limit (10 MB, or 5 MB for an image); 415
+    for any other type.
 
     Args:
         node_id (int):
@@ -177,22 +181,24 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseUploadKnowledgeDocumentAttachment,
 ) -> Response[Any | KnowledgeDocumentAttachmentResponseSchema]:
-    """Upload Knowledge Document Attachment
+    """Upload knowledge node attachment
 
-     Attach an image or file to a document.
+     Attach an image or file to a document or skill.
 
     Upload as `multipart/form-data` with a single `file` field. The attachment
-    belongs to the document, not to a version, so uploading stages no draft and
-    changes nothing that is live. Reference it from the Markdown afterwards as
-    `attachment:<id>` and save the document; a reference to an attachment the
-    document does not have is rejected with 400.
+    belongs to the node, not to a version, so uploading stages no draft and
+    changes nothing that is live. Reference it afterwards as `attachment:<id>`
+    from the document's Markdown or the skill's instructions and save; a
+    reference to an attachment the node does not have is rejected with 400.
+    Agents using a published skill can read the attachments its instructions
+    reference.
 
     Accepted types: images (JPEG, PNG, GIF, WebP) plus PDF, Word, Excel and text
     files. An image is decoded to check it is valid and is stored under the type
     read from its bytes. 400 if the node is a folder or the image is corrupt;
-    404 if the document does not exist in the caller's organisation; 413 if the
-    file exceeds the upload limit (10 MB, or 5 MB for an image); 415 for any
-    other type.
+    404 if the document or skill does not exist in the caller's organisation;
+    413 if the file exceeds the upload limit (10 MB, or 5 MB for an image); 415
+    for any other type.
 
     Args:
         node_id (int):
@@ -222,22 +228,24 @@ async def asyncio(
     client: AuthenticatedClient,
     body: BodyKnowledgeBaseUploadKnowledgeDocumentAttachment,
 ) -> Any | KnowledgeDocumentAttachmentResponseSchema | None:
-    """Upload Knowledge Document Attachment
+    """Upload knowledge node attachment
 
-     Attach an image or file to a document.
+     Attach an image or file to a document or skill.
 
     Upload as `multipart/form-data` with a single `file` field. The attachment
-    belongs to the document, not to a version, so uploading stages no draft and
-    changes nothing that is live. Reference it from the Markdown afterwards as
-    `attachment:<id>` and save the document; a reference to an attachment the
-    document does not have is rejected with 400.
+    belongs to the node, not to a version, so uploading stages no draft and
+    changes nothing that is live. Reference it afterwards as `attachment:<id>`
+    from the document's Markdown or the skill's instructions and save; a
+    reference to an attachment the node does not have is rejected with 400.
+    Agents using a published skill can read the attachments its instructions
+    reference.
 
     Accepted types: images (JPEG, PNG, GIF, WebP) plus PDF, Word, Excel and text
     files. An image is decoded to check it is valid and is stored under the type
     read from its bytes. 400 if the node is a folder or the image is corrupt;
-    404 if the document does not exist in the caller's organisation; 413 if the
-    file exceeds the upload limit (10 MB, or 5 MB for an image); 415 for any
-    other type.
+    404 if the document or skill does not exist in the caller's organisation;
+    413 if the file exceeds the upload limit (10 MB, or 5 MB for an image); 415
+    for any other type.
 
     Args:
         node_id (int):

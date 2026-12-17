@@ -211,7 +211,7 @@ def sync_detailed(
     search: None | str | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ExecutionListResponseSchema]:
-    """List Executions
+    """List executions
 
      List agent executions available to the current user within their organisation.
 
@@ -330,7 +330,7 @@ def sync(
     search: None | str | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ExecutionListResponseSchema | None:
-    """List Executions
+    """List executions
 
      List agent executions available to the current user within their organisation.
 
@@ -444,7 +444,7 @@ async def asyncio_detailed(
     search: None | str | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ExecutionListResponseSchema]:
-    """List Executions
+    """List executions
 
      List agent executions available to the current user within their organisation.
 
@@ -561,7 +561,7 @@ async def asyncio(
     search: None | str | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ExecutionListResponseSchema | None:
-    """List Executions
+    """List executions
 
      List agent executions available to the current user within their organisation.
 

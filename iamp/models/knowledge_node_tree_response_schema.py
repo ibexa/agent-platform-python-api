@@ -35,8 +35,8 @@ class KnowledgeNodeTreeResponseSchema:
             organisation_id (int):
             node_type (NodeType): The node-type discriminator — the single extension point for new types.
 
-                Only the local types exist today (`folder`, `document`); the CTI design
-                keeps adding types additive.
+                The CTI design keeps adding types additive: each type has its own detail
+                table next to `knowledge_node`.
             name (str):
             slug (None | str):
             parent_id (int | None):

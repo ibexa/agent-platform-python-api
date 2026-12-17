@@ -98,11 +98,13 @@ def sync_detailed(
     search: None | str | Unset = UNSET,
     is_bookmarked: bool | None | Unset = UNSET,
 ) -> Response[Any | ConversationListResponseSchema]:
-    """List Conversations
+    """List conversations
 
      List conversations for the current user.
 
     Returns conversations created by the current user within their organisation.
+    Conversations created by an agent execution are not listed; open them
+    through the execution instead.
     Results are paginated and ordered by most recent first.
     State/messages are not included in list response for performance.
 
@@ -146,11 +148,13 @@ def sync(
     search: None | str | Unset = UNSET,
     is_bookmarked: bool | None | Unset = UNSET,
 ) -> Any | ConversationListResponseSchema | None:
-    """List Conversations
+    """List conversations
 
      List conversations for the current user.
 
     Returns conversations created by the current user within their organisation.
+    Conversations created by an agent execution are not listed; open them
+    through the execution instead.
     Results are paginated and ordered by most recent first.
     State/messages are not included in list response for performance.
 
@@ -189,11 +193,13 @@ async def asyncio_detailed(
     search: None | str | Unset = UNSET,
     is_bookmarked: bool | None | Unset = UNSET,
 ) -> Response[Any | ConversationListResponseSchema]:
-    """List Conversations
+    """List conversations
 
      List conversations for the current user.
 
     Returns conversations created by the current user within their organisation.
+    Conversations created by an agent execution are not listed; open them
+    through the execution instead.
     Results are paginated and ordered by most recent first.
     State/messages are not included in list response for performance.
 
@@ -235,11 +241,13 @@ async def asyncio(
     search: None | str | Unset = UNSET,
     is_bookmarked: bool | None | Unset = UNSET,
 ) -> Any | ConversationListResponseSchema | None:
-    """List Conversations
+    """List conversations
 
      List conversations for the current user.
 
     Returns conversations created by the current user within their organisation.
+    Conversations created by an agent execution are not listed; open them
+    through the execution instead.
     Results are paginated and ordered by most recent first.
     State/messages are not included in list response for performance.
 

@@ -115,7 +115,7 @@ def sync_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationSummaryResponseSchema]:
-    """Get Agent Evaluation Summary
+    """Get agent evaluation summary
 
      Get evaluation pass/fail counts and average overall_score for an agent, grouped by time period.
 
@@ -170,7 +170,7 @@ def sync(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationSummaryResponseSchema | None:
-    """Get Agent Evaluation Summary
+    """Get agent evaluation summary
 
      Get evaluation pass/fail counts and average overall_score for an agent, grouped by time period.
 
@@ -220,7 +220,7 @@ async def asyncio_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationSummaryResponseSchema]:
-    """Get Agent Evaluation Summary
+    """Get agent evaluation summary
 
      Get evaluation pass/fail counts and average overall_score for an agent, grouped by time period.
 
@@ -273,7 +273,7 @@ async def asyncio(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationSummaryResponseSchema | None:
-    """Get Agent Evaluation Summary
+    """Get agent evaluation summary
 
      Get evaluation pass/fail counts and average overall_score for an agent, grouped by time period.
 

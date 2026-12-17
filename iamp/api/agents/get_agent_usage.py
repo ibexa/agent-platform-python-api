@@ -91,7 +91,7 @@ def sync_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentUsageAggregateResponseSchema | Any]:
-    """Get Agent Usage
+    """Get agent usage
 
      Get aggregated execution cost, token, and credit usage for an agent.
 
@@ -144,7 +144,7 @@ def sync(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> AgentUsageAggregateResponseSchema | Any | None:
-    """Get Agent Usage
+    """Get agent usage
 
      Get aggregated execution cost, token, and credit usage for an agent.
 
@@ -192,7 +192,7 @@ async def asyncio_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[AgentUsageAggregateResponseSchema | Any]:
-    """Get Agent Usage
+    """Get agent usage
 
      Get aggregated execution cost, token, and credit usage for an agent.
 
@@ -243,7 +243,7 @@ async def asyncio(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> AgentUsageAggregateResponseSchema | Any | None:
-    """Get Agent Usage
+    """Get agent usage
 
      Get aggregated execution cost, token, and credit usage for an agent.
 

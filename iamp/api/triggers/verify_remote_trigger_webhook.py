@@ -67,7 +67,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RemoteWebhookVerificationResponseSchema]:
-    """Verify Remote Trigger Webhook
+    """Verify remote trigger webhook
 
      Check the webhook a remote trigger registered in the 3rd-party system. Reports only; nothing is
     changed. Returns 404 for a trigger that is not a remote one.
@@ -99,7 +99,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | RemoteWebhookVerificationResponseSchema | None:
-    """Verify Remote Trigger Webhook
+    """Verify remote trigger webhook
 
      Check the webhook a remote trigger registered in the 3rd-party system. Reports only; nothing is
     changed. Returns 404 for a trigger that is not a remote one.
@@ -126,7 +126,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | RemoteWebhookVerificationResponseSchema]:
-    """Verify Remote Trigger Webhook
+    """Verify remote trigger webhook
 
      Check the webhook a remote trigger registered in the 3rd-party system. Reports only; nothing is
     changed. Returns 404 for a trigger that is not a remote one.
@@ -156,7 +156,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | RemoteWebhookVerificationResponseSchema | None:
-    """Verify Remote Trigger Webhook
+    """Verify remote trigger webhook
 
      Check the webhook a remote trigger registered in the 3rd-party system. Reports only; nothing is
     changed. Returns 404 for a trigger that is not a remote one.

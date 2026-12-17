@@ -68,7 +68,7 @@ def sync_detailed(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Send Message Stream
+    """Send message stream
 
      Send a message to a conversation and stream the agent's response as SSE.
 
@@ -78,8 +78,17 @@ def sync_detailed(
 
     Emits ``start``, then any of ``token`` / ``tool_call_start`` /
     ``tool_call_end`` / ``tool_call_error`` / ``mcp_auth_required`` /
+    ``skill_load_start`` / ``skill_load_end`` / ``skill_load_error`` /
     ``message`` events during the run, then ``done`` once the message has
-    been persisted. ``done`` carries ``message_id`` — the real, DB-assigned id
+    been persisted. A knowledge-base skill load is reported by the
+    ``skill_load_*`` frames instead of the ``tool_call_*`` ones; they share a
+    ``run_id`` and carry ``skill_name``, plus ``skill_node_id`` and
+    ``version_number`` for the published version served (null on a start
+    whose name matches no skill, which then ends with ``skill_load_error``).
+    ``tool_call_start`` carries ``mcp_server``: ``{id, name, icon_url}`` of the
+    MCP server the call goes to, the same shape as on a stored tool result, or
+    null for a tool no MCP server serves, such as a sub-agent. ``done`` carries
+    ``message_id`` — the real, DB-assigned id
     of the assistant's reply, for use with ``POST .../fork`` — unlike the
     ``message_id`` on each ``message`` frame, which is LangChain's own id,
     assigned before that row exists. ``mcp_auth_required`` always accompanies
@@ -149,7 +158,7 @@ async def asyncio_detailed(
     body: SendMessagePayloadSchema,
     x_tenant_key: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Send Message Stream
+    """Send message stream
 
      Send a message to a conversation and stream the agent's response as SSE.
 
@@ -159,8 +168,17 @@ async def asyncio_detailed(
 
     Emits ``start``, then any of ``token`` / ``tool_call_start`` /
     ``tool_call_end`` / ``tool_call_error`` / ``mcp_auth_required`` /
+    ``skill_load_start`` / ``skill_load_end`` / ``skill_load_error`` /
     ``message`` events during the run, then ``done`` once the message has
-    been persisted. ``done`` carries ``message_id`` — the real, DB-assigned id
+    been persisted. A knowledge-base skill load is reported by the
+    ``skill_load_*`` frames instead of the ``tool_call_*`` ones; they share a
+    ``run_id`` and carry ``skill_name``, plus ``skill_node_id`` and
+    ``version_number`` for the published version served (null on a start
+    whose name matches no skill, which then ends with ``skill_load_error``).
+    ``tool_call_start`` carries ``mcp_server``: ``{id, name, icon_url}`` of the
+    MCP server the call goes to, the same shape as on a stored tool result, or
+    null for a tool no MCP server serves, such as a sub-agent. ``done`` carries
+    ``message_id`` — the real, DB-assigned id
     of the assistant's reply, for use with ``POST .../fork`` — unlike the
     ``message_id`` on each ``message`` frame, which is LangChain's own id,
     assigned before that row exists. ``mcp_auth_required`` always accompanies

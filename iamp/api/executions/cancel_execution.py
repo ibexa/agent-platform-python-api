@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ExecutionResponseSchema]:
-    """Cancel Execution
+    """Cancel execution
 
      Cancel a running or queued agent execution.
 
@@ -114,7 +114,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ExecutionResponseSchema | None:
-    """Cancel Execution
+    """Cancel execution
 
      Cancel a running or queued agent execution.
 
@@ -153,7 +153,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ExecutionResponseSchema]:
-    """Cancel Execution
+    """Cancel execution
 
      Cancel a running or queued agent execution.
 
@@ -195,7 +195,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ExecutionResponseSchema | None:
-    """Cancel Execution
+    """Cancel execution
 
      Cancel a running or queued agent execution.
 

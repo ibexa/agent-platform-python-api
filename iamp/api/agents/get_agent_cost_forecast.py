@@ -83,7 +83,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     method: ForecastMethod | Unset = UNSET,
 ) -> Response[AgentCostForecastResponseSchema | Any]:
-    """Get Agent Cost Forecast
+    """Get agent cost forecast
 
      Get a cost and credits forecast for an agent through the end of the current month.
 
@@ -124,7 +124,7 @@ def sync(
     client: AuthenticatedClient,
     method: ForecastMethod | Unset = UNSET,
 ) -> AgentCostForecastResponseSchema | Any | None:
-    """Get Agent Cost Forecast
+    """Get agent cost forecast
 
      Get a cost and credits forecast for an agent through the end of the current month.
 
@@ -160,7 +160,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     method: ForecastMethod | Unset = UNSET,
 ) -> Response[AgentCostForecastResponseSchema | Any]:
-    """Get Agent Cost Forecast
+    """Get agent cost forecast
 
      Get a cost and credits forecast for an agent through the end of the current month.
 
@@ -199,7 +199,7 @@ async def asyncio(
     client: AuthenticatedClient,
     method: ForecastMethod | Unset = UNSET,
 ) -> AgentCostForecastResponseSchema | Any | None:
-    """Get Agent Cost Forecast
+    """Get agent cost forecast
 
      Get a cost and credits forecast for an agent through the end of the current month.
 

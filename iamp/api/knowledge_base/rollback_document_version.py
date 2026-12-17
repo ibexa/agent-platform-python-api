@@ -75,7 +75,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Rollback Document Version
+    """Rollback document version
 
      Roll a document back to a previously-archived version.
 
@@ -115,7 +115,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Rollback Document Version
+    """Rollback document version
 
      Roll a document back to a previously-archived version.
 
@@ -150,7 +150,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionResponseSchema]:
-    """Rollback Document Version
+    """Rollback document version
 
      Roll a document back to a previously-archived version.
 
@@ -188,7 +188,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionResponseSchema | None:
-    """Rollback Document Version
+    """Rollback document version
 
      Roll a document back to a previously-archived version.
 

@@ -116,7 +116,7 @@ def sync_detailed(
     root_id: int | None | Unset = UNSET,
     search: None | str | Unset = UNSET,
 ) -> Response[Any | list[KnowledgeNodeTreeResponseSchema]]:
-    """List Node Tree
+    """Get knowledge base node tree
 
      List the node hierarchy for the caller's organisation as a nested forest.
 
@@ -181,7 +181,7 @@ def sync(
     root_id: int | None | Unset = UNSET,
     search: None | str | Unset = UNSET,
 ) -> Any | list[KnowledgeNodeTreeResponseSchema] | None:
-    """List Node Tree
+    """Get knowledge base node tree
 
      List the node hierarchy for the caller's organisation as a nested forest.
 
@@ -241,7 +241,7 @@ async def asyncio_detailed(
     root_id: int | None | Unset = UNSET,
     search: None | str | Unset = UNSET,
 ) -> Response[Any | list[KnowledgeNodeTreeResponseSchema]]:
-    """List Node Tree
+    """Get knowledge base node tree
 
      List the node hierarchy for the caller's organisation as a nested forest.
 
@@ -304,7 +304,7 @@ async def asyncio(
     root_id: int | None | Unset = UNSET,
     search: None | str | Unset = UNSET,
 ) -> Any | list[KnowledgeNodeTreeResponseSchema] | None:
-    """List Node Tree
+    """Get knowledge base node tree
 
      List the node hierarchy for the caller's organisation as a nested forest.
 

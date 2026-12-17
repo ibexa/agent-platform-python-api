@@ -74,7 +74,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | CreateExecutionResponseSchema]:
-    """Retry Execution
+    """Retry execution
 
      Retry a failed or cancelled execution.
 
@@ -113,7 +113,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | CreateExecutionResponseSchema | None:
-    """Retry Execution
+    """Retry execution
 
      Retry a failed or cancelled execution.
 
@@ -147,7 +147,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | CreateExecutionResponseSchema]:
-    """Retry Execution
+    """Retry execution
 
      Retry a failed or cancelled execution.
 
@@ -184,7 +184,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | CreateExecutionResponseSchema | None:
-    """Retry Execution
+    """Retry execution
 
      Retry a failed or cancelled execution.
 

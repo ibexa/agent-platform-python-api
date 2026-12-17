@@ -104,7 +104,7 @@ def sync_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ProviderMetricCountListResponseSchema]:
-    """Get Agent Evaluation Metric Provider Counts
+    """Get agent evaluation metric provider counts
 
      Get total evaluation counts grouped by provider type (e.g. "G-Eval", "Rule based").
 
@@ -156,7 +156,7 @@ def sync(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ProviderMetricCountListResponseSchema | None:
-    """Get Agent Evaluation Metric Provider Counts
+    """Get agent evaluation metric provider counts
 
      Get total evaluation counts grouped by provider type (e.g. "G-Eval", "Rule based").
 
@@ -203,7 +203,7 @@ async def asyncio_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ProviderMetricCountListResponseSchema]:
-    """Get Agent Evaluation Metric Provider Counts
+    """Get agent evaluation metric provider counts
 
      Get total evaluation counts grouped by provider type (e.g. "G-Eval", "Rule based").
 
@@ -253,7 +253,7 @@ async def asyncio(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ProviderMetricCountListResponseSchema | None:
-    """Get Agent Evaluation Metric Provider Counts
+    """Get agent evaluation metric provider counts
 
      Get total evaluation counts grouped by provider type (e.g. "G-Eval", "Rule based").
 

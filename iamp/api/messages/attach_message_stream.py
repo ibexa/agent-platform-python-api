@@ -61,7 +61,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     last_event_id: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Attach Message Stream
+    """Attach message stream
 
      Read the conversation's in-flight agent response.
 
@@ -128,7 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     last_event_id: None | str | Unset = UNSET,
 ) -> Response[Any]:
-    """Attach Message Stream
+    """Attach message stream
 
      Read the conversation's in-flight agent response.
 

@@ -49,6 +49,10 @@ def _parse_response(
         response_403 = cast(Any, None)
         return response_403
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -71,11 +75,16 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateAgentPayloadSchema,
 ) -> Response[Any | CreateAgentResponseSchema]:
-    """Create Agent
+    """Create agent
 
      Create new agent.
 
-    Users can only create agents within their organisation.
+    Users can only create agents within their organisation. `skill_scope`
+    decides which knowledge-base skills the agent may load. For 'explicit',
+    `skill_node_ids` lists published skills: an unknown skill, or a node that
+    is not a skill, is a 404; a skill that has never been published is a 400.
+    For 'branch', `skill_branch_node_ids` lists folders: an unknown folder is a
+    404 and a node that is not a folder is a 400.
 
     Args:
         body (CreateAgentPayloadSchema): Pydantic schema for creating an agent.
@@ -104,11 +113,16 @@ def sync(
     client: AuthenticatedClient,
     body: CreateAgentPayloadSchema,
 ) -> Any | CreateAgentResponseSchema | None:
-    """Create Agent
+    """Create agent
 
      Create new agent.
 
-    Users can only create agents within their organisation.
+    Users can only create agents within their organisation. `skill_scope`
+    decides which knowledge-base skills the agent may load. For 'explicit',
+    `skill_node_ids` lists published skills: an unknown skill, or a node that
+    is not a skill, is a 404; a skill that has never been published is a 400.
+    For 'branch', `skill_branch_node_ids` lists folders: an unknown folder is a
+    404 and a node that is not a folder is a 400.
 
     Args:
         body (CreateAgentPayloadSchema): Pydantic schema for creating an agent.
@@ -132,11 +146,16 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateAgentPayloadSchema,
 ) -> Response[Any | CreateAgentResponseSchema]:
-    """Create Agent
+    """Create agent
 
      Create new agent.
 
-    Users can only create agents within their organisation.
+    Users can only create agents within their organisation. `skill_scope`
+    decides which knowledge-base skills the agent may load. For 'explicit',
+    `skill_node_ids` lists published skills: an unknown skill, or a node that
+    is not a skill, is a 404; a skill that has never been published is a 400.
+    For 'branch', `skill_branch_node_ids` lists folders: an unknown folder is a
+    404 and a node that is not a folder is a 400.
 
     Args:
         body (CreateAgentPayloadSchema): Pydantic schema for creating an agent.
@@ -163,11 +182,16 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateAgentPayloadSchema,
 ) -> Any | CreateAgentResponseSchema | None:
-    """Create Agent
+    """Create agent
 
      Create new agent.
 
-    Users can only create agents within their organisation.
+    Users can only create agents within their organisation. `skill_scope`
+    decides which knowledge-base skills the agent may load. For 'explicit',
+    `skill_node_ids` lists published skills: an unknown skill, or a node that
+    is not a skill, is a 404; a skill that has never been published is a 400.
+    For 'branch', `skill_branch_node_ids` lists folders: an unknown folder is a
+    404 and a node that is not a folder is a 400.
 
     Args:
         body (CreateAgentPayloadSchema): Pydantic schema for creating an agent.

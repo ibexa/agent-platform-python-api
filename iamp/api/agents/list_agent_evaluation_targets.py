@@ -124,7 +124,7 @@ def sync_detailed(
     limit: int | Unset = 25,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationTargetListResponseSchema]:
-    """List Agent Evaluation Targets
+    """List agent evaluation targets
 
      List individual evaluation targets for an agent, newest first — the
     drill-down behind a summary count like "302 awaiting evaluation" or a
@@ -191,7 +191,7 @@ def sync(
     limit: int | Unset = 25,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationTargetListResponseSchema | None:
-    """List Agent Evaluation Targets
+    """List agent evaluation targets
 
      List individual evaluation targets for an agent, newest first — the
     drill-down behind a summary count like "302 awaiting evaluation" or a
@@ -253,7 +253,7 @@ async def asyncio_detailed(
     limit: int | Unset = 25,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationTargetListResponseSchema]:
-    """List Agent Evaluation Targets
+    """List agent evaluation targets
 
      List individual evaluation targets for an agent, newest first — the
     drill-down behind a summary count like "302 awaiting evaluation" or a
@@ -318,7 +318,7 @@ async def asyncio(
     limit: int | Unset = 25,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationTargetListResponseSchema | None:
-    """List Agent Evaluation Targets
+    """List agent evaluation targets
 
      List individual evaluation targets for an agent, newest first — the
     drill-down behind a summary count like "302 awaiting evaluation" or a

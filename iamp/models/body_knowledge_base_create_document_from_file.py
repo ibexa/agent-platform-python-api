@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from io import BytesIO
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..types import UNSET, Unset
+from ..types import UNSET, File, Unset
 
 T = TypeVar("T", bound="BodyKnowledgeBaseCreateDocumentFromFile")
 
@@ -16,20 +17,20 @@ T = TypeVar("T", bound="BodyKnowledgeBaseCreateDocumentFromFile")
 class BodyKnowledgeBaseCreateDocumentFromFile:
     """
     Attributes:
-        file (str):
+        file (File):
         parent_id (int | None | Unset):
         name (None | str | Unset):
         summary (None | str | Unset):
     """
 
-    file: str
+    file: File
     parent_id: int | None | Unset = UNSET
     name: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        file = self.file
+        file = self.file.to_tuple()
 
         parent_id: int | None | Unset
         if isinstance(self.parent_id, Unset):
@@ -68,7 +69,7 @@ class BodyKnowledgeBaseCreateDocumentFromFile:
     def to_multipart(self) -> types.RequestFiles:
         files: types.RequestFiles = []
 
-        files.append(("file", (None, str(self.file).encode(), "text/plain")))
+        files.append(("file", self.file.to_tuple()))
 
         if not isinstance(self.parent_id, Unset):
             if isinstance(self.parent_id, int):
@@ -104,7 +105,7 @@ class BodyKnowledgeBaseCreateDocumentFromFile:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        file = d.pop("file")
+        file = File(payload=BytesIO(d.pop("file")))
 
         def _parse_parent_id(data: object) -> int | None | Unset:
             if data is None:

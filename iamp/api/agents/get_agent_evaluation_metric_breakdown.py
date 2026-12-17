@@ -124,7 +124,7 @@ def sync_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationMetricBreakdownResponseSchema]:
-    """Get Agent Evaluation Metric Breakdown
+    """Get agent evaluation metric breakdown
 
      Get per-metric average values for an agent, grouped by time period.
 
@@ -178,7 +178,7 @@ def sync(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationMetricBreakdownResponseSchema | None:
-    """Get Agent Evaluation Metric Breakdown
+    """Get agent evaluation metric breakdown
 
      Get per-metric average values for an agent, grouped by time period.
 
@@ -227,7 +227,7 @@ async def asyncio_detailed(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationMetricBreakdownResponseSchema]:
-    """Get Agent Evaluation Metric Breakdown
+    """Get agent evaluation metric breakdown
 
      Get per-metric average values for an agent, grouped by time period.
 
@@ -279,7 +279,7 @@ async def asyncio(
     target_type: EvaluationTargetType | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationMetricBreakdownResponseSchema | None:
-    """Get Agent Evaluation Metric Breakdown
+    """Get agent evaluation metric breakdown
 
      Get per-metric average values for an agent, grouped by time period.
 

@@ -101,7 +101,7 @@ def sync_detailed(
     agent_id: int | None | Unset = UNSET,
     is_active: bool | None | Unset = UNSET,
 ) -> Response[Any | TriggerListResponseSchema]:
-    """List Triggers
+    """List triggers
 
      List triggers in the caller's organisation, optionally filtered.
 
@@ -148,7 +148,7 @@ def sync(
     agent_id: int | None | Unset = UNSET,
     is_active: bool | None | Unset = UNSET,
 ) -> Any | TriggerListResponseSchema | None:
-    """List Triggers
+    """List triggers
 
      List triggers in the caller's organisation, optionally filtered.
 
@@ -190,7 +190,7 @@ async def asyncio_detailed(
     agent_id: int | None | Unset = UNSET,
     is_active: bool | None | Unset = UNSET,
 ) -> Response[Any | TriggerListResponseSchema]:
-    """List Triggers
+    """List triggers
 
      List triggers in the caller's organisation, optionally filtered.
 
@@ -235,7 +235,7 @@ async def asyncio(
     agent_id: int | None | Unset = UNSET,
     is_active: bool | None | Unset = UNSET,
 ) -> Any | TriggerListResponseSchema | None:
-    """List Triggers
+    """List triggers
 
      List triggers in the caller's organisation, optionally filtered.
 

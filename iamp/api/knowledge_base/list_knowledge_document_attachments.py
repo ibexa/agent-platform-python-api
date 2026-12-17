@@ -70,12 +70,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentAttachmentListResponseSchema]:
-    """List Knowledge Document Attachments
+    """List knowledge node attachments
 
-     List a document's attachments, oldest first, with signed URLs.
+     List a document's or skill's attachments, oldest first, with signed URLs.
 
-    400 if the node is a folder; 404 if the document does not exist in the
-    caller's organisation.
+    400 if the node is a folder; 404 if the document or skill does not exist in
+    the caller's organisation.
 
     Args:
         node_id (int):
@@ -104,12 +104,12 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentAttachmentListResponseSchema | None:
-    """List Knowledge Document Attachments
+    """List knowledge node attachments
 
-     List a document's attachments, oldest first, with signed URLs.
+     List a document's or skill's attachments, oldest first, with signed URLs.
 
-    400 if the node is a folder; 404 if the document does not exist in the
-    caller's organisation.
+    400 if the node is a folder; 404 if the document or skill does not exist in
+    the caller's organisation.
 
     Args:
         node_id (int):
@@ -133,12 +133,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentAttachmentListResponseSchema]:
-    """List Knowledge Document Attachments
+    """List knowledge node attachments
 
-     List a document's attachments, oldest first, with signed URLs.
+     List a document's or skill's attachments, oldest first, with signed URLs.
 
-    400 if the node is a folder; 404 if the document does not exist in the
-    caller's organisation.
+    400 if the node is a folder; 404 if the document or skill does not exist in
+    the caller's organisation.
 
     Args:
         node_id (int):
@@ -165,12 +165,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentAttachmentListResponseSchema | None:
-    """List Knowledge Document Attachments
+    """List knowledge node attachments
 
-     List a document's attachments, oldest first, with signed URLs.
+     List a document's or skill's attachments, oldest first, with signed URLs.
 
-    400 if the node is a folder; 404 if the document does not exist in the
-    caller's organisation.
+    400 if the node is a folder; 404 if the document or skill does not exist in
+    the caller's organisation.
 
     Args:
         node_id (int):

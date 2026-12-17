@@ -88,12 +88,15 @@ def sync_detailed(
     skip: int | Unset = 0,
     limit: int | Unset = 100,
 ) -> Response[AgentsUsingKnowledgeNodeListResponseSchema | Any]:
-    """List Agents Using Knowledge Node
+    """List agents using knowledge node
 
-     List agents that use the given knowledge-base node as a branch scope.
+     List agents that use the given knowledge-base node.
 
-    Returns a paginated list of agents sorted alphabetically (A-Z). Each item
-    includes the agent's id, identifier, name, description and enabled status.
+    An agent uses a node when its knowledge-base branch covers it (the node or
+    one of its ancestor folders), or, for a skill, when the skill is attached to
+    it. Returns a paginated list of agents sorted alphabetically (A-Z). Each item
+    includes the agent's id, identifier, name, description, enabled status and
+    whether the node is attached to it as a skill.
 
     404 if the node does not exist in the caller's organisation.
 
@@ -130,12 +133,15 @@ def sync(
     skip: int | Unset = 0,
     limit: int | Unset = 100,
 ) -> AgentsUsingKnowledgeNodeListResponseSchema | Any | None:
-    """List Agents Using Knowledge Node
+    """List agents using knowledge node
 
-     List agents that use the given knowledge-base node as a branch scope.
+     List agents that use the given knowledge-base node.
 
-    Returns a paginated list of agents sorted alphabetically (A-Z). Each item
-    includes the agent's id, identifier, name, description and enabled status.
+    An agent uses a node when its knowledge-base branch covers it (the node or
+    one of its ancestor folders), or, for a skill, when the skill is attached to
+    it. Returns a paginated list of agents sorted alphabetically (A-Z). Each item
+    includes the agent's id, identifier, name, description, enabled status and
+    whether the node is attached to it as a skill.
 
     404 if the node does not exist in the caller's organisation.
 
@@ -167,12 +173,15 @@ async def asyncio_detailed(
     skip: int | Unset = 0,
     limit: int | Unset = 100,
 ) -> Response[AgentsUsingKnowledgeNodeListResponseSchema | Any]:
-    """List Agents Using Knowledge Node
+    """List agents using knowledge node
 
-     List agents that use the given knowledge-base node as a branch scope.
+     List agents that use the given knowledge-base node.
 
-    Returns a paginated list of agents sorted alphabetically (A-Z). Each item
-    includes the agent's id, identifier, name, description and enabled status.
+    An agent uses a node when its knowledge-base branch covers it (the node or
+    one of its ancestor folders), or, for a skill, when the skill is attached to
+    it. Returns a paginated list of agents sorted alphabetically (A-Z). Each item
+    includes the agent's id, identifier, name, description, enabled status and
+    whether the node is attached to it as a skill.
 
     404 if the node does not exist in the caller's organisation.
 
@@ -207,12 +216,15 @@ async def asyncio(
     skip: int | Unset = 0,
     limit: int | Unset = 100,
 ) -> AgentsUsingKnowledgeNodeListResponseSchema | Any | None:
-    """List Agents Using Knowledge Node
+    """List agents using knowledge node
 
-     List agents that use the given knowledge-base node as a branch scope.
+     List agents that use the given knowledge-base node.
 
-    Returns a paginated list of agents sorted alphabetically (A-Z). Each item
-    includes the agent's id, identifier, name, description and enabled status.
+    An agent uses a node when its knowledge-base branch covers it (the node or
+    one of its ancestor folders), or, for a skill, when the skill is attached to
+    it. Returns a paginated list of agents sorted alphabetically (A-Z). Each item
+    includes the agent's id, identifier, name, description, enabled status and
+    whether the node is attached to it as a skill.
 
     404 if the node does not exist in the caller's organisation.
 

@@ -7,6 +7,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.identity_source import IdentitySource
 from ..models.preferred_locale import PreferredLocale
 from ..models.user_status import UserStatus
 from ..types import UNSET, Unset
@@ -29,6 +30,7 @@ class UserMeResponseSchema:
             - ACTIVE → BLOCKED (block)
             - BLOCKED → ACTIVE (unblock)
         is_superuser (bool): Whether the user is a superuser
+        identity_source (IdentitySource): Where a user's identity is managed.
         full_name (None | str | Unset): User's full name
         organisation_id (int | None | Unset): Organisation ID
         job_position (None | str | Unset): User's job position
@@ -43,6 +45,7 @@ class UserMeResponseSchema:
     email: str
     status: UserStatus
     is_superuser: bool
+    identity_source: IdentitySource
     full_name: None | str | Unset = UNSET
     organisation_id: int | None | Unset = UNSET
     job_position: None | str | Unset = UNSET
@@ -61,6 +64,8 @@ class UserMeResponseSchema:
         status = self.status.value
 
         is_superuser = self.is_superuser
+
+        identity_source = self.identity_source.value
 
         full_name: None | str | Unset
         if isinstance(self.full_name, Unset):
@@ -110,6 +115,7 @@ class UserMeResponseSchema:
                 "email": email,
                 "status": status,
                 "is_superuser": is_superuser,
+                "identity_source": identity_source,
             }
         )
         if full_name is not UNSET:
@@ -141,6 +147,8 @@ class UserMeResponseSchema:
         status = UserStatus(d.pop("status"))
 
         is_superuser = d.pop("is_superuser")
+
+        identity_source = IdentitySource(d.pop("identity_source"))
 
         def _parse_full_name(data: object) -> None | str | Unset:
             if data is None:
@@ -206,6 +214,7 @@ class UserMeResponseSchema:
             email=email,
             status=status,
             is_superuser=is_superuser,
+            identity_source=identity_source,
             full_name=full_name,
             organisation_id=organisation_id,
             job_position=job_position,

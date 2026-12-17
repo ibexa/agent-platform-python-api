@@ -7,30 +7,32 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.trigger_category_response_schema import TriggerCategoryResponseSchema
+    from ..models.knowledge_skill_list_item_response_schema import (
+        KnowledgeSkillListItemResponseSchema,
+    )
 
 
-T = TypeVar("T", bound="TriggerCategoryListResponseSchema")
+T = TypeVar("T", bound="KnowledgeSkillListResponseSchema")
 
 
 @_attrs_define
-class TriggerCategoryListResponseSchema:
-    """Pydantic schema for the trigger category list response.
+class KnowledgeSkillListResponseSchema:
+    """A page of the organisation's skills.
 
     Attributes:
-        categories (list[TriggerCategoryResponseSchema]):
+        data (list[KnowledgeSkillListItemResponseSchema]):
         total_count (int):
     """
 
-    categories: list[TriggerCategoryResponseSchema]
+    data: list[KnowledgeSkillListItemResponseSchema]
     total_count: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        categories = []
-        for categories_item_data in self.categories:
-            categories_item = categories_item_data.to_dict()
-            categories.append(categories_item)
+        data = []
+        for data_item_data in self.data:
+            data_item = data_item_data.to_dict()
+            data.append(data_item)
 
         total_count = self.total_count
 
@@ -38,7 +40,7 @@ class TriggerCategoryListResponseSchema:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "categories": categories,
+                "data": data,
                 "total_count": total_count,
             }
         )
@@ -47,29 +49,27 @@ class TriggerCategoryListResponseSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.trigger_category_response_schema import (
-            TriggerCategoryResponseSchema,  # noqa: PLC0415
+        from ..models.knowledge_skill_list_item_response_schema import (
+            KnowledgeSkillListItemResponseSchema,  # noqa: PLC0415
         )
 
         d = dict(src_dict)
-        categories = []
-        _categories = d.pop("categories")
-        for categories_item_data in _categories:
-            categories_item = TriggerCategoryResponseSchema.from_dict(
-                categories_item_data
-            )
+        data = []
+        _data = d.pop("data")
+        for data_item_data in _data:
+            data_item = KnowledgeSkillListItemResponseSchema.from_dict(data_item_data)
 
-            categories.append(categories_item)
+            data.append(data_item)
 
         total_count = d.pop("total_count")
 
-        trigger_category_list_response_schema = cls(
-            categories=categories,
+        knowledge_skill_list_response_schema = cls(
+            data=data,
             total_count=total_count,
         )
 
-        trigger_category_list_response_schema.additional_properties = d
-        return trigger_category_list_response_schema
+        knowledge_skill_list_response_schema.additional_properties = d
+        return knowledge_skill_list_response_schema
 
     @property
     def additional_keys(self) -> list[str]:

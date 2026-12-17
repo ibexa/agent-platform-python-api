@@ -10,6 +10,7 @@ from ..models.agent_memory_access import AgentMemoryAccess
 from ..models.agent_memory_scope import AgentMemoryScope
 from ..models.context_window_strategy import ContextWindowStrategy
 from ..models.knowledge_base_scope import KnowledgeBaseScope
+from ..models.skill_scope import SkillScope
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -68,6 +69,20 @@ class CreateAgentPayloadSchema:
             set.
         knowledge_base_node_ids (list[int] | Unset): Folder node ids to confine the agent to. Required (one or more)
             when scope is 'branch'; must be omitted for 'none' or 'all'.
+        skill_scope (SkillScope | Unset): Which knowledge-base skills an agent may load at run time.
+
+            The default is `NONE` (no skills): skills are a deliberate opt-in. `ALL`
+            and `BRANCH` discover the organisation's published skills (all of them, or
+            those under the chosen folders), so a skill published there later becomes
+            available without editing the agent. `EXPLICIT` uses exactly the chosen
+            skills. Independent of `KnowledgeBaseScope`: reading documents and following
+            skills are separate grants. Enforcement branches on the named value, never
+            on whether some ids happen to be set.
+        skill_node_ids (list[int] | Unset): Knowledge-base skills the agent may use, by node id, when `skill_scope` is
+            'explicit'. Each must be a published skill of the organisation; at most 20. When `skill_scope` is omitted, a
+            non-empty list means 'explicit' and an empty one 'none'.
+        skill_branch_node_ids (list[int] | Unset): Folder node ids whose published skills, at any depth, the agent may
+            use. Required (one or more) when `skill_scope` is 'branch'; must be omitted otherwise.
         eval_config (EvalConfigSchema | None | Unset): Metrics this agent is evaluated against, with per-metric
             thresholds and weights.
         graph_recursion_limit (int | None | Unset): Per-agent override for the LangGraph recursion limit (max steps in
@@ -110,6 +125,9 @@ class CreateAgentPayloadSchema:
     output_schema: CreateAgentPayloadSchemaOutputSchemaType0 | None | Unset = UNSET
     knowledge_base_scope: KnowledgeBaseScope | Unset = UNSET
     knowledge_base_node_ids: list[int] | Unset = UNSET
+    skill_scope: SkillScope | Unset = UNSET
+    skill_node_ids: list[int] | Unset = UNSET
+    skill_branch_node_ids: list[int] | Unset = UNSET
     eval_config: EvalConfigSchema | None | Unset = UNSET
     graph_recursion_limit: int | None | Unset = UNSET
     context_window_strategy: ContextWindowStrategy | Unset = UNSET
@@ -189,6 +207,18 @@ class CreateAgentPayloadSchema:
         if not isinstance(self.knowledge_base_node_ids, Unset):
             knowledge_base_node_ids = self.knowledge_base_node_ids
 
+        skill_scope: str | Unset = UNSET
+        if not isinstance(self.skill_scope, Unset):
+            skill_scope = self.skill_scope.value
+
+        skill_node_ids: list[int] | Unset = UNSET
+        if not isinstance(self.skill_node_ids, Unset):
+            skill_node_ids = self.skill_node_ids
+
+        skill_branch_node_ids: list[int] | Unset = UNSET
+        if not isinstance(self.skill_branch_node_ids, Unset):
+            skill_branch_node_ids = self.skill_branch_node_ids
+
         eval_config: dict[str, Any] | None | Unset
         if isinstance(self.eval_config, Unset):
             eval_config = UNSET
@@ -260,6 +290,12 @@ class CreateAgentPayloadSchema:
             field_dict["knowledge_base_scope"] = knowledge_base_scope
         if knowledge_base_node_ids is not UNSET:
             field_dict["knowledge_base_node_ids"] = knowledge_base_node_ids
+        if skill_scope is not UNSET:
+            field_dict["skill_scope"] = skill_scope
+        if skill_node_ids is not UNSET:
+            field_dict["skill_node_ids"] = skill_node_ids
+        if skill_branch_node_ids is not UNSET:
+            field_dict["skill_branch_node_ids"] = skill_branch_node_ids
         if eval_config is not UNSET:
             field_dict["eval_config"] = eval_config
         if graph_recursion_limit is not UNSET:
@@ -397,6 +433,17 @@ class CreateAgentPayloadSchema:
             list[int], d.pop("knowledge_base_node_ids", UNSET)
         )
 
+        _skill_scope = d.pop("skill_scope", UNSET)
+        skill_scope: SkillScope | Unset
+        if isinstance(_skill_scope, Unset):
+            skill_scope = UNSET
+        else:
+            skill_scope = SkillScope(_skill_scope)
+
+        skill_node_ids = cast(list[int], d.pop("skill_node_ids", UNSET))
+
+        skill_branch_node_ids = cast(list[int], d.pop("skill_branch_node_ids", UNSET))
+
         def _parse_eval_config(data: object) -> EvalConfigSchema | None | Unset:
             if data is None:
                 return data
@@ -489,6 +536,9 @@ class CreateAgentPayloadSchema:
             output_schema=output_schema,
             knowledge_base_scope=knowledge_base_scope,
             knowledge_base_node_ids=knowledge_base_node_ids,
+            skill_scope=skill_scope,
+            skill_node_ids=skill_node_ids,
+            skill_branch_node_ids=skill_branch_node_ids,
             eval_config=eval_config,
             graph_recursion_limit=graph_recursion_limit,
             context_window_strategy=context_window_strategy,

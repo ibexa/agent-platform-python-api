@@ -74,7 +74,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionListResponseSchema]:
-    """List Document Versions
+    """List document versions
 
      List a document's version history and which version is currently live.
 
@@ -110,7 +110,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionListResponseSchema | None:
-    """List Document Versions
+    """List document versions
 
      List a document's version history and which version is currently live.
 
@@ -141,7 +141,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | KnowledgeDocumentVersionListResponseSchema]:
-    """List Document Versions
+    """List document versions
 
      List a document's version history and which version is currently live.
 
@@ -175,7 +175,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | KnowledgeDocumentVersionListResponseSchema | None:
-    """List Document Versions
+    """List document versions
 
      List a document's version history and which version is currently live.
 

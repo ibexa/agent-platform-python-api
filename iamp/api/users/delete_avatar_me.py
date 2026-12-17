@@ -48,7 +48,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Avatar Me
+    """Delete current user's avatar
 
      Remove the current user's avatar (idempotent).
 
@@ -73,7 +73,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Avatar Me
+    """Delete current user's avatar
 
      Remove the current user's avatar (idempotent).
 

@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Return Report To Draft
+    """Return report to draft
 
      Return a report to draft (IN_REVIEW -> DRAFT, or PUBLISHED -> DRAFT).
 
@@ -103,7 +103,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Return Report To Draft
+    """Return report to draft
 
      Return a report to draft (IN_REVIEW -> DRAFT, or PUBLISHED -> DRAFT).
 
@@ -131,7 +131,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Return Report To Draft
+    """Return report to draft
 
      Return a report to draft (IN_REVIEW -> DRAFT, or PUBLISHED -> DRAFT).
 
@@ -162,7 +162,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Return Report To Draft
+    """Return report to draft
 
      Return a report to draft (IN_REVIEW -> DRAFT, or PUBLISHED -> DRAFT).
 

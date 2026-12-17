@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Get Trigger
+    """Get trigger
 
      Retrieve a trigger by ID within the caller's organisation.
 
@@ -102,7 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | TriggerResponseSchema | None:
-    """Get Trigger
+    """Get trigger
 
      Retrieve a trigger by ID within the caller's organisation.
 
@@ -128,7 +128,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | TriggerResponseSchema]:
-    """Get Trigger
+    """Get trigger
 
      Retrieve a trigger by ID within the caller's organisation.
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | TriggerResponseSchema | None:
-    """Get Trigger
+    """Get trigger
 
      Retrieve a trigger by ID within the caller's organisation.
 

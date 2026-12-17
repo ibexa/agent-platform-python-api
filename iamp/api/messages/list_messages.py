@@ -85,7 +85,7 @@ def sync_detailed(
     cursor: None | str | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Response[Any | MessageListResponseSchema]:
-    """List Messages
+    """List messages
 
      List messages for a conversation with cursor-based pagination.
 
@@ -128,7 +128,7 @@ def sync(
     cursor: None | str | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Any | MessageListResponseSchema | None:
-    """List Messages
+    """List messages
 
      List messages for a conversation with cursor-based pagination.
 
@@ -166,7 +166,7 @@ async def asyncio_detailed(
     cursor: None | str | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Response[Any | MessageListResponseSchema]:
-    """List Messages
+    """List messages
 
      List messages for a conversation with cursor-based pagination.
 
@@ -207,7 +207,7 @@ async def asyncio(
     cursor: None | str | Unset = UNSET,
     limit: int | Unset = 25,
 ) -> Any | MessageListResponseSchema | None:
-    """List Messages
+    """List messages
 
      List messages for a conversation with cursor-based pagination.
 

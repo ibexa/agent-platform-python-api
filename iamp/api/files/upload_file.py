@@ -78,7 +78,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: BodyFilesUploadFile,
 ) -> Response[Any | FileResponseSchema]:
-    """Upload File
+    """Upload file
 
      Upload a file and attach it to a conversation.
 
@@ -112,7 +112,7 @@ def sync(
     client: AuthenticatedClient,
     body: BodyFilesUploadFile,
 ) -> Any | FileResponseSchema | None:
-    """Upload File
+    """Upload file
 
      Upload a file and attach it to a conversation.
 
@@ -141,7 +141,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: BodyFilesUploadFile,
 ) -> Response[Any | FileResponseSchema]:
-    """Upload File
+    """Upload file
 
      Upload a file and attach it to a conversation.
 
@@ -173,7 +173,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: BodyFilesUploadFile,
 ) -> Any | FileResponseSchema | None:
-    """Upload File
+    """Upload file
 
      Upload a file and attach it to a conversation.
 

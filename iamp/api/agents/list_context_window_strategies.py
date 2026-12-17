@@ -56,7 +56,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ContextWindowStrategyListResponseSchema]:
-    """List Context Window Strategies
+    """List context window strategies
 
      List the available context-window-limit handling strategies.
 
@@ -84,7 +84,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ContextWindowStrategyListResponseSchema | None:
-    """List Context Window Strategies
+    """List context window strategies
 
      List the available context-window-limit handling strategies.
 
@@ -108,7 +108,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ContextWindowStrategyListResponseSchema]:
-    """List Context Window Strategies
+    """List context window strategies
 
      List the available context-window-limit handling strategies.
 
@@ -134,7 +134,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ContextWindowStrategyListResponseSchema | None:
-    """List Context Window Strategies
+    """List context window strategies
 
      List the available context-window-limit handling strategies.
 

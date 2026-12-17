@@ -80,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: ForkConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Fork Conversation
+    """Fork conversation
 
      Fork a conversation into a new one, ending at the given message.
 
@@ -129,7 +129,7 @@ def sync(
     client: AuthenticatedClient,
     body: ForkConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Fork Conversation
+    """Fork conversation
 
      Fork a conversation into a new one, ending at the given message.
 
@@ -173,7 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: ForkConversationPayloadSchema,
 ) -> Response[Any | ConversationResponseSchema]:
-    """Fork Conversation
+    """Fork conversation
 
      Fork a conversation into a new one, ending at the given message.
 
@@ -220,7 +220,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: ForkConversationPayloadSchema,
 ) -> Any | ConversationResponseSchema | None:
-    """Fork Conversation
+    """Fork conversation
 
      Fork a conversation into a new one, ending at the given message.
 

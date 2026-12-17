@@ -106,7 +106,7 @@ def sync_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ExecutionStatusDistributionResponseSchema]:
-    """Get Agent Status Distribution
+    """Get agent status distribution
 
      Get execution status distribution for an agent grouped by time period.
 
@@ -158,7 +158,7 @@ def sync(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ExecutionStatusDistributionResponseSchema | None:
-    """Get Agent Status Distribution
+    """Get agent status distribution
 
      Get execution status distribution for an agent grouped by time period.
 
@@ -205,7 +205,7 @@ async def asyncio_detailed(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | ExecutionStatusDistributionResponseSchema]:
-    """Get Agent Status Distribution
+    """Get agent status distribution
 
      Get execution status distribution for an agent grouped by time period.
 
@@ -255,7 +255,7 @@ async def asyncio(
     group: None | Unset | UsageGrouping = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | ExecutionStatusDistributionResponseSchema | None:
-    """Get Agent Status Distribution
+    """Get agent status distribution
 
      Get execution status distribution for an agent grouped by time period.
 

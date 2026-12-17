@@ -75,7 +75,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateExecutionPayloadSchema,
 ) -> Response[Any | CreateExecutionResponseSchema]:
-    """Create Execution
+    """Create execution
 
      Run agent.
 
@@ -117,7 +117,7 @@ def sync(
     client: AuthenticatedClient,
     body: CreateExecutionPayloadSchema,
 ) -> Any | CreateExecutionResponseSchema | None:
-    """Create Execution
+    """Create execution
 
      Run agent.
 
@@ -154,7 +154,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateExecutionPayloadSchema,
 ) -> Response[Any | CreateExecutionResponseSchema]:
-    """Create Execution
+    """Create execution
 
      Run agent.
 
@@ -194,7 +194,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateExecutionPayloadSchema,
 ) -> Any | CreateExecutionResponseSchema | None:
-    """Create Execution
+    """Create execution
 
      Run agent.
 

@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.tool_call_status import ToolCallStatus
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.message_mcp_server_schema import MessageMCPServerSchema
+
 
 T = TypeVar("T", bound="AppApiRoutesMessageMessageMessageResponseSchema")
 
@@ -24,6 +28,8 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
         content (str):
         action (None | str):
         tool_name (None | str):
+        mcp_server (MessageMCPServerSchema | None): The MCP server that answered, on a tool result. Null on every other
+            message, for a tool no MCP server serves, such as a sub-agent, and for calls recorded before the server was
         created_at (datetime.datetime):
         tool_status (None | ToolCallStatus | Unset): How a tool call ended. Null on every message that is not a tool
             result, and on tool results from runs that predate the outcome being recorded — null never means the call
@@ -36,11 +42,14 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
     content: str
     action: None | str
     tool_name: None | str
+    mcp_server: MessageMCPServerSchema | None
     created_at: datetime.datetime
     tool_status: None | ToolCallStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.message_mcp_server_schema import MessageMCPServerSchema  # noqa: PLC0415
+
         id = self.id
 
         conversation_id = self.conversation_id
@@ -54,6 +63,12 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
 
         tool_name: None | str
         tool_name = self.tool_name
+
+        mcp_server: dict[str, Any] | None
+        if isinstance(self.mcp_server, MessageMCPServerSchema):
+            mcp_server = self.mcp_server.to_dict()
+        else:
+            mcp_server = self.mcp_server
 
         created_at = self.created_at.isoformat()
 
@@ -75,6 +90,7 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
                 "content": content,
                 "action": action,
                 "tool_name": tool_name,
+                "mcp_server": mcp_server,
                 "created_at": created_at,
             }
         )
@@ -85,6 +101,8 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.message_mcp_server_schema import MessageMCPServerSchema  # noqa: PLC0415
+
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -107,6 +125,21 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
             return cast(None | str, data)
 
         tool_name = _parse_tool_name(d.pop("tool_name"))
+
+        def _parse_mcp_server(data: object) -> MessageMCPServerSchema | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                mcp_server_type_0 = MessageMCPServerSchema.from_dict(data)
+
+                return mcp_server_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MessageMCPServerSchema | None, data)
+
+        mcp_server = _parse_mcp_server(d.pop("mcp_server"))
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
@@ -134,6 +167,7 @@ class AppApiRoutesMessageMessageMessageResponseSchema:
             content=content,
             action=action,
             tool_name=tool_name,
+            mcp_server=mcp_server,
             created_at=created_at,
             tool_status=tool_status,
         )

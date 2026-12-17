@@ -92,7 +92,7 @@ def sync_detailed(
     organisation_id: int | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationSamplingRateResponseSchema]:
-    """Get Agent Evaluation Sampling Rate
+    """Get agent evaluation sampling rate
 
      Compare the agent's configured evaluation sample_size against the
     actually observed sampling rate for the period.
@@ -141,7 +141,7 @@ def sync(
     organisation_id: int | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationSamplingRateResponseSchema | None:
-    """Get Agent Evaluation Sampling Rate
+    """Get agent evaluation sampling rate
 
      Compare the agent's configured evaluation sample_size against the
     actually observed sampling rate for the period.
@@ -185,7 +185,7 @@ async def asyncio_detailed(
     organisation_id: int | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Response[Any | EvaluationSamplingRateResponseSchema]:
-    """Get Agent Evaluation Sampling Rate
+    """Get agent evaluation sampling rate
 
      Compare the agent's configured evaluation sample_size against the
     actually observed sampling rate for the period.
@@ -232,7 +232,7 @@ async def asyncio(
     organisation_id: int | None | Unset = UNSET,
     daterange: None | str | Unset = UNSET,
 ) -> Any | EvaluationSamplingRateResponseSchema | None:
-    """Get Agent Evaluation Sampling Rate
+    """Get agent evaluation sampling rate
 
      Compare the agent's configured evaluation sample_size against the
     actually observed sampling rate for the period.

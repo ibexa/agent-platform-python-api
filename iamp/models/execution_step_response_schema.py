@@ -43,6 +43,8 @@ class ExecutionStepResponseSchema:
             and treat a lookup failure as expected
         mcp_server_name (None | str): Name of the MCP server as it was at the time of the call, stored alongside the id
             so the record survives that server being renamed or deleted
+        mcp_server_icon_url (None | str): Icon URL of the MCP server as it was at the time of the call, kept alongside
+            its name. Null when the server had no icon, and for calls recorded before icons were kept
         created_at (datetime.datetime): When the step was recorded
     """
 
@@ -56,6 +58,7 @@ class ExecutionStepResponseSchema:
     tool_result: None | str
     mcp_server_id: int | None
     mcp_server_name: None | str
+    mcp_server_icon_url: None | str
     created_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -93,6 +96,9 @@ class ExecutionStepResponseSchema:
         mcp_server_name: None | str
         mcp_server_name = self.mcp_server_name
 
+        mcp_server_icon_url: None | str
+        mcp_server_icon_url = self.mcp_server_icon_url
+
         created_at = self.created_at.isoformat()
 
         field_dict: dict[str, Any] = {}
@@ -109,6 +115,7 @@ class ExecutionStepResponseSchema:
                 "tool_result": tool_result,
                 "mcp_server_id": mcp_server_id,
                 "mcp_server_name": mcp_server_name,
+                "mcp_server_icon_url": mcp_server_icon_url,
                 "created_at": created_at,
             }
         )
@@ -184,6 +191,13 @@ class ExecutionStepResponseSchema:
 
         mcp_server_name = _parse_mcp_server_name(d.pop("mcp_server_name"))
 
+        def _parse_mcp_server_icon_url(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        mcp_server_icon_url = _parse_mcp_server_icon_url(d.pop("mcp_server_icon_url"))
+
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
         execution_step_response_schema = cls(
@@ -197,6 +211,7 @@ class ExecutionStepResponseSchema:
             tool_result=tool_result,
             mcp_server_id=mcp_server_id,
             mcp_server_name=mcp_server_name,
+            mcp_server_icon_url=mcp_server_icon_url,
             created_at=created_at,
         )
 

@@ -62,7 +62,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | SubAgentLinksResponseSchema]:
-    """Get Sub Agent Links
+    """List agent's sub-agents
 
      Get all sub-agent links for an agent.
 
@@ -97,7 +97,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | SubAgentLinksResponseSchema | None:
-    """Get Sub Agent Links
+    """List agent's sub-agents
 
      Get all sub-agent links for an agent.
 
@@ -127,7 +127,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | SubAgentLinksResponseSchema]:
-    """Get Sub Agent Links
+    """List agent's sub-agents
 
      Get all sub-agent links for an agent.
 
@@ -160,7 +160,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | SubAgentLinksResponseSchema | None:
-    """Get Sub Agent Links
+    """List agent's sub-agents
 
      Get all sub-agent links for an agent.
 

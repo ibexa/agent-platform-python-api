@@ -67,14 +67,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Knowledge Document Attachment
+    """Delete knowledge node attachment
 
-     Delete an attachment that no version of the document references.
+     Delete an attachment that no version of the document or skill references.
 
     Every version counts, archived ones included, because a rollback or restore
     can bring any of them back. Published and archived versions never change,
-    so an attachment one of them references stays as long as the document
-    exists. 409 if a version references it; 404 if the document or attachment
+    so an attachment one of them references stays as long as the node exists.
+    409 if a version references it; 404 if the document, skill or attachment
     does not exist in the caller's organisation.
 
     Args:
@@ -107,14 +107,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete Knowledge Document Attachment
+    """Delete knowledge node attachment
 
-     Delete an attachment that no version of the document references.
+     Delete an attachment that no version of the document or skill references.
 
     Every version counts, archived ones included, because a rollback or restore
     can bring any of them back. Published and archived versions never change,
-    so an attachment one of them references stays as long as the document
-    exists. 409 if a version references it; 404 if the document or attachment
+    so an attachment one of them references stays as long as the node exists.
+    409 if a version references it; 404 if the document, skill or attachment
     does not exist in the caller's organisation.
 
     Args:

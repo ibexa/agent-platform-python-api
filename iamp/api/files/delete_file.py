@@ -64,7 +64,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete File
+    """Delete file
 
      Delete an uploaded file from a conversation.
 
@@ -98,7 +98,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
-    """Delete File
+    """Delete file
 
      Delete an uploaded file from a conversation.
 

@@ -67,9 +67,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UserUpdateMeRequestSchema,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Update User Me
+    """Update current user
 
-     Update current user. Sending `preferred_locale` as `null` clears it;
+     Update current user. The email cannot be changed here. Sending
+    `preferred_locale` as `null` clears it;
     omitting it leaves the stored value untouched. `developer_mode` has no
     "clear" state, so omitting it leaves the stored value untouched too;
     sending it as `null` is rejected as invalid.
@@ -101,9 +102,10 @@ def sync(
     client: AuthenticatedClient,
     body: UserUpdateMeRequestSchema,
 ) -> Any | UserMeResponseSchema | None:
-    """Update User Me
+    """Update current user
 
-     Update current user. Sending `preferred_locale` as `null` clears it;
+     Update current user. The email cannot be changed here. Sending
+    `preferred_locale` as `null` clears it;
     omitting it leaves the stored value untouched. `developer_mode` has no
     "clear" state, so omitting it leaves the stored value untouched too;
     sending it as `null` is rejected as invalid.
@@ -130,9 +132,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UserUpdateMeRequestSchema,
 ) -> Response[Any | UserMeResponseSchema]:
-    """Update User Me
+    """Update current user
 
-     Update current user. Sending `preferred_locale` as `null` clears it;
+     Update current user. The email cannot be changed here. Sending
+    `preferred_locale` as `null` clears it;
     omitting it leaves the stored value untouched. `developer_mode` has no
     "clear" state, so omitting it leaves the stored value untouched too;
     sending it as `null` is rejected as invalid.
@@ -162,9 +165,10 @@ async def asyncio(
     client: AuthenticatedClient,
     body: UserUpdateMeRequestSchema,
 ) -> Any | UserMeResponseSchema | None:
-    """Update User Me
+    """Update current user
 
-     Update current user. Sending `preferred_locale` as `null` clears it;
+     Update current user. The email cannot be changed here. Sending
+    `preferred_locale` as `null` clears it;
     omitting it leaves the stored value untouched. `developer_mode` has no
     "clear" state, so omitting it leaves the stored value untouched too;
     sending it as `null` is rejected as invalid.

@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Submit Report For Review
+    """Submit report for review
 
      Submit a report for review (DRAFT -> IN_REVIEW). A no-op if already IN_REVIEW.
 
@@ -101,7 +101,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Submit Report For Review
+    """Submit report for review
 
      Submit a report for review (DRAFT -> IN_REVIEW). A no-op if already IN_REVIEW.
 
@@ -127,7 +127,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Any | ReportResponseSchema]:
-    """Submit Report For Review
+    """Submit report for review
 
      Submit a report for review (DRAFT -> IN_REVIEW). A no-op if already IN_REVIEW.
 
@@ -156,7 +156,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Any | ReportResponseSchema | None:
-    """Submit Report For Review
+    """Submit report for review
 
      Submit a report for review (DRAFT -> IN_REVIEW). A no-op if already IN_REVIEW.
 
